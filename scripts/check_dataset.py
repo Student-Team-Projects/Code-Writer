@@ -11,6 +11,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from build_dataset import limits_for  # noqa: E402
+
 
 def pairs(root: Path) -> tuple[list[str], list[str]]:
     names = sorted(p.name for p in (root / "in").iterdir())
@@ -35,6 +38,9 @@ def main() -> int:
             errors.append(f"{m['id']}: empty statement")
         if not (meta["time_limit_s"] > 0 and meta["memory_limit_mb"] > 0):
             errors.append(f"{m['id']}: bad limits")
+        if json.loads((pdir / "limits.json").read_text(encoding="utf-8")) != limits_for(
+                meta["time_limit_s"], meta["memory_limit_mb"]):
+            errors.append(f"{m['id']}: limits.json does not match problem.json")
         if meta["split"] != m["split"]:
             errors.append(f"{m['id']}: split differs from manifest")
         public, p_err = pairs(pdir / "tests_public")

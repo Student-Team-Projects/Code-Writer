@@ -14,3 +14,5 @@ benchmark/hidden/
 build_dataset.log
 .idea/
 **/main.exe
+# Local LLM config (may contain API keys)
+codewriter.json

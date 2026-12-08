@@ -1,8 +1,7 @@
-import os
 import subprocess
 import shutil
 from pathlib import Path
-from typing import Optional, Sequence
+from typing import List, Optional
 
 from ..utils.file_validator import FileValidator
 from ..utils.exceptions import CompilationError
@@ -10,6 +9,7 @@ from ..utils.config_loader import Config
 from ..utils.logger import get_logger, pretty_compilation_error
 
 logger = get_logger(__name__)
+MAX_STDERR_LENGTH = 4000
 
 
 class Compiler:
@@ -23,7 +23,7 @@ class Compiler:
             raise EnvironmentError(f"Compiler {self.compiler} not found.")
 
     def compile(
-        self, source_path: str, output_dir: Optional[str] = None, flags: Sequence[str] = ()
+        self, source_path: str, output_dir: Optional[str] = None, flags: Optional[List[str]] = None
     ) -> str:
         validator = FileValidator()
         source = validator.validate(source_path)
@@ -31,11 +31,9 @@ class Compiler:
         binary_path = validator.validate_and_create(
             output_dir, source.parent, source.stem
         )
-        if os.name == "nt":  # g++ on Windows always writes <name>.exe
-            binary_path = binary_path.with_suffix(".exe")
 
-        # Default flags always apply; extra ones are appended, keeping order and dropping repeats
-        flags = list(dict.fromkeys(self.default_flags + list(flags)))
+        # Prepare flags: defaults always apply, extra flags appended, duplicates dropped in order
+        flags = list(dict.fromkeys(self.default_flags + (flags or [])))
 
         # Execute compilation
         cmd = [self.compiler, str(source), "-o", str(binary_path)]
@@ -47,11 +45,14 @@ class Compiler:
             # Capture standard error from the compiler (e.g., syntax errors)
             logger.error("Compilation failed for '%s'", source.name)
             pretty_compilation_error(str(source), e.stderr)
-            raise CompilationError(e.stderr.strip())
+            stderr = e.stderr.strip()
+            if len(stderr) > MAX_STDERR_LENGTH:
+                stderr = stderr[:MAX_STDERR_LENGTH] + "\n... (compiler output truncated)"
+            raise CompilationError(f"Compilation failed for '{source.name}':\n{stderr}")
         except FileNotFoundError as e:
             raise CompilationError(f"Compiler '{self.compiler}' not found.")
         except Exception as e:
-            raise CompilationError(f"Unknown error occurred: {e}")
+            raise CompilationError(f"Unknown error occurred\n {e}")
 
         return str(binary_path)
 

@@ -5,6 +5,7 @@ Picks Codeforces problems by rating, splits them into dev / test parts and write
     <out>/manifest.json                      problem list, split, source revision
     <out>/problems/<id>/problem_description.txt
     <out>/problems/<id>/problem.json         limits, rating, tags, URL
+    <out>/problems/<id>/limits.json          time and memory limits in the solver's format
     <out>/problems/<id>/tests_public/{in,expected}/N   examples from the statement
     <out>/hidden/<id>/{in,expected}/N        official + generated tests (never shown to the system)
 
@@ -196,6 +197,11 @@ def write_tests(root: Path, tests: list[tuple[str, str]]) -> None:
         (root / "expected" / str(i)).write_text(normalize(out), encoding="utf-8", newline="\n")
 
 
+def limits_for(time_limit_s: float, memory_limit_mb: float) -> dict:
+    """Limits in the solver's limits.json format: the official TL is the soft limit, runs are killed at 2x."""
+    return {"time_soft": time_limit_s, "time_hard": 2 * time_limit_s, "memory": int(memory_limit_mb)}
+
+
 def write_problem(out: Path, r: dict, split: str) -> None:
     d = out / "problems" / folder_name(r["id"])
     d.mkdir(parents=True, exist_ok=True)
@@ -213,6 +219,7 @@ def write_problem(out: Path, r: dict, split: str) -> None:
         "split": split,
     }
     (d / "problem.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (d / "limits.json").write_text(json.dumps(limits_for(r["time_limit"], r["memory_limit"])) + "\n", encoding="utf-8")
     write_tests(d / "tests_public", [(e["input"], e["output"]) for e in r["examples"]])
 
 
