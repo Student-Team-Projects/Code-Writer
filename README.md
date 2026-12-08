@@ -225,6 +225,12 @@ git-ignored folders:
 - `benchmark/hidden/<id>/`: the hidden tests (official tests plus validated generated ones, in `in/` and
   `expected/`). The system must never read them; they are only for scoring.
 
+To check the solver's last answer (`main.cpp`) for a benchmark problem on its hidden tests:
+
+```sh
+docker compose run --rm app poetry run python scripts/score_solution.py 2061C 2043D
+```
+
 About a third of the problems are `dev` (for tuning thresholds), the rest are `test` (for the final numbers).
 The same seed and revision give the same set.
 
