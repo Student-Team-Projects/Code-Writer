@@ -8,6 +8,8 @@
 **/main.cpp
 **/main
 **/core
+# ...but not the source package of the same name
+!src/CodeWriter/core/
 # Benchmark data: rebuild with scripts/build_dataset.py (manifest.json is committed)
 benchmark/problems/
 benchmark/hidden/
@@ -16,3 +18,5 @@ build_dataset.log
 **/main.exe
 # Local LLM config (may contain API keys)
 codewriter.json
+runs/
+runs_*.log
