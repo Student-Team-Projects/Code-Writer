@@ -1,0 +1,10 @@
+Write a BRUTE-FORCE solution for the problem below.
+
+It will only be run on tiny inputs, so it does not need to be fast: try all possibilities, simulate directly,
+or use the most obvious algorithm, whatever makes it easiest to be sure it is correct. Correctness matters
+more than anything else; do not use clever observations or formulas that you have not checked by brute force.
+Read from standard input and write to standard output in the exact format of the statement.
+
+Problem statement:
+
+{statement}

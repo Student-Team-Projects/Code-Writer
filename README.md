@@ -248,6 +248,29 @@ Requests that fail with 429 or 5xx (overloaded or rate-limited provider) are ret
 About a third of the problems are `dev` (for tuning thresholds), the rest are `test` (for the final numbers).
 The same seed and revision give the same set.
 
+## Verification (stage 1)
+
+`scripts/verify_problem.py` decides, without known answers, whether to vouch for a solution:
+
+1. a **validator** agent checks the input format and constraints (it must accept every example);
+2. a **generator** agent writes random inputs: small, medium and max-size (inputs the validator rejects are dropped);
+3. a **brute-force** agent writes a slow, obviously correct solution (it must pass the examples);
+4. every solution of the **pool** runs on the small and medium inputs, and solutions with identical outputs form groups;
+5. **verdict** "vouch" only if the largest group holds at least half of the pool (`--threshold`), matches the
+   brute force on every small and medium input the brute force finishes in 10 s, and one of its solutions fits
+   the time and memory limits on the max inputs. Otherwise "not sure", with the reason in `report.json`.
+
+```sh
+docker compose run --rm app poetry run python scripts/verify_problem.py 2041M --pool 5 --score
+docker compose run --rm app poetry run python scripts/verify_problem.py 2009A --score     --solutions tests/fixtures/2009A/good1.cpp tests/fixtures/2009A/good2.cpp tests/fixtures/2009A/bad.cpp     --helpers tests/fixtures/2009A
+```
+
+`--pool N` stands in for the real solution pool: it runs the current solve loop N times independently (at most
+`--fixes` fix requests each). `--brute-model NAME` takes the brute force from another model in the config.
+`--helpers DIR` uses ready `validator.cpp` / `generator.cpp` / `brute.cpp` from DIR instead of asking the model
+(they still go through the same checks). `--score` runs the pool on the hidden tests afterwards to show whether
+the verdict was right. Output goes to `runs/verify/<problem>-<date-time>/`.
+
 ## Configuration
 
 The run is configured by your `codewriter.json`. Anything you leave out comes from the built-in defaults in
