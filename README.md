@@ -121,7 +121,7 @@ separately from a ChatGPT subscription. Use any model name from
 {
   "models": [
     { "name": "codestral", "provider": "mistral", "model": "codestral-latest", "api_key": "YOUR_MISTRAL_KEY" },
-    { "name": "deepseek", "provider": "deepseek", "model": "deepseek-chat", "api_key": "YOUR_DEEPSEEK_KEY" }
+    { "name": "deepseek", "provider": "deepseek", "model": "deepseek-flash", "api_key": "YOUR_DEEPSEEK_KEY" }
   ]
 }
 ```
@@ -130,7 +130,8 @@ Get keys at [console.mistral.ai](https://console.mistral.ai) and
 [platform.deepseek.com](https://platform.deepseek.com). Model names are listed in
 [Mistral's docs](https://docs.mistral.ai/getting-started/models/) and
 [DeepSeek's docs](https://api-docs.deepseek.com/quick_start/pricing). `codestral-latest` is Mistral's coding
-model; `deepseek-reasoner` is DeepSeek's slower reasoning model.
+model; `deepseek-flash` is DeepSeek's cheap fast model and `deepseek-v4-pro` its stronger, pricier one
+(prices are halved off-peak: outside 01:00-04:00 and 06:00-10:00 UTC on weekdays).
 
 ### Several models
 
@@ -281,7 +282,7 @@ The run is configured by your `codewriter.json`. Anything you leave out comes fr
 | `model` or `models` | One model (an object) or several (a list of objects with the keys below) |
 | `model.name` | Name used by `--model` and in the summary (default: the `model` value) |
 | `model.provider` | `ollama`, `gemini`, `openai`, `mistral` or `deepseek` (required) |
-| `model.model` | Model name, e.g. `qwen3:14b`, `gemini-3.8-flash`, `gpt-5`, `codestral-latest`, `deepseek-chat` (required) |
+| `model.model` | Model name, e.g. `qwen3:14b`, `gemini-3.8-flash`, `gpt-5`, `codestral-latest`, `deepseek-flash` (required) |
 | `model.base_url` | Server URL (required for Ollama; optional for the others, which have built-in defaults) |
 | `model.api_key` | API key (everything except Ollama). If omitted, read from `GEMINI_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY` or `DEEPSEEK_API_KEY` |
 | `model.parameters` | Per-model overrides of `parameters` |
