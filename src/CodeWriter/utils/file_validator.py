@@ -37,7 +37,7 @@ class FileValidator:
     def read_file(self, file_path) -> str:
         file = self.validate(file_path)
 
-        with open(file, "r") as f:
+        with open(file, "r", encoding="utf-8") as f:
             read = f.read()
         return read
 

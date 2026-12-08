@@ -26,7 +26,7 @@ problem_description.txt + public examples
 1. The model gets the system prompt (`config/prompts/system.txt`) and the task (`config/prompts/user_task.txt`),
    with the problem description and all public test inputs and outputs filled in.
 2. The C++ code is extracted from the reply and saved as `main.cpp` in the problem folder.
-3. It is compiled with the configured flags (`-O3 -Wall -Wshadow -Wextra -Werror` by default).
+3. It is compiled with the configured flags (`-O2 -std=c++17 -Wall -Wextra -Wshadow` by default).
 4. The binary runs on every public test (15 s limit each). Output is compared ignoring whitespace differences.
 5. If all public tests pass, the secret tests run. The model never sees their contents.
 6. On failure, the model gets an error report (`config/prompts/error_fix.txt`) with the compiler output,
@@ -37,40 +37,17 @@ It stops when all tests pass (exit code 0) or after the maximum number of attemp
 
 ## Quick start (Docker)
 
-Requirements: Docker with Compose, and an LLM: a local [Ollama](https://ollama.com) server or a Gemini API key.
+Requirements: Docker with Compose and a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+
+The key is read only from the `GEMINI_API_KEY` environment variable. Never put it in a file in the repository.
 
 ```sh
 docker compose build
+export GEMINI_API_KEY=...        # PowerShell: $env:GEMINI_API_KEY = "..."
+docker compose run --rm app poetry run python src/main.py resources/factorial
 ```
 
-### With Ollama (default profile)
-
-Start Ollama on your machine and download the model used by the default profile:
-
-```sh
-ollama serve          # or: brew services start ollama
-ollama pull qwen3:14b
-```
-
-Then run a problem:
-
-```sh
-docker compose run --rm app poetry run python src/main.py resources/factorial \
-    --ollama-url http://host.docker.internal:11434
-```
-
-`host.docker.internal` lets the container reach Ollama on your host. If you get `Connection refused`, make
-Ollama listen on all interfaces with `OLLAMA_HOST=0.0.0.0` and restart it.
-
-### With Gemini
-
-```sh
-docker compose run --rm app poetry run python src/main.py resources/factorial \
-    --profile gemini --api-key YOUR_GEMINI_KEY
-```
-
-Get a key in [Google AI Studio](https://aistudio.google.com/apikey). Pass it on the command line;
-**don't put it in `config/profiles/gemini.json`**, which is committed to git.
+`docker-compose.yml` passes `GEMINI_API_KEY` from your shell into the container.
 
 ## Command-line options
 
@@ -81,10 +58,7 @@ python src/main.py <problem_dir> [options]
 | Option | Description |
 |---|---|
 | `problem_dir` | Problem folder, e.g. `resources/skretka` (required) |
-| `--profile NAME` | Config profile from `config/profiles/` (`default` = Ollama, `gemini`) |
-| `--ollama-url URL` | Ollama server URL (required with the `default` profile) |
-| `--api-key KEY` | Gemini API key |
-| `--debug` | Print the system prompt and every prompt sent to the LLM, with the conversation size |
+| `--profile NAME` | Config profile from `config/profiles/` (default: `default`) |
 | `-v`, `--verbose` | Debug-level logging |
 
 The profile is chosen from `--profile`, then the `CODEWRITER_PROFILE` environment variable, then
@@ -114,32 +88,49 @@ A run writes these files into the problem folder (they are git-ignored): `main.c
 solution), `main` (the binary), and `out/` and `error/` in each test folder (the program's stdout and stderr
 per test).
 
+## Benchmark set
+
+`scripts/build_dataset.py` builds 120 Codeforces problems (rating 800–2400, late 2024 – 2025) from the
+[open-r1/codeforces](https://huggingface.co/datasets/open-r1/codeforces) dataset. Interactive problems,
+problems with several correct answers and problems with file I/O are excluded.
+
+```sh
+pip install huggingface_hub pyarrow      # or: poetry install --with dataset
+python scripts/build_dataset.py          # ~6 GB download; downloaded files are deleted as it goes
+```
+
+It writes `benchmark/manifest.json` (problem list, dev/test split, dataset revision; committed) and two
+git-ignored folders:
+
+- `benchmark/problems/<id>/`: statement, `problem.json` (time and memory limits, rating, tags) and the
+  examples as `tests_public/`, in the same layout as `resources/`;
+- `benchmark/hidden/<id>/`: the hidden tests (official tests plus validated generated ones, in `in/` and
+  `expected/`). The system must never read them; they are only for scoring.
+
+About a third of the problems are `dev` (for tuning thresholds), the rest are `test` (for the final numbers).
+The same seed and revision give the same set.
+
 ## Configuration
 
 `config/settings.json` holds the defaults, and each file in `config/profiles/` overrides them. The main settings:
 
 | Setting | Meaning |
 |---|---|
-| `model.provider` | `ollama` or `gemini` |
-| `model.model` | Model name, e.g. `qwen3:14b`, `gemini-3.8-flash` |
-| `model.base_url` | Ollama server URL (overridden by `--ollama-url`) |
-| `parameters.timeout` | **Maximum number of attempts** (not seconds) |
-| `parameters.num_ctx` | Ollama context size in tokens (default 12288). Ollama's own default is often 4096, which silently drops the start of longer conversations. Larger values use more RAM. |
-| `parameters.think` | Enable the model's thinking mode (Ollama) |
+| `model.model` | Gemini model name, e.g. `gemini-3.8-flash` |
+| `parameters.max_attempts` | Maximum number of attempts (first solution plus fixes) |
 | `environment.compiler`, `environment.flags` | Compiler and flags; also shown to the model in the system prompt |
 
 To manage profiles:
 
 ```sh
 python config_manager.py list            # list profiles
-python config_manager.py view gemini     # show a profile
-python config_manager.py switch gemini   # set active_profile in settings.json
+python config_manager.py view default    # show a profile
+python config_manager.py switch NAME     # set active_profile in settings.json
 python config_manager.py current         # show the active profile
 ```
 
 ## Debugging a run
 
-- `--debug` shows exactly what the model receives each round, including the error reports.
 - `-v` adds debug logging.
 - After a run, look at `main.cpp` and `tests_*/out/`, `tests_*/error/` in the problem folder.
 
@@ -152,7 +143,7 @@ On Linux with Python 3.12, `g++` and [Poetry](https://python-poetry.org):
 
 ```sh
 poetry install --no-root
-poetry run python src/main.py resources/factorial --ollama-url http://localhost:11434
+poetry run python src/main.py resources/factorial
 ```
 
 On Arch Linux, `./install.sh` builds a package (via `PKGBUILD`) that installs a `code-writer` command;
@@ -164,13 +155,14 @@ On Arch Linux, `./install.sh` builds a package (via `PKGBUILD`) that installs a 
 src/main.py                     # CLI entry point and the attempt loop
 src/CodeWriter/core/
     solver.py                   # builds prompts, extracts code, runs validation
-    client.py                   # Ollama and Gemini clients
+    client.py                   # Gemini client
     compiler.py                 # compiles main.cpp with g++
     runner.py                   # runs the binary on a test with a time limit
     tester.py                   # compares output with expected output
 src/CodeWriter/utils/           # config loading, prompt/history, logging, file helpers
 config/                         # settings.json, profiles/, prompts/
-resources/                      # problems and their tests
+resources/                      # small hand-made problems and their tests
+scripts/build_dataset.py        # builds the Codeforces benchmark set in benchmark/
 legacy/                         # earlier C++ prototype (not used)
 ```
 

@@ -8,39 +8,54 @@ from .runner import Runner
 from .client import Client
 from .tester import Tester
 
-from pathlib import Path
-from typing import Optional
-
 import os
+import re
 
 BASE_DIR = os.path.dirname(__file__)
 PROJECT_ROOT = os.path.abspath(os.path.join(BASE_DIR, "../../.."))
 logger = get_logger(__name__)
 
+THINK_BLOCK = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+CODE_BLOCK = re.compile(r"```[ \t]*([A-Za-z0-9+#_-]*)[^\n]*\n(.*?)```", re.DOTALL)
+CPP_TAGS = {"", "cpp", "c++", "cc", "cxx", "c"}
+
+
+def extract_code(reply: str) -> str:
+    """Return the C++ source from a model reply.
+
+    Takes the longest fenced block tagged as C++ (or untagged). Replies without fences are used as they
+    are, minus any <think> block.
+    """
+    text = THINK_BLOCK.sub("", reply)
+    blocks = [code for tag, code in CODE_BLOCK.findall(text) if tag.lower() in CPP_TAGS]
+    if blocks:
+        return max(blocks, key=len).strip() + "\n"
+    return text.strip() + "\n"
+
+
+def read_if_exists(path: str) -> str:
+    """Output and stderr files may be missing when the program never started."""
+    return fileValidator.read_file(path) if os.path.isfile(path) else ""
+
+
 class Solver:
 
-    def __init__(self, path : str, api_key: Optional[str] = None, ollama_url: Optional[str] = None):
+    def __init__(self, path: str):
         self.directory_path = path
         self.client = None
         self.config = Config()
-        # CLI-provided api_key (overrides profile value when set)
-        self._cli_api_key = api_key
-        # CLI-provided ollama_url (overrides profile value when set)
-        self._cli_ollama_url = ollama_url
 
         self.system_path = PROJECT_ROOT + self.config.get("path", "system_path")
         self.user_task_path = PROJECT_ROOT + self.config.get("path", "user_task_path")
         self.error_fix_path = PROJECT_ROOT + self.config.get("path", "error_fix_path")
 
-        self.public_tests_path = path + "/" + self.config.get("path", "public_tests")
-        self.tests_secret_path = path + "/" + self.config.get("path", "private_tests")
-        self.problem_problem_path = (
-            path + "/" + self.config.get("path", "problem_description")
-        )
-        self.solution_path = path + "/" + self.config.get("path", "source_file")
+        self.public_tests_path = os.path.join(path, self.config.get("path", "public_tests"))
+        self.tests_secret_path = os.path.join(path, self.config.get("path", "private_tests"))
+        self.problem_problem_path = os.path.join(path, self.config.get("path", "problem_description"))
+        self.solution_path = os.path.join(path, self.config.get("path", "source_file"))
 
         self.compiler = Compiler()
-        self.timeout  = self.config.get("parameters", "timeout")
+        self.max_attempts = self.config.get("parameters", "max_attempts")
         self.runner = Runner()
         self.tester = Tester()
 
@@ -51,9 +66,7 @@ class Solver:
 
     def prepare_system(self):
         self.system = fileValidator.read_file(self.system_path)
-
         self.system = self.system.format(**self.config.get("environment"))
-
 
     def prepare_user_task(self):
         task = fileValidator.read_file(self.user_task_path)
@@ -84,56 +97,37 @@ class Solver:
             self.last_error["error_details"] = "This test is secret"
         self.error_fix = error_fix.format(**self.last_error)
 
+    def _save_solution(self, reply: str) -> str:
+        self.last_response = extract_code(reply)
+        with open(self.solution_path, "w", encoding="utf-8") as f:
+            f.write(self.last_response)
+        return self.last_response
 
     def begin_chat(self):
         if self.client is not None:
             raise SolverException("Conversation has been already started.")
 
-        # Get model configuration from settings
-        provider = self.config.get("model", "provider") or "ollama"
-        # Prefer CLI-provided values when available
-        api_key = self._cli_api_key or self.config.get("model", "api_key") or None
-        base_url = self._cli_ollama_url or self.config.get("model", "base_url")
+        self.client = Client(system=self.system, model=self.config.get("model", "model"))
+        return self._save_solution(self.client.chat(self.user_task))
 
-        self.client = Client(
-            base_url=base_url,
-            system=self.system,
-            model=self.config.get("model", "model"),
-            provider=provider,
-            api_key=api_key
-        )
-
-        self.last_response = self.client.chat(self.user_task)
-        self.last_response = self.last_response.strip("`cpp")
-        with open(self.solution_path, "w") as f:
-            f.write(self.last_response)
-
-        return self.last_response
     def continue_chat(self):
         if self.client is None:
             raise SolverException("Conversation has not been started")
 
-        #prepare error message
         self.prepare_error_fix()
-        message = self.error_fix
+        return self._save_solution(self.client.chat(self.error_fix))
 
-        self.last_response = self.client.chat(message)
-        self.last_response = self.last_response.strip("`cpp")
-        with open(self.solution_path, "w") as f:
-            f.write(self.last_response)
-        return self.last_response
-    def validate(self, dir: str, secret : bool) -> bool:
+    def validate(self, dir: str, secret: bool) -> bool:
         # Compile
         try:
             binary = self.compiler.compile(self.solution_path)
         except CompilationError as e:
-            self.last_error =  {
-                "failure_type": "CompilationError",
-                "error_details": "Failed to compile to binary : " + str(e),
+            self.last_error = {
+                "failure_type": "Compilation Error",
+                "error_details": "Failed to compile to binary: " + str(e),
                 "secret": secret
-            } 
+            }
             return False
-
 
         input_dir = os.path.join(dir, self.config.get("path", "input_folder"))
         expected_dir = os.path.join(dir, self.config.get("path", "expected_output_folder"))
@@ -143,10 +137,8 @@ class Solver:
         input_files = sorted(os.listdir(input_dir))
         expected_files = sorted(os.listdir(expected_dir))
 
-        files_count = len(input_files)
-
-        if len(expected_files) != files_count:
-            raise SolverException("Invalid input folder.")
+        if input_files != expected_files:
+            raise SolverException(f"Test files in {input_dir} and {expected_dir} do not match.")
 
         for filename in input_files:
             # Run
@@ -158,7 +150,7 @@ class Solver:
             try:
                 self.runner.run(binary, input_path, output_path, error_path)
             except ExecutionError as e:
-                self.last_error = {"failure_type": "ExecutionError",
+                self.last_error = {"failure_type": "Execution Error",
                                    "input": input_path,
                                    "output": output_path,
                                    "error_file": error_path,
@@ -166,16 +158,15 @@ class Solver:
                                    "error_details": (
                                         f" Runtime error: {str(e)}\n While running following test: \n---INPUT---\n" +
                                         fileValidator.read_file(input_path) + "\n---OUTPUT---\n" +
-                                        fileValidator.read_file(output_path) + "\n---EXPECTED---\n" +
+                                        read_if_exists(output_path) + "\n---EXPECTED---\n" +
                                         fileValidator.read_file(expected_path) + "\n---ERROR---\n" +
-                                        fileValidator.read_file(error_path) + "\n")}
+                                        read_if_exists(error_path) + "\n")}
                 return False
-            
 
             result = self.tester.compare_files(expected_path, output_path)
             if not result:
                 self.last_error = {"failure_type": "Test Case Failure",
-                                   "input": input,
+                                   "input": input_path,
                                    "expected": expected_path,
                                    "output": output_path,
                                    "error_file": error_path,
@@ -183,18 +174,20 @@ class Solver:
                                    "error_details": (
                                             f" Mismatch in following test: \n---INPUT---\n" +
                                             fileValidator.read_file(input_path) + "\n---OUTPUT---\n" +
-                                            fileValidator.read_file(output_path) + "\n---EXPECTED---\n" +
+                                            read_if_exists(output_path) + "\n---EXPECTED---\n" +
                                             fileValidator.read_file(expected_path) + "\n---ERROR---\n" +
-                                            fileValidator.read_file(error_path) + "\n")}
+                                            read_if_exists(error_path) + "\n")}
                 return False
 
         return True
 
     def validate_public(self) -> bool:
-        pretty_print_message("RUNNING","Running public tests...")
+        pretty_print_message("RUNNING", "Running public tests...")
         return self.validate(self.public_tests_path, False)
-    
-    def validate_secret(self) -> bool:
-        pretty_print_message("RUNNING","Running secret tests...")
-        return self.validate(self.tests_secret_path, True)
 
+    def validate_secret(self) -> bool:
+        if not os.path.isdir(self.tests_secret_path):
+            logger.warning("No secret tests in %s, skipping them.", self.tests_secret_path)
+            return True
+        pretty_print_message("RUNNING", "Running secret tests...")
+        return self.validate(self.tests_secret_path, True)

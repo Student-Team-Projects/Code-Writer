@@ -15,14 +15,11 @@
       "user_task_path": "/config/prompts/user_task.txt",
       "error_fix_path": "/config/prompts/error_fix.txt"
     },
-    "parameters": {
-      "stream": false,
-      "think": false
-    },
+    "parameters": {},
     "environment": {
       "compiler": "g++",
       "language": "c++",
-      "flags": "O3 Wall Wshadow Wextra Werror",
+      "flags": "-O2 -std=c++17 -Wall -Wextra -Wshadow",
       "platform": "Linux x86-64"
     }
   }

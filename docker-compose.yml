@@ -11,6 +11,7 @@ services:
       - TERM=xterm-256color
       - COLORTERM=truecolor
       - PYTHONUNBUFFERED=1
+      - GEMINI_API_KEY  # taken from your shell, never stored in the repo
     volumes:
       - .:/app
     command: poetry run python src/main.py
