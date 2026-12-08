@@ -121,7 +121,7 @@ separately from a ChatGPT subscription. Use any model name from
 {
   "models": [
     { "name": "codestral", "provider": "mistral", "model": "codestral-latest", "api_key": "YOUR_MISTRAL_KEY" },
-    { "name": "deepseek", "provider": "deepseek", "model": "deepseek-chat", "api_key": "YOUR_DEEPSEEK_KEY" }
+    { "name": "deepseek", "provider": "deepseek", "model": "deepseek-flash", "api_key": "YOUR_DEEPSEEK_KEY" }
   ]
 }
 ```
@@ -130,7 +130,8 @@ Get keys at [console.mistral.ai](https://console.mistral.ai) and
 [platform.deepseek.com](https://platform.deepseek.com). Model names are listed in
 [Mistral's docs](https://docs.mistral.ai/getting-started/models/) and
 [DeepSeek's docs](https://api-docs.deepseek.com/quick_start/pricing). `codestral-latest` is Mistral's coding
-model; `deepseek-reasoner` is DeepSeek's slower reasoning model.
+model; `deepseek-flash` is DeepSeek's cheap fast model and `deepseek-v4-pro` its stronger, pricier one
+(prices are halved off-peak: outside 01:00-04:00 and 06:00-10:00 UTC on weekdays).
 
 ### Several models
 
@@ -248,6 +249,43 @@ Requests that fail with 429 or 5xx (overloaded or rate-limited provider) are ret
 About a third of the problems are `dev` (for tuning thresholds), the rest are `test` (for the final numbers).
 The same seed and revision give the same set.
 
+## Verification (stage 1)
+
+`scripts/verify_problem.py` decides, without known answers, whether to vouch for a solution:
+
+1. a **validator** agent checks the input format and constraints (it must accept every example);
+2. a **generator** agent writes random inputs: small, medium and max-size (inputs the validator rejects are dropped);
+3. a **brute-force** agent writes a slow, obviously correct solution (it must pass the examples);
+4. every solution of the **pool** runs on the small and medium inputs, and solutions with identical outputs form groups;
+5. **verdict** "vouch" only if the largest group holds at least half of the pool (`--threshold`), matches the
+   brute force on every small and medium input the brute force finishes in 10 s, and one of its solutions fits
+   the time and memory limits on the max inputs. Otherwise "not sure", with the reason in `report.json`.
+
+```sh
+docker compose run --rm app poetry run python scripts/verify_problem.py 2041M --pool 5 --score
+docker compose run --rm app poetry run python scripts/verify_problem.py 2009A --score     --solutions tests/fixtures/2009A/good1.cpp tests/fixtures/2009A/good2.cpp tests/fixtures/2009A/bad.cpp     --helpers tests/fixtures/2009A
+```
+
+`--pool N` stands in for the real solution pool: it runs the current solve loop N times independently (at most
+`--fixes` fix requests each). `--brute-model NAME` takes the brute force from another model in the config.
+`--helpers DIR` uses ready `validator.cpp` / `generator.cpp` / `brute.cpp` from DIR instead of asking the model
+(they still go through the same checks). `--score` runs the pool on the hidden tests afterwards to show whether
+the verdict was right. Output goes to `runs/verify/<problem>-<date-time>/`.
+
+## Reply cache
+
+Every model reply is saved in `cache/llm/` (git-ignored), keyed by provider, model, the whole conversation and a
+tag. A rerun with the same prompts takes the replies from there and makes no API requests, so benchmarks can be
+repeated with new thresholds or checks for free. Token counts are still reported as if the replies were new, so
+cost figures stay comparable.
+
+The tag separates requests that are identical on purpose: the solutions of a pool are `sample-1`, `sample-2`, ...,
+and the helper agents use their role (`validator`, `generator`, `brute`). The single solution of configuration A
+is `sample-1`, the same as the first pool solution, so the two share it.
+
+To get fresh replies, delete `cache/llm/` or set `CODEWRITER_CACHE=off`; `CODEWRITER_CACHE=<folder>` moves the
+cache. Changing a prompt file changes the conversation, so it bypasses old entries automatically.
+
 ## Configuration
 
 The run is configured by your `codewriter.json`. Anything you leave out comes from the built-in defaults in
@@ -258,7 +296,7 @@ The run is configured by your `codewriter.json`. Anything you leave out comes fr
 | `model` or `models` | One model (an object) or several (a list of objects with the keys below) |
 | `model.name` | Name used by `--model` and in the summary (default: the `model` value) |
 | `model.provider` | `ollama`, `gemini`, `openai`, `mistral` or `deepseek` (required) |
-| `model.model` | Model name, e.g. `qwen3:14b`, `gemini-3.8-flash`, `gpt-5`, `codestral-latest`, `deepseek-chat` (required) |
+| `model.model` | Model name, e.g. `qwen3:14b`, `gemini-3.8-flash`, `gpt-5`, `codestral-latest`, `deepseek-flash` (required) |
 | `model.base_url` | Server URL (required for Ollama; optional for the others, which have built-in defaults) |
 | `model.api_key` | API key (everything except Ollama). If omitted, read from `GEMINI_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY` or `DEEPSEEK_API_KEY` |
 | `model.parameters` | Per-model overrides of `parameters` |

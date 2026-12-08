@@ -35,7 +35,7 @@ def extract_code(response: str) -> str:
 
 class Solver:
 
-    def __init__(self, path : str, model: dict, debug: bool = False):
+    def __init__(self, path : str, model: dict, debug: bool = False, cache_tag: str = "sample-1"):
         """model: one entry from Config.models() (provider, model, base_url, api_key, parameters)."""
         self.directory_path = path
         self.client = None
@@ -43,6 +43,7 @@ class Solver:
         self.model = model
         self.parameters = model["parameters"]
         self.debug = debug
+        self.cache_tag = cache_tag
 
         self.system_path = PROJECT_ROOT + self.config.get("path", "system_path")
         self.user_task_path = PROJECT_ROOT + self.config.get("path", "user_task_path")
@@ -119,7 +120,8 @@ class Solver:
             api_key=model.get("api_key") or None,
             num_ctx=self.parameters.get("num_ctx") or 12288,
             think=self.parameters.get("think") or False,
-            debug=self.debug
+            debug=self.debug,
+            cache_tag=self.cache_tag,
         )
 
         return self.save_solution(self.client.chat(self.user_task))

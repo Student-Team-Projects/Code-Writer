@@ -1,0 +1,19 @@
+Write a random TEST GENERATOR for the problem below.
+
+It is run as `./gen <size> <seed>` and prints ONE complete test input to standard output, in the exact input
+format, satisfying every constraint of the statement. Seed std::mt19937 with <seed>; different seeds must give
+different tests. <size> is one of:
+
+- small: tiny tests that an exponential brute force solves instantly. Keep every size parameter very small
+  (for example n <= 6, values <= 10, at most 3 test cases), but vary them, and include edge cases such as
+  minimum sizes, equal values and extreme values.
+- medium: random tests of moderate size (for example n around 100 to 1000), at most a few test cases.
+- max: one test at the MAXIMUM allowed size, meant to check time and memory limits: use the largest n, the
+  largest values and the largest totals the constraints allow (respect limits on sums over test cases).
+  Prefer structures that are slow for naive solutions.
+
+Do not solve the problem. Print only the test.
+
+Problem statement:
+
+{statement}

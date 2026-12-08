@@ -3,6 +3,7 @@ import requests
 import json
 import time
 from ..utils.prompt import Prompt
+from . import cache
 from ..utils.exceptions import SolverException
 from ..utils.logger import get_logger, pretty_display_code, pretty_print_message
 
@@ -55,7 +56,8 @@ def _is_transient(error: BaseException) -> bool:
 
 
 class Client:
-    def __init__(self, base_url: str, system: str, model: str, provider: str = "ollama", api_key: Optional[str] = None, stream: bool = False, num_ctx: int = 12288, think: bool = False, debug: bool = False):
+    def __init__(self, base_url: str, system: str, model: str, provider: str = "ollama", api_key: Optional[str] = None, stream: bool = False, num_ctx: int = 12288, think: bool = False, debug: bool = False,
+                 cache_tag: str = "sample-1"):
         self.base_url = base_url
         self.provider = provider.lower()
         self.api_key = api_key
@@ -64,7 +66,11 @@ class Client:
         self.debug = debug
         self.prompt = Prompt(system, model, num_ctx=num_ctx, stream=False, think=think)
         # Totals over the whole conversation; tokens are 0 when the provider does not report them
-        self.usage = {"requests": 0, "retries": 0, "input_tokens": 0, "output_tokens": 0}
+        # cache_hits: replies taken from the disk cache; their tokens are still counted, so cost figures
+        # describe what the run would cost from scratch
+        self.usage = {"requests": 0, "retries": 0, "cache_hits": 0, "input_tokens": 0, "output_tokens": 0}
+        self.think = think
+        self.cache_tag = cache_tag  # see core/cache.py: tells apart independent samples of the same prompt
         
         if self.provider not in PROVIDERS:
             raise ValueError(f"Unsupported provider: {self.provider}. Choose one of: {', '.join(PROVIDERS)}.")
@@ -83,10 +89,24 @@ class Client:
         if self.debug:
             self._print_prompt()
 
+        k = cache.key(self.provider, self.model_name, self.think, self.cache_tag, self.prompt.get_messages())
+        hit = cache.load(k)
+        if hit is not None:
+            self.usage["cache_hits"] += 1
+            self._count(hit.get("input_tokens"), hit.get("output_tokens"))
+            self.prompt.register_assistant_message(hit["reply"])
+            logger.info(f"💾 {self.provider} {self.model_name}: reply from cache ({self.cache_tag})")
+            return hit["reply"]
+
         for attempt, delay in enumerate(RETRY_DELAYS + (None,)):
             try:
                 self.usage["requests"] += 1
-                return self._send(payload)
+                before = (self.usage["input_tokens"], self.usage["output_tokens"])
+                reply = self._send(payload)
+                cache.save(k, {"provider": self.provider, "model": self.model_name, "tag": self.cache_tag,
+                               "reply": reply, "input_tokens": self.usage["input_tokens"] - before[0],
+                               "output_tokens": self.usage["output_tokens"] - before[1]})
+                return reply
             except Exception as e:
                 if delay is None or not _is_transient(e):
                     if isinstance(e, SolverException):

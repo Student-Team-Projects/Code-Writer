@@ -1,0 +1,5 @@
+Your program has a problem:
+
+{details}
+
+Fix it and reply with the complete corrected program in a single ```cpp code block.

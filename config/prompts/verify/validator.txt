@@ -1,0 +1,15 @@
+Write a VALIDATOR for the input format of the problem below.
+
+The validator reads one complete test input from standard input and checks that it follows the input format
+and ALL constraints of the statement exactly: number of lines and tokens, value ranges, sums over test cases,
+distinctness, string alphabets and lengths, guarantees such as "the graph is a tree", and that nothing
+follows the last token except whitespace.
+
+- If the input is valid: print nothing and exit with code 0.
+- If not: print a one-line reason to standard error and exit with code 1.
+
+Read tokens strictly (for example with std::cin, checking that each read succeeds). Do not solve the problem.
+
+Problem statement:
+
+{statement}
