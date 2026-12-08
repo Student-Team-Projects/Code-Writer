@@ -83,6 +83,7 @@ class ProgramAgent:
             num_ctx=params.get("num_ctx") or 12288,
             think=params.get("think") or False,
             debug=self.debug,
+            cache_tag=self.role,
         )
         self.workdir.mkdir(parents=True, exist_ok=True)
         source = self.workdir / f"{self.role}.cpp"

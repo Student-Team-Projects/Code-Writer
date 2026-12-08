@@ -272,6 +272,20 @@ docker compose run --rm app poetry run python scripts/verify_problem.py 2009A --
 (they still go through the same checks). `--score` runs the pool on the hidden tests afterwards to show whether
 the verdict was right. Output goes to `runs/verify/<problem>-<date-time>/`.
 
+## Reply cache
+
+Every model reply is saved in `cache/llm/` (git-ignored), keyed by provider, model, the whole conversation and a
+tag. A rerun with the same prompts takes the replies from there and makes no API requests, so benchmarks can be
+repeated with new thresholds or checks for free. Token counts are still reported as if the replies were new, so
+cost figures stay comparable.
+
+The tag separates requests that are identical on purpose: the solutions of a pool are `sample-1`, `sample-2`, ...,
+and the helper agents use their role (`validator`, `generator`, `brute`). The single solution of configuration A
+is `sample-1`, the same as the first pool solution, so the two share it.
+
+To get fresh replies, delete `cache/llm/` or set `CODEWRITER_CACHE=off`; `CODEWRITER_CACHE=<folder>` moves the
+cache. Changing a prompt file changes the conversation, so it bypasses old entries automatically.
+
 ## Configuration
 
 The run is configured by your `codewriter.json`. Anything you leave out comes from the built-in defaults in

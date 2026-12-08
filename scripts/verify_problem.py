@@ -89,7 +89,7 @@ def main() -> int:
             d = out / "pool" / f"sol{i}"
             copy_visible(problem_dir, d)
             logger.info(f"🧩 Pool solution {i}/{args.pool}")
-            result = solve(d, pool_model)
+            result = solve(d, pool_model, cache_tag=f"sample-{i}")
             pool_log.append({"name": f"sol{i}", **result})
             if not result["accepted"]:
                 (d / "main.cpp").unlink(missing_ok=True)  # failed the examples: not in the pool

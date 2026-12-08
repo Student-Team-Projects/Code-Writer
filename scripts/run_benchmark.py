@@ -42,10 +42,10 @@ def pick(manifest: dict, split: str, n: int) -> list:
     return [pool[round(i * (len(pool) - 1) / (n - 1))] for i in range(n)] if n > 1 else pool[:1]
 
 
-def solve(workdir: Path, model: dict) -> dict:
+def solve(workdir: Path, model: dict, cache_tag: str = "sample-1") -> dict:
     """The attempt loop from src/main.py, plus timing and token counts."""
     started = time.monotonic()
-    solver = Solver(str(workdir), model)
+    solver = Solver(str(workdir), model, cache_tag=cache_tag)
     result = {"accepted": False, "attempts": 0, "api_error": None}
     for attempt in range(1, solver.max_attempts + 1):
         result["attempts"] = attempt
@@ -58,7 +58,7 @@ def solve(workdir: Path, model: dict) -> dict:
             result["accepted"] = True
             break
     usage = solver.client.usage if solver.client else {}
-    result.update({k: usage.get(k, 0) for k in ("requests", "retries", "input_tokens", "output_tokens")})
+    result.update({k: usage.get(k, 0) for k in ("requests", "retries", "cache_hits", "input_tokens", "output_tokens")})
     result["solve_time_s"] = round(time.monotonic() - started, 1)
     result["last_failure"] = None if result["accepted"] else (solver.last_error or {}).get("failure_type")
     return result
