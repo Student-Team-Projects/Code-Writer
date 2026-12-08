@@ -1,6 +1,7 @@
 from typing import List, Dict, Optional
 import requests
 import json
+import time
 from ..utils.prompt import Prompt
 from ..utils.exceptions import SolverException
 from ..utils.logger import get_logger, pretty_display_code, pretty_print_message
@@ -20,6 +21,39 @@ OPENAI_COMPATIBLE = {
 }
 PROVIDERS = ("ollama", "gemini") + tuple(OPENAI_COMPATIBLE)
 
+# Overloaded or rate-limited providers answer with these; the request is retried after a pause
+RETRY_STATUS = {429, 500, 502, 503, 504}
+RETRY_DELAYS = (10, 30, 60, 120)  # seconds before each retry
+
+
+def _status_code(error: BaseException) -> Optional[int]:
+    """HTTP status of a failed request, looking through chained exceptions (SDK errors, requests errors)."""
+    while error is not None:
+        for attr in ("status", "code", "status_code"):
+            value = getattr(error, attr, None)
+            if isinstance(value, int):
+                return value
+        response = getattr(error, "response", None)
+        if response is not None and isinstance(getattr(response, "status_code", None), int):
+            return response.status_code
+        error = error.__cause__
+    return None
+
+
+def _is_transient(error: BaseException) -> bool:
+    """Overload, rate limit or a network problem (DNS, refused or dropped connection, timeout)."""
+    if _status_code(error) in RETRY_STATUS:
+        return True
+    while error is not None:
+        # requests and httpx (used by google-genai) network errors; OSError covers DNS and socket errors
+        if isinstance(error, (requests.exceptions.ConnectionError, requests.exceptions.Timeout, OSError)):
+            return True
+        if type(error).__module__.startswith("httpx") and type(error).__name__.endswith(("ConnectError", "TimeoutException", "ReadTimeout", "ConnectTimeout", "RemoteProtocolError", "ReadError")):
+            return True
+        error = error.__cause__ or error.__context__
+    return False
+
+
 class Client:
     def __init__(self, base_url: str, system: str, model: str, provider: str = "ollama", api_key: Optional[str] = None, stream: bool = False, num_ctx: int = 12288, think: bool = False, debug: bool = False):
         self.base_url = base_url
@@ -29,6 +63,8 @@ class Client:
         self.model_name = model
         self.debug = debug
         self.prompt = Prompt(system, model, num_ctx=num_ctx, stream=False, think=think)
+        # Totals over the whole conversation; tokens are 0 when the provider does not report them
+        self.usage = {"requests": 0, "retries": 0, "input_tokens": 0, "output_tokens": 0}
         
         if self.provider not in PROVIDERS:
             raise ValueError(f"Unsupported provider: {self.provider}. Choose one of: {', '.join(PROVIDERS)}.")
@@ -47,15 +83,31 @@ class Client:
         if self.debug:
             self._print_prompt()
 
-        try:
-            if self.provider == "ollama":
-                return self._chat_ollama(payload)
-            elif self.provider == "gemini":
-                return self._chat_gemini(payload)
-            elif self.provider in OPENAI_COMPATIBLE:
-                return self._chat_openai(payload)
-        except requests.exceptions.RequestException as e:
-            raise SolverException(f"Request to {self.provider} failed: {e}") from e
+        for attempt, delay in enumerate(RETRY_DELAYS + (None,)):
+            try:
+                self.usage["requests"] += 1
+                return self._send(payload)
+            except Exception as e:
+                if delay is None or not _is_transient(e):
+                    if isinstance(e, SolverException):
+                        raise
+                    raise SolverException(f"Request to {self.provider} failed: {e}") from e
+                self.usage["retries"] += 1
+                logger.warning(f"⏳ {self.provider} is unavailable ({_status_code(e) or type(e).__name__}); "
+                               f"retry {attempt + 1}/{len(RETRY_DELAYS)} in {delay} s")
+                time.sleep(delay)
+
+    def _send(self, payload: Dict) -> str:
+        if self.provider == "ollama":
+            return self._chat_ollama(payload)
+        elif self.provider == "gemini":
+            return self._chat_gemini(payload)
+        elif self.provider in OPENAI_COMPATIBLE:
+            return self._chat_openai(payload)
+
+    def _count(self, input_tokens, output_tokens):
+        self.usage["input_tokens"] += input_tokens or 0
+        self.usage["output_tokens"] += output_tokens or 0
 
     def _print_prompt(self):
         """Print the system prompt (first request only) and the new user prompt being sent."""
@@ -74,6 +126,7 @@ class Client:
 
         result = response.json()
         result_text = result.get("message").get("content")
+        self._count(result.get("prompt_eval_count"), result.get("eval_count"))
 
         self.prompt.register_assistant_message(result_text)
         logger.info("Here is your generated code:")
@@ -97,9 +150,14 @@ class Client:
         )
         if not response.ok:
             # The body explains the problem (bad key, unknown model, quota); raise_for_status drops it
-            raise SolverException(f"{name} API error {response.status_code}: {self._error_detail(response)}")
+            error = SolverException(f"{name} API error {response.status_code}: {self._error_detail(response)}")
+            error.status = response.status_code
+            raise error
 
-        result_text = response.json()["choices"][0]["message"]["content"] or ""
+        body = response.json()
+        result_text = body["choices"][0]["message"]["content"] or ""
+        usage = body.get("usage") or {}
+        self._count(usage.get("prompt_tokens"), usage.get("completion_tokens"))
 
         self.prompt.register_assistant_message(result_text)
         logger.info("Here is your generated code:")
@@ -150,12 +208,21 @@ class Client:
                 config={"system_instruction": self.system} if self.system else None
             )
             result_text = response.text
+            if not result_text:
+                raise SolverException("Gemini returned an empty response")
+            meta = getattr(response, "usage_metadata", None)
+            if meta is not None:
+                # thoughts_token_count: thinking tokens are billed as output
+                self._count(meta.prompt_token_count,
+                            (meta.candidates_token_count or 0) + (getattr(meta, "thoughts_token_count", 0) or 0))
 
             self.prompt.register_assistant_message(result_text)
             logger.info("Here is your generated code:")
             pretty_display_code(code=result_text, language="cpp", title="Generated Code")
 
             return result_text
+        except SolverException:
+            raise
         except Exception as e:
             raise SolverException(f"Gemini API error: {e}") from e
 

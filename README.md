@@ -231,6 +231,20 @@ To check the solver's last answer (`main.cpp`) for a benchmark problem on its hi
 docker compose run --rm app poetry run python scripts/score_solution.py 2061C 2043D
 ```
 
+To run the solver on benchmark problems and score every answer on the hidden tests (configuration A of
+the plan: the current loop with no extra checks):
+
+```sh
+docker compose run --rm app poetry run python scripts/run_benchmark.py            # 20 dev problems
+docker compose run --rm app poetry run python scripts/run_benchmark.py --problems 2009A 2061C
+```
+
+Each problem is solved in a copy under `runs/<date-time>/<model>/<id>/` (git-ignored), with
+`results.jsonl` per model and a `summary.md` table: how many answers passed all hidden tests, how many the
+loop accepted, and how many it accepted although they were wrong. `--resume` continues an interrupted run.
+Requests that fail with 429 or 5xx (overloaded or rate-limited provider) are retried after 10, 30, 60 and
+120 s before the attempt counts as failed.
+
 About a third of the problems are `dev` (for tuning thresholds), the rest are `test` (for the final numbers).
 The same seed and revision give the same set.
 
