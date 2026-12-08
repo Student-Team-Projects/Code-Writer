@@ -8,3 +8,9 @@
 **/main.cpp
 **/main
 **/core
+# Benchmark data: rebuild with scripts/build_dataset.py (manifest.json is committed)
+benchmark/problems/
+benchmark/hidden/
+build_dataset.log
+.idea/
+**/main.exe
