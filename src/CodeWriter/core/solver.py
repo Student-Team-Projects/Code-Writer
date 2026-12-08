@@ -1,4 +1,4 @@
-from ..utils.config_loader import Config
+from ..utils.config_loader import Config, resolve_limits
 from ..utils.file_validator import fileValidator
 from ..utils.exceptions import ExecutionError, SolverException, CompilationError
 from ..utils.logger import get_logger, pretty_print_message
@@ -9,7 +9,6 @@ from .client import Client
 from .tester import Tester
 
 from pathlib import Path
-from typing import Optional
 
 import os
 import re
@@ -36,15 +35,14 @@ def extract_code(response: str) -> str:
 
 class Solver:
 
-    def __init__(self, path : str, api_key: Optional[str] = None, ollama_url: Optional[str] = None, debug: bool = False):
+    def __init__(self, path : str, model: dict, debug: bool = False):
+        """model: one entry from Config.models() (provider, model, base_url, api_key, parameters)."""
         self.directory_path = path
         self.client = None
         self.config = Config()
+        self.model = model
+        self.parameters = model["parameters"]
         self.debug = debug
-        # CLI-provided api_key (overrides profile value when set)
-        self._cli_api_key = api_key
-        # CLI-provided ollama_url (overrides profile value when set)
-        self._cli_ollama_url = ollama_url
 
         self.system_path = PROJECT_ROOT + self.config.get("path", "system_path")
         self.user_task_path = PROJECT_ROOT + self.config.get("path", "user_task_path")
@@ -58,8 +56,11 @@ class Solver:
         self.solution_path = path + "/" + self.config.get("path", "source_file")
 
         self.compiler = Compiler()
-        self.timeout  = self.config.get("parameters", "timeout")
-        self.runner = Runner()
+        self.max_attempts = self.parameters["max_attempts"]
+        self.limits = resolve_limits(self.config.get("limits"), path, self.config.get("path", "limits_file"))
+        self.runner = Runner(self.limits["time_soft"], self.limits["time_hard"], self.limits["memory"])
+        # Tests that passed but ran longer than the soft time limit, in the last validation
+        self.soft_tle = []
         self.tester = Tester()
 
         self.prepare_system()
@@ -79,6 +80,8 @@ class Solver:
 
         # Description
         task = task.replace("{description}", description)
+        task = task.replace("{time_limit}", f"{self.limits['time_soft']:g}")
+        task = task.replace("{memory_limit}", f"{self.limits['memory']:g}")
 
         # Example Input
         input_path = os.path.join(self.public_tests_path, self.config.get("path", "input_folder"))
@@ -107,20 +110,15 @@ class Solver:
         if self.client is not None:
             raise SolverException("Conversation has been already started.")
 
-        # Get model configuration from settings
-        provider = self.config.get("model", "provider") or "ollama"
-        # Prefer CLI-provided values when available
-        api_key = self._cli_api_key or self.config.get("model", "api_key") or None
-        base_url = self._cli_ollama_url or self.config.get("model", "base_url")
-
+        model = self.model
         self.client = Client(
-            base_url=base_url,
+            base_url=model.get("base_url"),
             system=self.system,
-            model=self.config.get("model", "model"),
-            provider=provider,
-            api_key=api_key,
-            num_ctx=self.config.get("parameters", "num_ctx") or 12288,
-            think=self.config.get("parameters", "think") or False,
+            model=model["model"],
+            provider=model["provider"],
+            api_key=model.get("api_key") or None,
+            num_ctx=self.parameters.get("num_ctx") or 12288,
+            think=self.parameters.get("think") or False,
             debug=self.debug
         )
 
@@ -143,6 +141,7 @@ class Solver:
         return self.last_response
 
     def validate(self, dir: str, secret : bool) -> bool:
+        self.soft_tle = [t for t in self.soft_tle if t["secret"] != secret]
         # Compile
         try:
             binary = self.compiler.compile(self.solution_path)
@@ -176,23 +175,24 @@ class Solver:
             error_path = os.path.join(error_dir, filename)
 
             try:
-                self.runner.run(binary, input_path, output_path, error_path)
+                run = self.runner.run(binary, input_path, output_path, error_path)
             except ExecutionError as e:
-                self.last_error = {"failure_type": "ExecutionError",
+                self.last_error = {"failure_type": e.kind,
                                    "input": input_path,
                                    "output": output_path,
                                    "error_file": error_path,
                                    "secret": secret,
                                    "error_details": (
-                                        f" Runtime error: {str(e)}\n While running following test: \n---INPUT---\n" +
+                                        f" {e.kind}: {str(e)}\n While running following test: \n---INPUT---\n" +
                                         fileValidator.read_file(input_path) + "\n---OUTPUT---\n" +
                                         fileValidator.read_file(output_path) + "\n---EXPECTED---\n" +
                                         fileValidator.read_file(expected_path) + "\n---ERROR---\n" +
                                         fileValidator.read_file(error_path) + "\n")}
                 return False
-            
 
             result = self.tester.compare_files(expected_path, output_path)
+            if result and run.soft_tle:
+                self.soft_tle.append({"test": filename, "secret": secret, "time": run.time})
             if not result:
                 self.last_error = {"failure_type": "Test Case Failure",
                                    "input": input_path,

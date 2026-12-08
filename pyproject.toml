@@ -16,6 +16,10 @@ google-genai = "^2.33"
 python = "^3.12"
 requests = "^2.32"
 
+[tool.poetry.group.dataset.dependencies]
+huggingface-hub = ">=0.30"
+pyarrow = ">=18"
+
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"

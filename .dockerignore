@@ -1,0 +1,11 @@
+# The repo is mounted into the container at run time (docker-compose.yml), so the image needs no data
+.git
+.venv
+.idea
+benchmark/problems
+benchmark/hidden
+build_dataset.log
+codewriter.json
+**/__pycache__
+# poetry.lock is not tracked in git; a stale local copy would break "poetry install"
+poetry.lock

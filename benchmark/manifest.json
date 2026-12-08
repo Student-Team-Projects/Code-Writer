@@ -1,0 +1,1931 @@
+{
+  "source": "open-r1/codeforces",
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "source_split": "test",
+  "seed": 2026,
+  "filters": {
+    "rating": [
+      800,
+      2400
+    ],
+    "excluded": [
+      "interactive",
+      "multiple correct answers (has checker)",
+      "file I/O",
+      "not executable"
+    ]
+  },
+  "counts": {
+    "test": 80,
+    "dev": 40
+  },
+  "problems": [
+    {
+      "id": "1993/F1",
+      "folder": "1993F1",
+      "split": "test",
+      "rating": 2400,
+      "tags": [
+        "brute force",
+        "chinese remainder theorem",
+        "constructive algorithms",
+        "math",
+        "number theory"
+      ],
+      "title": "Dyn-scripted Robot (Easy Version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "1998/C",
+      "folder": "1998C",
+      "split": "dev",
+      "rating": 1900,
+      "tags": [
+        "binary search",
+        "brute force",
+        "constructive algorithms",
+        "greedy",
+        "implementation"
+      ],
+      "title": "Perform Operations to Maximize Score",
+      "official_tests": 3,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "1998/D",
+      "folder": "1998D",
+      "split": "test",
+      "rating": 2100,
+      "tags": [
+        "data structures",
+        "dp",
+        "graphs",
+        "greedy",
+        "shortest paths"
+      ],
+      "title": "Determine Winning Islands in Race",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "1998/E1",
+      "folder": "1998E1",
+      "split": "test",
+      "rating": 2200,
+      "tags": [
+        "binary search",
+        "brute force",
+        "data structures",
+        "divide and conquer",
+        "greedy"
+      ],
+      "title": "Eliminating Balls With Merging (Easy Version)",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2000/A",
+      "folder": "2000A",
+      "split": "test",
+      "rating": 800,
+      "tags": [
+        "implementation",
+        "math",
+        "strings"
+      ],
+      "title": "Primary Task",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2000/B",
+      "folder": "2000B",
+      "split": "test",
+      "rating": 800,
+      "tags": [
+        "two pointers"
+      ],
+      "title": "Seating in a Bus",
+      "official_tests": 3,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2000/C",
+      "folder": "2000C",
+      "split": "dev",
+      "rating": 1000,
+      "tags": [
+        "data structures",
+        "strings"
+      ],
+      "title": "Numeric String Template",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2000/D",
+      "folder": "2000D",
+      "split": "test",
+      "rating": 1200,
+      "tags": [
+        "greedy",
+        "implementation",
+        "two pointers"
+      ],
+      "title": "Right Left Wrong",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2000/E",
+      "folder": "2000E",
+      "split": "test",
+      "rating": 1400,
+      "tags": [
+        "combinatorics",
+        "data structures",
+        "greedy",
+        "math"
+      ],
+      "title": "Photoshoot for Gorillas",
+      "official_tests": 16,
+      "official_tests_complete": false,
+      "generated_tests": 13
+    },
+    {
+      "id": "2000/G",
+      "folder": "2000G",
+      "split": "test",
+      "rating": 2100,
+      "tags": [
+        "binary search",
+        "brute force",
+        "graphs",
+        "greedy",
+        "shortest paths"
+      ],
+      "title": "Call During the Journey",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2005/B1",
+      "folder": "2005B1",
+      "split": "test",
+      "rating": 1000,
+      "tags": [
+        "greedy",
+        "math",
+        "sortings"
+      ],
+      "title": "The Strict Teacher (Easy Version)",
+      "official_tests": 3,
+      "official_tests_complete": false,
+      "generated_tests": 25
+    },
+    {
+      "id": "2005/C",
+      "folder": "2005C",
+      "split": "dev",
+      "rating": 1800,
+      "tags": [
+        "dp",
+        "implementation",
+        "strings"
+      ],
+      "title": "Lazy Narek",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2005/D",
+      "folder": "2005D",
+      "split": "test",
+      "rating": 2400,
+      "tags": [
+        "binary search",
+        "brute force",
+        "data structures",
+        "divide and conquer",
+        "implementation",
+        "number theory"
+      ],
+      "title": "Alter the GCD",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2005/E1",
+      "folder": "2005E1",
+      "split": "test",
+      "rating": 2100,
+      "tags": [
+        "dp",
+        "games",
+        "greedy",
+        "implementation"
+      ],
+      "title": "Subtangle Game (Easy Version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2008/A",
+      "folder": "2008A",
+      "split": "dev",
+      "rating": 800,
+      "tags": [
+        "brute force",
+        "constructive algorithms",
+        "greedy",
+        "math"
+      ],
+      "title": "Sakurako's Exam",
+      "official_tests": 5,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2008/B",
+      "folder": "2008B",
+      "split": "dev",
+      "rating": 800,
+      "tags": [
+        "brute force",
+        "math",
+        "strings"
+      ],
+      "title": "Square or Not",
+      "official_tests": 9,
+      "official_tests_complete": false,
+      "generated_tests": 20
+    },
+    {
+      "id": "2008/C",
+      "folder": "2008C",
+      "split": "test",
+      "rating": 800,
+      "tags": [
+        "binary search",
+        "brute force",
+        "math"
+      ],
+      "title": "Longest Good Array",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2008/D",
+      "folder": "2008D",
+      "split": "test",
+      "rating": 1100,
+      "tags": [
+        "dp",
+        "dsu",
+        "graphs",
+        "math"
+      ],
+      "title": "Sakurako's Hobby",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2008/E",
+      "folder": "2008E",
+      "split": "dev",
+      "rating": 1500,
+      "tags": [
+        "brute force",
+        "data structures",
+        "dp",
+        "greedy",
+        "implementation",
+        "strings"
+      ],
+      "title": "Alternating String",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2008/F",
+      "folder": "2008F",
+      "split": "test",
+      "rating": 1400,
+      "tags": [
+        "combinatorics",
+        "math",
+        "number theory"
+      ],
+      "title": "Sakurako's Box",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2008/G",
+      "folder": "2008G",
+      "split": "test",
+      "rating": 1800,
+      "tags": [
+        "binary search",
+        "greedy",
+        "math",
+        "number theory"
+      ],
+      "title": "Sakurako's Task",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 25
+    },
+    {
+      "id": "2008/H",
+      "folder": "2008H",
+      "split": "test",
+      "rating": 2100,
+      "tags": [
+        "binary search",
+        "brute force",
+        "greedy",
+        "math",
+        "number theory"
+      ],
+      "title": "Sakurako's Test",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2009/A",
+      "folder": "2009A",
+      "split": "test",
+      "rating": 800,
+      "tags": [
+        "brute force",
+        "math"
+      ],
+      "title": "Minimize!",
+      "official_tests": 2,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2009/B",
+      "folder": "2009B",
+      "split": "test",
+      "rating": 800,
+      "tags": [
+        "brute force",
+        "implementation"
+      ],
+      "title": "osu!mania",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2009/C",
+      "folder": "2009C",
+      "split": "dev",
+      "rating": 1100,
+      "tags": [
+        "implementation",
+        "math"
+      ],
+      "title": "The Legend of Freya the Frog",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2009/D",
+      "folder": "2009D",
+      "split": "test",
+      "rating": 1400,
+      "tags": [
+        "geometry",
+        "math"
+      ],
+      "title": "Satyam and Counting",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2009/E",
+      "folder": "2009E",
+      "split": "test",
+      "rating": 1400,
+      "tags": [
+        "binary search",
+        "math",
+        "ternary search"
+      ],
+      "title": "Klee's SUPER DUPER LARGE Array!!!",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2009/F",
+      "folder": "2009F",
+      "split": "dev",
+      "rating": 1700,
+      "tags": [
+        "bitmasks",
+        "data structures",
+        "flows",
+        "math"
+      ],
+      "title": "Firefly's Queries",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2009/G1",
+      "folder": "2009G1",
+      "split": "test",
+      "rating": 1900,
+      "tags": [
+        "binary search",
+        "data structures",
+        "two pointers"
+      ],
+      "title": "Yunli's Subarray Queries (easy version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2009/G2",
+      "folder": "2009G2",
+      "split": "dev",
+      "rating": 2200,
+      "tags": [
+        "binary search",
+        "data structures",
+        "dp"
+      ],
+      "title": "Yunli's Subarray Queries (hard version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2014/C",
+      "folder": "2014C",
+      "split": "test",
+      "rating": 1100,
+      "tags": [
+        "binary search",
+        "greedy",
+        "math"
+      ],
+      "title": "Robin Hood in Town",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2014/D",
+      "folder": "2014D",
+      "split": "test",
+      "rating": 1400,
+      "tags": [
+        "brute force",
+        "data structures",
+        "greedy",
+        "sortings"
+      ],
+      "title": "Robert Hood and Mrs Hood",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2014/F",
+      "folder": "2014F",
+      "split": "dev",
+      "rating": 2000,
+      "tags": [
+        "dfs and similar",
+        "dp",
+        "greedy",
+        "trees"
+      ],
+      "title": "Sheriff's Defense",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2014/G",
+      "folder": "2014G",
+      "split": "test",
+      "rating": 2200,
+      "tags": [
+        "brute force",
+        "data structures",
+        "greedy",
+        "implementation"
+      ],
+      "title": "Milky Days",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2018/B",
+      "folder": "2018B",
+      "split": "test",
+      "rating": 1900,
+      "tags": [
+        "binary search",
+        "data structures",
+        "dp",
+        "greedy",
+        "implementation",
+        "two pointers"
+      ],
+      "title": "Speedbreaker",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2018/C",
+      "folder": "2018C",
+      "split": "test",
+      "rating": 1700,
+      "tags": [
+        "brute force",
+        "dfs and similar",
+        "greedy",
+        "sortings",
+        "trees"
+      ],
+      "title": "Tree Pruning",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2021/B",
+      "folder": "2021B",
+      "split": "test",
+      "rating": 1200,
+      "tags": [
+        "brute force",
+        "greedy",
+        "math",
+        "number theory"
+      ],
+      "title": "Maximize Mex",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2021/C1",
+      "folder": "2021C1",
+      "split": "dev",
+      "rating": 1300,
+      "tags": [
+        "constructive algorithms",
+        "greedy"
+      ],
+      "title": "Adjust The Presentation (Easy Version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2021/C2",
+      "folder": "2021C2",
+      "split": "test",
+      "rating": 1900,
+      "tags": [
+        "constructive algorithms",
+        "data structures",
+        "greedy",
+        "implementation",
+        "sortings"
+      ],
+      "title": "Adjust The Presentation (Hard Version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2021/E1",
+      "folder": "2021E1",
+      "split": "test",
+      "rating": 2300,
+      "tags": [
+        "brute force",
+        "data structures",
+        "dfs and similar",
+        "dp",
+        "dsu",
+        "fft",
+        "graphs",
+        "greedy",
+        "implementation",
+        "math",
+        "trees"
+      ],
+      "title": "Digital Village (Easy Version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2023/C",
+      "folder": "2023C",
+      "split": "dev",
+      "rating": 2400,
+      "tags": [
+        "constructive algorithms",
+        "dfs and similar",
+        "graphs",
+        "greedy",
+        "hashing",
+        "implementation",
+        "strings"
+      ],
+      "title": "C+K+S",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2025/B",
+      "folder": "2025B",
+      "split": "test",
+      "rating": 1100,
+      "tags": [
+        "combinatorics",
+        "dp",
+        "math"
+      ],
+      "title": "Binomial Coefficients, Kind Of",
+      "official_tests": 4,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2025/C",
+      "folder": "2025C",
+      "split": "test",
+      "rating": 1300,
+      "tags": [
+        "binary search",
+        "brute force",
+        "greedy",
+        "implementation",
+        "sortings",
+        "two pointers"
+      ],
+      "title": "New Game",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2025/D",
+      "folder": "2025D",
+      "split": "test",
+      "rating": 1800,
+      "tags": [
+        "brute force",
+        "data structures",
+        "dp",
+        "implementation",
+        "math",
+        "two pointers"
+      ],
+      "title": "Attribute Checks",
+      "official_tests": 5,
+      "official_tests_complete": false,
+      "generated_tests": 24
+    },
+    {
+      "id": "2025/E",
+      "folder": "2025E",
+      "split": "test",
+      "rating": 2200,
+      "tags": [
+        "combinatorics",
+        "dp",
+        "fft",
+        "greedy",
+        "math"
+      ],
+      "title": "Card Game",
+      "official_tests": 51,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2028/B",
+      "folder": "2028B",
+      "split": "dev",
+      "rating": 1400,
+      "tags": [
+        "binary search",
+        "implementation",
+        "math"
+      ],
+      "title": "Alice's Adventures in Permuting",
+      "official_tests": 4,
+      "official_tests_complete": false,
+      "generated_tests": 25
+    },
+    {
+      "id": "2028/C",
+      "folder": "2028C",
+      "split": "test",
+      "rating": 1600,
+      "tags": [
+        "binary search",
+        "dp",
+        "greedy",
+        "two pointers"
+      ],
+      "title": "Alice's Adventures in Cutting Cake",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2028/D",
+      "folder": "2028D",
+      "split": "test",
+      "rating": 2000,
+      "tags": [
+        "constructive algorithms",
+        "data structures",
+        "dp",
+        "graphs",
+        "greedy",
+        "implementation",
+        "ternary search"
+      ],
+      "title": "Alice's Adventures in Cards",
+      "official_tests": 5,
+      "official_tests_complete": false,
+      "generated_tests": 24
+    },
+    {
+      "id": "2028/E",
+      "folder": "2028E",
+      "split": "test",
+      "rating": 2300,
+      "tags": [
+        "combinatorics",
+        "dfs and similar",
+        "dp",
+        "games",
+        "greedy",
+        "math",
+        "probabilities",
+        "trees"
+      ],
+      "title": "Alice's Adventures in the Rabbit Hole",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2030/C",
+      "folder": "2030C",
+      "split": "test",
+      "rating": 1100,
+      "tags": [
+        "brute force",
+        "games",
+        "greedy"
+      ],
+      "title": "A TRUE Battle",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2030/D",
+      "folder": "2030D",
+      "split": "dev",
+      "rating": 1700,
+      "tags": [
+        "data structures",
+        "implementation",
+        "sortings"
+      ],
+      "title": "QED's Favorite Permutation",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2030/E",
+      "folder": "2030E",
+      "split": "dev",
+      "rating": 2200,
+      "tags": [
+        "combinatorics",
+        "data structures",
+        "dp",
+        "greedy",
+        "implementation",
+        "math"
+      ],
+      "title": "MEXimize the Score",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2030/F",
+      "folder": "2030F",
+      "split": "dev",
+      "rating": 2400,
+      "tags": [
+        "binary search",
+        "data structures",
+        "dp",
+        "greedy",
+        "implementation",
+        "two pointers"
+      ],
+      "title": "Orangutan Approved Subarrays",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2033/A",
+      "folder": "2033A",
+      "split": "test",
+      "rating": 800,
+      "tags": [
+        "constructive algorithms",
+        "implementation",
+        "math"
+      ],
+      "title": "Sakurako and Kosuke",
+      "official_tests": 2,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2033/B",
+      "folder": "2033B",
+      "split": "dev",
+      "rating": 900,
+      "tags": [
+        "brute force",
+        "constructive algorithms",
+        "greedy"
+      ],
+      "title": "Sakurako and Water",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2033/C",
+      "folder": "2033C",
+      "split": "test",
+      "rating": 1400,
+      "tags": [
+        "dp",
+        "greedy",
+        "two pointers"
+      ],
+      "title": "Sakurako's Field Trip",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2033/D",
+      "folder": "2033D",
+      "split": "dev",
+      "rating": 1300,
+      "tags": [
+        "data structures",
+        "dp",
+        "dsu",
+        "greedy",
+        "math"
+      ],
+      "title": "Kousuke's Assignment",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2033/E",
+      "folder": "2033E",
+      "split": "dev",
+      "rating": 1400,
+      "tags": [
+        "brute force",
+        "data structures",
+        "dfs and similar",
+        "dsu",
+        "graphs",
+        "greedy",
+        "math"
+      ],
+      "title": "Sakurako, Kosuke, and the Permutation",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2033/F",
+      "folder": "2033F",
+      "split": "test",
+      "rating": 1800,
+      "tags": [
+        "brute force",
+        "math",
+        "number theory"
+      ],
+      "title": "Kosuke's Sloth",
+      "official_tests": 9,
+      "official_tests_complete": false,
+      "generated_tests": 20
+    },
+    {
+      "id": "2033/G",
+      "folder": "2033G",
+      "split": "dev",
+      "rating": 2200,
+      "tags": [
+        "data structures",
+        "dfs and similar",
+        "dp",
+        "greedy",
+        "trees"
+      ],
+      "title": "Sakurako and Chefir",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2038/A",
+      "folder": "2038A",
+      "split": "dev",
+      "rating": 1400,
+      "tags": [
+        "games",
+        "greedy"
+      ],
+      "title": "Bonus Project",
+      "official_tests": 12,
+      "official_tests_complete": false,
+      "generated_tests": 18
+    },
+    {
+      "id": "2038/K",
+      "folder": "2038K",
+      "split": "dev",
+      "rating": 2100,
+      "tags": [
+        "brute force",
+        "dp",
+        "greedy",
+        "math",
+        "number theory"
+      ],
+      "title": "Grid Walk",
+      "official_tests": 13,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2038/L",
+      "folder": "2038L",
+      "split": "test",
+      "rating": 1400,
+      "tags": [
+        "brute force",
+        "dp",
+        "greedy",
+        "math",
+        "two pointers"
+      ],
+      "title": "Bridge Renovation",
+      "official_tests": 27,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2039/B",
+      "folder": "2039B",
+      "split": "test",
+      "rating": 1000,
+      "tags": [
+        "constructive algorithms",
+        "greedy",
+        "implementation",
+        "strings"
+      ],
+      "title": "Shohag Loves Strings",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2039/C1",
+      "folder": "2039C1",
+      "split": "dev",
+      "rating": 1200,
+      "tags": [
+        "bitmasks",
+        "brute force",
+        "math",
+        "number theory"
+      ],
+      "title": "Shohag Loves XOR (Easy Version)",
+      "official_tests": 8,
+      "official_tests_complete": false,
+      "generated_tests": 22
+    },
+    {
+      "id": "2039/C2",
+      "folder": "2039C2",
+      "split": "dev",
+      "rating": 1800,
+      "tags": [
+        "bitmasks",
+        "brute force",
+        "math",
+        "number theory"
+      ],
+      "title": "Shohag Loves XOR (Hard Version)",
+      "official_tests": 7,
+      "official_tests_complete": false,
+      "generated_tests": 22
+    },
+    {
+      "id": "2039/D",
+      "folder": "2039D",
+      "split": "test",
+      "rating": 1700,
+      "tags": [
+        "constructive algorithms",
+        "greedy",
+        "math",
+        "number theory"
+      ],
+      "title": "Shohag Loves GCD",
+      "official_tests": 8,
+      "official_tests_complete": false,
+      "generated_tests": 22
+    },
+    {
+      "id": "2041/A",
+      "folder": "2041A",
+      "split": "test",
+      "rating": 1300,
+      "tags": [
+        "implementation",
+        "sortings"
+      ],
+      "title": "The Bento Box Adventure",
+      "official_tests": 12,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2041/B",
+      "folder": "2041B",
+      "split": "test",
+      "rating": 1200,
+      "tags": [
+        "binary search",
+        "brute force",
+        "math"
+      ],
+      "title": "Bowling Frame",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2041/C",
+      "folder": "2041C",
+      "split": "test",
+      "rating": 2000,
+      "tags": [
+        "bitmasks",
+        "dfs and similar",
+        "dp"
+      ],
+      "title": "Cube",
+      "official_tests": 3,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2041/D",
+      "folder": "2041D",
+      "split": "dev",
+      "rating": 1700,
+      "tags": [
+        "brute force",
+        "dfs and similar",
+        "graphs",
+        "shortest paths"
+      ],
+      "title": "Drunken Maze",
+      "official_tests": 6,
+      "official_tests_complete": false,
+      "generated_tests": 10
+    },
+    {
+      "id": "2041/F",
+      "folder": "2041F",
+      "split": "test",
+      "rating": 2400,
+      "tags": [
+        "brute force",
+        "dfs and similar",
+        "number theory"
+      ],
+      "title": "Segmentation Folds",
+      "official_tests": 6,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2041/H",
+      "folder": "2041H",
+      "split": "test",
+      "rating": 2300,
+      "tags": [
+        "combinatorics",
+        "dp",
+        "math"
+      ],
+      "title": "Sheet Music",
+      "official_tests": 17,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2041/I",
+      "folder": "2041I",
+      "split": "test",
+      "rating": 2300,
+      "tags": [
+        "binary search",
+        "data structures",
+        "hashing",
+        "implementation",
+        "sortings",
+        "strings",
+        "trees"
+      ],
+      "title": "Auto Complete",
+      "official_tests": 4,
+      "official_tests_complete": false,
+      "generated_tests": 24
+    },
+    {
+      "id": "2041/M",
+      "folder": "2041M",
+      "split": "dev",
+      "rating": 2000,
+      "tags": [
+        "binary search",
+        "data structures",
+        "greedy",
+        "two pointers"
+      ],
+      "title": "Selection Sort",
+      "official_tests": 9,
+      "official_tests_complete": false,
+      "generated_tests": 21
+    },
+    {
+      "id": "2043/B",
+      "folder": "2043B",
+      "split": "test",
+      "rating": 1100,
+      "tags": [
+        "math",
+        "number theory"
+      ],
+      "title": "Digits",
+      "official_tests": 3,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2043/C",
+      "folder": "2043C",
+      "split": "test",
+      "rating": 1600,
+      "tags": [
+        "binary search",
+        "brute force",
+        "data structures",
+        "dp",
+        "greedy",
+        "math"
+      ],
+      "title": "Sums on Segments",
+      "official_tests": 4,
+      "official_tests_complete": false,
+      "generated_tests": 25
+    },
+    {
+      "id": "2043/D",
+      "folder": "2043D",
+      "split": "dev",
+      "rating": 1800,
+      "tags": [
+        "brute force",
+        "flows",
+        "math",
+        "number theory"
+      ],
+      "title": "Problem about GCD",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2043/E",
+      "folder": "2043E",
+      "split": "test",
+      "rating": 2300,
+      "tags": [
+        "bitmasks",
+        "brute force",
+        "data structures",
+        "dfs and similar",
+        "graphs",
+        "greedy",
+        "implementation"
+      ],
+      "title": "Matrix Transformation",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 25
+    },
+    {
+      "id": "2044/A",
+      "folder": "2044A",
+      "split": "test",
+      "rating": 800,
+      "tags": [
+        "brute force",
+        "math"
+      ],
+      "title": "Easy Problem",
+      "official_tests": 3,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2044/B",
+      "folder": "2044B",
+      "split": "test",
+      "rating": 800,
+      "tags": [
+        "implementation",
+        "strings"
+      ],
+      "title": "Normal Problem",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2044/E",
+      "folder": "2044E",
+      "split": "test",
+      "rating": 1300,
+      "tags": [
+        "binary search",
+        "greedy",
+        "implementation",
+        "math",
+        "number theory"
+      ],
+      "title": "Insane Problem",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2044/F",
+      "folder": "2044F",
+      "split": "test",
+      "rating": 1900,
+      "tags": [
+        "binary search",
+        "brute force",
+        "data structures",
+        "math",
+        "number theory"
+      ],
+      "title": "Easy Demon Problem",
+      "official_tests": 4,
+      "official_tests_complete": false,
+      "generated_tests": 25
+    },
+    {
+      "id": "2044/G1",
+      "folder": "2044G1",
+      "split": "test",
+      "rating": 1700,
+      "tags": [
+        "dfs and similar",
+        "graph matchings",
+        "graphs",
+        "implementation",
+        "trees"
+      ],
+      "title": "Medium Demon Problem (easy version)",
+      "official_tests": 3,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2044/G2",
+      "folder": "2044G2",
+      "split": "dev",
+      "rating": 1900,
+      "tags": [
+        "dfs and similar",
+        "dp",
+        "dsu",
+        "graphs",
+        "implementation",
+        "trees"
+      ],
+      "title": "Medium Demon Problem (hard version)",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2044/H",
+      "folder": "2044H",
+      "split": "dev",
+      "rating": 2100,
+      "tags": [
+        "constructive algorithms",
+        "data structures",
+        "dp",
+        "implementation",
+        "math"
+      ],
+      "title": "Hard Demon Problem",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2045/A",
+      "folder": "2045A",
+      "split": "test",
+      "rating": 1700,
+      "tags": [
+        "brute force",
+        "greedy"
+      ],
+      "title": "Scrambled Scrabble",
+      "official_tests": 19,
+      "official_tests_complete": false,
+      "generated_tests": 12
+    },
+    {
+      "id": "2045/B",
+      "folder": "2045B",
+      "split": "dev",
+      "rating": 2000,
+      "tags": [
+        "math",
+        "number theory"
+      ],
+      "title": "ICPC Square",
+      "official_tests": 69,
+      "official_tests_complete": true,
+      "generated_tests": 0
+    },
+    {
+      "id": "2045/G",
+      "folder": "2045G",
+      "split": "dev",
+      "rating": 2200,
+      "tags": [
+        "graphs",
+        "math",
+        "shortest paths"
+      ],
+      "title": "X Aura",
+      "official_tests": 5,
+      "official_tests_complete": false,
+      "generated_tests": 25
+    },
+    {
+      "id": "2045/I",
+      "folder": "2045I",
+      "split": "test",
+      "rating": 2100,
+      "tags": [
+        "data structures"
+      ],
+      "title": "Microwavable Subsequence",
+      "official_tests": 6,
+      "official_tests_complete": false,
+      "generated_tests": 20
+    },
+    {
+      "id": "2050/A",
+      "folder": "2050A",
+      "split": "dev",
+      "rating": 800,
+      "tags": [
+        "implementation"
+      ],
+      "title": "Line Breaks",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2050/B",
+      "folder": "2050B",
+      "split": "dev",
+      "rating": 1100,
+      "tags": [
+        "brute force",
+        "greedy",
+        "math"
+      ],
+      "title": "Transfusion",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2050/C",
+      "folder": "2050C",
+      "split": "test",
+      "rating": 1200,
+      "tags": [
+        "brute force",
+        "dp",
+        "math"
+      ],
+      "title": "Uninteresting Number",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2050/D",
+      "folder": "2050D",
+      "split": "test",
+      "rating": 1300,
+      "tags": [
+        "brute force",
+        "greedy",
+        "math",
+        "strings"
+      ],
+      "title": "Digital string maximization",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2050/E",
+      "folder": "2050E",
+      "split": "dev",
+      "rating": 1500,
+      "tags": [
+        "dp",
+        "implementation",
+        "strings"
+      ],
+      "title": "Three Strings",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2050/F",
+      "folder": "2050F",
+      "split": "test",
+      "rating": 1700,
+      "tags": [
+        "data structures",
+        "divide and conquer",
+        "math",
+        "number theory"
+      ],
+      "title": "Maximum modulo equality",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2050/G",
+      "folder": "2050G",
+      "split": "test",
+      "rating": 1900,
+      "tags": [
+        "dfs and similar",
+        "dp",
+        "trees"
+      ],
+      "title": "Tree Destruction",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 25
+    },
+    {
+      "id": "2051/C",
+      "folder": "2051C",
+      "split": "test",
+      "rating": 1000,
+      "tags": [
+        "constructive algorithms",
+        "implementation"
+      ],
+      "title": "Preparing for the Exam",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2051/D",
+      "folder": "2051D",
+      "split": "dev",
+      "rating": 1200,
+      "tags": [
+        "binary search",
+        "sortings",
+        "two pointers"
+      ],
+      "title": "Counting Pairs",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2051/E",
+      "folder": "2051E",
+      "split": "test",
+      "rating": 1600,
+      "tags": [
+        "binary search",
+        "brute force",
+        "data structures",
+        "greedy",
+        "sortings"
+      ],
+      "title": "Best Price",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 25
+    },
+    {
+      "id": "2051/F",
+      "folder": "2051F",
+      "split": "test",
+      "rating": 2000,
+      "tags": [
+        "brute force",
+        "greedy",
+        "implementation",
+        "math"
+      ],
+      "title": "Joker",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 24
+    },
+    {
+      "id": "2053/C",
+      "folder": "2053C",
+      "split": "test",
+      "rating": 1500,
+      "tags": [
+        "bitmasks",
+        "divide and conquer",
+        "dp",
+        "math"
+      ],
+      "title": "Bewitching Stargazer",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2053/D",
+      "folder": "2053D",
+      "split": "test",
+      "rating": 1700,
+      "tags": [
+        "binary search",
+        "data structures",
+        "greedy",
+        "math",
+        "schedules",
+        "sortings"
+      ],
+      "title": "Refined Product Optimality",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2053/E",
+      "folder": "2053E",
+      "split": "test",
+      "rating": 1900,
+      "tags": [
+        "dfs and similar",
+        "dp",
+        "games",
+        "graphs",
+        "greedy",
+        "trees"
+      ],
+      "title": "Resourceful Caterpillar Sequence",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2060/A",
+      "folder": "2060A",
+      "split": "dev",
+      "rating": 800,
+      "tags": [
+        "brute force"
+      ],
+      "title": "Fibonacciness",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2060/B",
+      "folder": "2060B",
+      "split": "test",
+      "rating": 1000,
+      "tags": [
+        "greedy",
+        "sortings"
+      ],
+      "title": "Farmer John's Card Game",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2060/C",
+      "folder": "2060C",
+      "split": "test",
+      "rating": 900,
+      "tags": [
+        "games",
+        "greedy",
+        "sortings",
+        "two pointers"
+      ],
+      "title": "Game of Mathletes",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2060/D",
+      "folder": "2060D",
+      "split": "dev",
+      "rating": 1100,
+      "tags": [
+        "greedy"
+      ],
+      "title": "Subtract Min Sort",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2060/E",
+      "folder": "2060E",
+      "split": "test",
+      "rating": 1500,
+      "tags": [
+        "dfs and similar",
+        "dsu",
+        "graphs",
+        "greedy"
+      ],
+      "title": "Graph Composition",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2060/F",
+      "folder": "2060F",
+      "split": "test",
+      "rating": 2200,
+      "tags": [
+        "combinatorics",
+        "dp",
+        "number theory"
+      ],
+      "title": "Multiplicative Arrays",
+      "official_tests": 3,
+      "official_tests_complete": false,
+      "generated_tests": 26
+    },
+    {
+      "id": "2060/G",
+      "folder": "2060G",
+      "split": "test",
+      "rating": 2400,
+      "tags": [
+        "dp",
+        "greedy",
+        "sortings"
+      ],
+      "title": "Bugged Sort",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2061/C",
+      "folder": "2061C",
+      "split": "dev",
+      "rating": 1600,
+      "tags": [
+        "2-sat",
+        "combinatorics",
+        "dp"
+      ],
+      "title": "Kevin and Puzzle",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2061/D",
+      "folder": "2061D",
+      "split": "test",
+      "rating": 1600,
+      "tags": [
+        "bitmasks",
+        "data structures"
+      ],
+      "title": "Kevin and Numbers",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2061/F1",
+      "folder": "2061F1",
+      "split": "test",
+      "rating": 2100,
+      "tags": [
+        "greedy",
+        "implementation"
+      ],
+      "title": "Kevin and Binary String (Easy Version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2063/F1",
+      "folder": "2063F1",
+      "split": "dev",
+      "rating": 2400,
+      "tags": [
+        "combinatorics",
+        "data structures",
+        "dfs and similar",
+        "dp",
+        "dsu",
+        "graphs",
+        "hashing",
+        "implementation",
+        "math",
+        "trees"
+      ],
+      "title": "Counting Is Not Fun (Easy Version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2065/C1",
+      "folder": "2065C1",
+      "split": "test",
+      "rating": 1100,
+      "tags": [
+        "binary search",
+        "dp",
+        "greedy"
+      ],
+      "title": "Skibidus and Fanum Tax (easy version)",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2065/C2",
+      "folder": "2065C2",
+      "split": "test",
+      "rating": 1300,
+      "tags": [
+        "binary search",
+        "greedy"
+      ],
+      "title": "Skibidus and Fanum Tax (hard version)",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    },
+    {
+      "id": "2065/D",
+      "folder": "2065D",
+      "split": "dev",
+      "rating": 1200,
+      "tags": [
+        "greedy",
+        "sortings"
+      ],
+      "title": "Skibidus and Sigma",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 29
+    },
+    {
+      "id": "2065/H",
+      "folder": "2065H",
+      "split": "test",
+      "rating": 2200,
+      "tags": [
+        "combinatorics",
+        "data structures",
+        "divide and conquer",
+        "dp",
+        "math",
+        "matrices"
+      ],
+      "title": "Bro Thinks He's Him",
+      "official_tests": 1,
+      "official_tests_complete": false,
+      "generated_tests": 28
+    },
+    {
+      "id": "2066/D1",
+      "folder": "2066D1",
+      "split": "test",
+      "rating": 2400,
+      "tags": [
+        "combinatorics",
+        "dp",
+        "math"
+      ],
+      "title": "Club of Young Aircraft Builders (easy version)",
+      "official_tests": 2,
+      "official_tests_complete": false,
+      "generated_tests": 27
+    }
+  ]
+}

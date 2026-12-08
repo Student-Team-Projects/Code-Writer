@@ -11,6 +11,13 @@ services:
       - TERM=xterm-256color
       - COLORTERM=truecolor
       - PYTHONUNBUFFERED=1
+      # Ignore a local .venv from the mounted project folder; use the one built into the image
+      - POETRY_VIRTUALENVS_IN_PROJECT=false
+      # API keys are taken from your shell (used when codewriter.json has no api_key)
+      - GEMINI_API_KEY
+      - OPENAI_API_KEY
+      - MISTRAL_API_KEY
+      - DEEPSEEK_API_KEY
     volumes:
       - .:/app
     command: poetry run python src/main.py
