@@ -297,6 +297,15 @@ time out on such tests, which looked like false vouches. Scoring now skips the t
 
 New problems need the same audit before their results count.
 
+## Transcripts
+
+Every conversation with a model is written next to its result: `transcript.json` beside each solution's
+`main.cpp`, and `agents/<role>.transcript.json` for the validator, generator and brute force. A transcript holds
+the system prompt and, for every turn, what was sent, the model's reasoning (when the provider returns it:
+DeepSeek, Groq, OpenRouter, Ollama), the reply, why a follow-up was sent (for example `Test Case Failure`),
+tokens, time and whether the reply came from the cache. Reasoning is stored in the cache too, so reruns keep it;
+cache entries made before transcripts existed have none.
+
 ## Reply cache
 
 Every model reply is saved in `cache/llm/` (git-ignored), keyed by provider, model, the whole conversation and a

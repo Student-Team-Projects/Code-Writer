@@ -1,5 +1,6 @@
 """A model writes a helper program (validator, generator, brute force); we compile and check it, and send
 problems back for a fix, like the solver's loop does for solutions."""
+import json
 import os
 import subprocess
 import time
@@ -106,7 +107,11 @@ class ProgramAgent:
                         return binary
                 logger.warning(f"{self.role}: {self.last_problem.splitlines()[0]}")
                 message = prompt("fix", details=self.last_problem)
+                client.next_reason = self.last_problem.splitlines()[0][:200]
             logger.error(f"❌ {self.role}: gave up after {self.attempts} attempt(s)")
             return None
         finally:
             self.usage = dict(client.usage)
+            transcript = dict(client.transcript(), result="ready" if self.last_problem is None else "gave up")
+            (self.workdir / f"{self.role}.transcript.json").write_text(
+                json.dumps(transcript, indent=2, ensure_ascii=False), encoding="utf-8")

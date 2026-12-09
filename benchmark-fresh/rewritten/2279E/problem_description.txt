@@ -1,0 +1,57 @@
+# Silent Alarm
+
+Time limit: 7 s. Memory limit: 16 MB.
+
+Note that the memory limit is smaller than usual.
+
+A security corridor has $n$ sensors in a row; sensor $j$ stores a code $c_j$. A technician may perform the following step any number of times: pick two neighbouring sensors $j$ and $j+1$ ($1 \le j \le n-1$) and overwrite the code of exactly one of them (either sensor $j$ or sensor $j+1$, the technician's choice) with $c_j \oplus c_{j+1}$, the bitwise exclusive OR of their two current codes. The other sensor keeps its code.
+
+The alarm switches off the moment any sensor stores the code $0$. What is the smallest number of steps after which the alarm can be off? If the alarm can never be switched off, report $-1$. (If some code is $0$ from the start, the answer is $0$.)
+
+## Input
+
+The first line contains an integer $q$ ($1 \le q \le 10$), the number of corridors. Each corridor is described by two lines.
+
+The first line contains an integer $n$ ($1 \le n \le 100$), the number of sensors.
+
+The second line contains $n$ integers $c_1, c_2, \ldots, c_n$ ($0 \le c_j < 2^{25}$), the initial codes.
+
+The total number of sensors over all corridors is at most $100$.
+
+## Output
+
+For each corridor, print one integer: the minimum number of steps needed to switch the alarm off, or $-1$ if it is impossible.
+
+## Example 1
+
+Input:
+
+```
+5
+3
+1 2 1
+4
+4 2 3 1
+5
+1 2 4 8 16
+3
+0 1 2
+1
+1234
+```
+
+Output:
+
+```
+3
+2
+-1
+0
+-1
+```
+
+## Note
+
+For the first corridor, one way is: overwrite sensor $1$ with $1 \oplus 2 = 3$, giving codes $3, 2, 1$; overwrite sensor $2$ with $3 \oplus 2 = 1$, giving $3, 1, 1$; overwrite sensor $3$ with $1 \oplus 1 = 0$. That is $3$ steps.
+
+For the third corridor, no sequence of steps ever produces the code $0$.

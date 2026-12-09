@@ -76,6 +76,10 @@ class Client:
         # "reasoning_effort": "low"} to stay under Groq's free 8000 tokens per minute
         self.options = dict(options or {})
         self.cache_tag = cache_tag  # see core/cache.py: tells apart independent samples of the same prompt
+        # Every exchange of this conversation, for transcript.json (see transcript())
+        self.turns: List[Dict] = []
+        self.next_reason: Optional[str] = None  # why the next message is sent (set by the caller)
+        self._last_reasoning: Optional[str] = None
         
         if self.provider not in PROVIDERS:
             raise ValueError(f"Unsupported provider: {self.provider}. Choose one of: {', '.join(PROVIDERS)}.")
@@ -96,22 +100,31 @@ class Client:
 
         k = cache.key(self.provider, self.model_name, self.think, self.cache_tag, self.prompt.get_messages(),
                       self.options)
+        started = time.monotonic()
+        reason, self.next_reason = self.next_reason, None
         hit = cache.load(k)
         if hit is not None:
             self.usage["cache_hits"] += 1
             self._count(hit.get("input_tokens"), hit.get("output_tokens"))
             self.prompt.register_assistant_message(hit["reply"])
             logger.info(f"💾 {self.provider} {self.model_name}: reply from cache ({self.cache_tag})")
+            self._record(message, hit["reply"], hit.get("reasoning"), reason, hit.get("input_tokens"),
+                         hit.get("output_tokens"), started, cached=True)
             return hit["reply"]
 
         for attempt, delay in enumerate(RETRY_DELAYS + (None,)):
             try:
                 self.usage["requests"] += 1
                 before = (self.usage["input_tokens"], self.usage["output_tokens"])
+                self._last_reasoning = None
                 reply = self._send(payload)
+                tokens_in = self.usage["input_tokens"] - before[0]
+                tokens_out = self.usage["output_tokens"] - before[1]
                 cache.save(k, {"provider": self.provider, "model": self.model_name, "tag": self.cache_tag,
-                               "reply": reply, "input_tokens": self.usage["input_tokens"] - before[0],
-                               "output_tokens": self.usage["output_tokens"] - before[1]})
+                               "reply": reply, "reasoning": self._last_reasoning, "input_tokens": tokens_in,
+                               "output_tokens": tokens_out})
+                self._record(message, reply, self._last_reasoning, reason, tokens_in, tokens_out, started,
+                             cached=False)
                 return reply
             except Exception as e:
                 if delay is None or not _is_transient(e):
@@ -122,6 +135,19 @@ class Client:
                 logger.warning(f"⏳ {self.provider} is unavailable ({_status_code(e) or type(e).__name__}); "
                                f"retry {attempt + 1}/{len(RETRY_DELAYS)} in {delay} s")
                 time.sleep(delay)
+
+    def _record(self, message, reply, reasoning, reason, tokens_in, tokens_out, started, cached):
+        self.turns.append({"turn": len(self.turns) + 1, "reason": reason, "request": message,
+                           "reasoning": reasoning, "reply": reply, "input_tokens": tokens_in,
+                           "output_tokens": tokens_out, "seconds": round(time.monotonic() - started, 1),
+                           "from_cache": cached})
+
+    def transcript(self) -> Dict:
+        """The whole conversation: what was sent, the model's reasoning (if the provider returns it), the reply,
+        why each follow-up was sent, tokens and time. Replies from the cache keep the reasoning stored with them."""
+        return {"provider": self.provider, "model": self.model_name, "tag": self.cache_tag,
+                "options": self.options or None, "system": self.system, "usage": dict(self.usage),
+                "turns": self.turns}
 
     def _send(self, payload: Dict) -> str:
         if self.provider == "ollama":
@@ -152,6 +178,7 @@ class Client:
 
         result = response.json()
         result_text = result.get("message").get("content")
+        self._last_reasoning = result.get("message").get("thinking") or None
         self._count(result.get("prompt_eval_count"), result.get("eval_count"))
 
         self.prompt.register_assistant_message(result_text)
@@ -181,7 +208,9 @@ class Client:
             raise error
 
         body = response.json()
-        result_text = body["choices"][0]["message"]["content"] or ""
+        message = body["choices"][0]["message"]
+        result_text = message["content"] or ""
+        self._last_reasoning = message.get("reasoning_content") or message.get("reasoning") or None
         usage = body.get("usage") or {}
         self._count(usage.get("prompt_tokens"), usage.get("completion_tokens"))
 

@@ -1,0 +1,62 @@
+# Teams of Towers
+
+Time limit: 8 s. Memory limit: 256 MB.
+
+Two robots, Rook and Bishop, play the following game on several towers of tokens. They move in turns; in one move a robot chooses one tower that still has tokens and takes away any positive number of tokens from it. A robot that cannot make a move loses. Both robots always play perfectly.
+
+Rook has $n$ towers whose heights $p_1, p_2, \ldots, p_n$ are distinct positive integers. Before the game, Rook splits the towers into $g$ teams (every tower goes to exactly one team). Then Bishop chooses one team and keeps any non-empty selection of towers from that team (Bishop may keep only some towers of the team), and all other towers are removed. Finally the game is played on the kept towers, and Rook moves first.
+
+Rook wants a split such that he wins the game whatever Bishop keeps. Find the smallest possible number of teams $g$ and one such split.
+
+The input is encoded, see below. Because of the encoding, you will in effect need the smallest number of teams for every prefix $p_1, \ldots, p_i$, but you only print a split for all $n$ towers.
+
+## Input
+
+The first line contains an integer $T$ ($1 \le T \le 100$), the number of tests.
+
+The first line of each test contains one integer $n$ ($1 \le n \le 7000$).
+
+The second line contains $n$ integers $a_1, a_2, \ldots, a_n$ ($0 \le a_i \le 10^9$).
+
+Decoding: let $g_i$ be the smallest number of teams for the towers $p_1, \ldots, p_{i-1}$, with $g_1 = 0$. Then $p_i = a_i \oplus g_i$, where $\oplus$ is bitwise exclusive OR. It is guaranteed that $1 \le p_i \le 2n$ and that all $p_i$ are distinct.
+
+The sum of $n$ over all tests is at most $7000$.
+
+## Output
+
+For each test, first print $g$, the smallest number of teams for all $n$ towers. Then print $g$ lines, one per team: first the number of towers $\ell$ in the team ($1 \le \ell \le n$), then the heights of those $\ell$ towers.
+
+If several splits are optimal, print any of them. A valid split always exists.
+
+## Example 1
+
+Input:
+
+```
+3
+3
+1 3 2
+6
+1 3 2 6 7 10
+9
+18 12 17 3 6 4 13 11 9
+```
+
+Output:
+
+```
+2
+2 1 2
+1 3
+2
+3 1 2 4
+3 3 5 8
+3
+4 16 4 2 9
+4 6 15 18 13
+1 11
+```
+
+## Note
+
+Decoding the first test: $g_1 = 0$, so $p_1 = 1 \oplus 0 = 1$. One team suffices for the tower $[1]$ (Rook takes the only token and wins), so $g_2 = 1$ and $p_2 = 3 \oplus 1 = 2$. One team also suffices for $[1, 2]$, so $g_3 = 1$ and $p_3 = 2 \oplus 1 = 3$. The heights are $1, 2, 3$; two teams are needed, for example $\{1, 2\}$ and $\{3\}$.

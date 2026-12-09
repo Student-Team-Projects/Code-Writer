@@ -10,6 +10,7 @@ from .tester import Tester
 
 from pathlib import Path
 
+import json
 import os
 import re
 
@@ -134,6 +135,7 @@ class Solver:
         #prepare error message
         self.prepare_error_fix()
         message = self.error_fix
+        self.client.next_reason = (self.last_error or {}).get("failure_type")
 
         return self.save_solution(self.client.chat(message))
 
@@ -141,7 +143,16 @@ class Solver:
         self.last_response = extract_code(response)
         with open(self.solution_path, "w") as f:
             f.write(self.last_response)
+        self.write_transcript()
         return self.last_response
+
+    def write_transcript(self):
+        """transcript.json next to main.cpp: the whole conversation, see Client.transcript()."""
+        if self.client is None:
+            return
+        path = os.path.join(self.directory_path, "transcript.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(self.client.transcript(), f, indent=2, ensure_ascii=False)
 
     def validate(self, dir: str, secret : bool) -> bool:
         self.soft_tle = [t for t in self.soft_tle if t["secret"] != secret]

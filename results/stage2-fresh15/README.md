@@ -19,3 +19,6 @@ Codeforces by hand; all 14 got OK (`codeforces-verdicts.csv`).
   Codeforces accepted it (most likely an invalid or too strict generated input; not yet analysed).
 - To measure what the checks are worth, the setting needs solutions that are actually wrong: harder problems
   (2800+) or weaker models.
+
+`solutions/` holds the 14 solutions that Codeforces accepted (deepseek-flash, sample 1 of each problem), as they
+were submitted.
