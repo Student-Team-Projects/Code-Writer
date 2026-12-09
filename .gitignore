@@ -21,3 +21,5 @@ codewriter.json
 runs/
 runs_*.log
 cache/
+benchmark-fresh/problems/
+benchmark-fresh/submissions/

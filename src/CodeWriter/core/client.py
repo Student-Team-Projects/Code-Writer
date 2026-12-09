@@ -19,6 +19,7 @@ OPENAI_COMPATIBLE = {
     "openai": ("https://api.openai.com/v1", "OpenAI"),
     "mistral": ("https://api.mistral.ai/v1", "Mistral"),
     "deepseek": ("https://api.deepseek.com", "DeepSeek"),
+    "groq": ("https://api.groq.com/openai/v1", "Groq"),
 }
 PROVIDERS = ("ollama", "gemini") + tuple(OPENAI_COMPATIBLE)
 

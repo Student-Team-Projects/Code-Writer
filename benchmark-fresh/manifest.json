@@ -1,0 +1,275 @@
+{
+  "source": "codeforces.com (statements and examples only; no hidden tests)",
+  "after": "2026-10-18",
+  "seed": 2026,
+  "buckets": [
+    "1700-2000:5",
+    "2100-2400:5",
+    "2500-2900:5"
+  ],
+  "built": "2026-12-09T17:05:14+00:00",
+  "problems": [
+    {
+      "id": "2279/B",
+      "folder": "2279B",
+      "split": "fresh",
+      "rating": 1700,
+      "title": "Balanced Subsets",
+      "date": "2026-11-07",
+      "url": "https://codeforces.com/contest/2279/problem/B",
+      "tags": [
+        "bitmasks",
+        "combinatorics",
+        "dp"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2279/C",
+      "folder": "2279C",
+      "split": "fresh",
+      "rating": 1800,
+      "title": "Anti-Productive",
+      "date": "2026-11-07",
+      "url": "https://codeforces.com/contest/2279/problem/C",
+      "tags": [
+        "brute force",
+        "greedy",
+        "math",
+        "sortings"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2285/D",
+      "folder": "2285D",
+      "split": "fresh",
+      "rating": 1800,
+      "title": "Reverse Partition",
+      "date": "2026-11-15",
+      "url": "https://codeforces.com/contest/2285/problem/D",
+      "tags": [
+        "binary search",
+        "combinatorics",
+        "data structures",
+        "math"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2278/F",
+      "folder": "2278F",
+      "split": "fresh",
+      "rating": 1900,
+      "title": "Modulo and Counting",
+      "date": "2026-10-31",
+      "url": "https://codeforces.com/contest/2278/problem/F",
+      "tags": [
+        "dp",
+        "math",
+        "number theory"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2283/E",
+      "folder": "2283E",
+      "split": "fresh",
+      "rating": 1900,
+      "title": "Partition of a Binary String",
+      "date": "2026-11-04",
+      "url": "https://codeforces.com/contest/2283/problem/E",
+      "tags": [
+        "combinatorics",
+        "dp"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2272/E",
+      "folder": "2272E",
+      "split": "fresh",
+      "rating": 2100,
+      "title": "Memory Cell Interception",
+      "date": "2026-10-26",
+      "url": "https://codeforces.com/contest/2272/problem/E",
+      "tags": [
+        "binary search",
+        "greedy",
+        "two pointers"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2278/G",
+      "folder": "2278G",
+      "split": "fresh",
+      "rating": 2200,
+      "title": "0s and 1s",
+      "date": "2026-10-31",
+      "url": "https://codeforces.com/contest/2278/problem/G",
+      "tags": [
+        "bitmasks",
+        "dfs and similar",
+        "dp",
+        "hashing",
+        "number theory",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2272/F",
+      "folder": "2272F",
+      "split": "fresh",
+      "rating": 2300,
+      "title": "Tree Reduction Game",
+      "date": "2026-10-26",
+      "url": "https://codeforces.com/contest/2272/problem/F",
+      "tags": [
+        "dfs and similar",
+        "dp",
+        "games",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2277/D2",
+      "folder": "2277D2",
+      "split": "fresh",
+      "rating": 2300,
+      "title": "Number Operating (Hard Version)",
+      "date": "2026-10-24",
+      "url": "https://codeforces.com/contest/2277/problem/D2",
+      "tags": [
+        "bitmasks",
+        "brute force",
+        "divide and conquer",
+        "dp"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2272/G",
+      "folder": "2272G",
+      "split": "fresh",
+      "rating": 2400,
+      "title": "Ranges",
+      "date": "2026-10-26",
+      "url": "https://codeforces.com/contest/2272/problem/G",
+      "tags": [
+        "data structures",
+        "divide and conquer",
+        "dsu"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2285/E",
+      "folder": "2285E",
+      "split": "fresh",
+      "rating": 2500,
+      "title": "Arithmetic Subarray",
+      "date": "2026-11-15",
+      "url": "https://codeforces.com/contest/2285/problem/E",
+      "tags": [
+        "data structures",
+        "greedy",
+        "implementation",
+        "sortings",
+        "two pointers"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2285/F",
+      "folder": "2285F",
+      "split": "fresh",
+      "rating": 2600,
+      "title": "Mooclear Reactor 3",
+      "date": "2026-11-15",
+      "url": "https://codeforces.com/contest/2285/problem/F",
+      "tags": [
+        "data structures",
+        "divide and conquer",
+        "dsu",
+        "graphs"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2283/G",
+      "folder": "2283G",
+      "split": "fresh",
+      "rating": 2700,
+      "title": "Order Statistics on the Graph",
+      "date": "2026-11-04",
+      "url": "https://codeforces.com/contest/2283/problem/G",
+      "tags": [
+        "bitmasks",
+        "brute force",
+        "sortings"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2284/F",
+      "folder": "2284F",
+      "split": "fresh",
+      "rating": 2700,
+      "title": "Fun Times",
+      "date": "2026-11-06",
+      "url": "https://codeforces.com/contest/2284/problem/F",
+      "tags": [
+        "combinatorics",
+        "data structures",
+        "dp",
+        "math",
+        "matrices"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2279/E",
+      "folder": "2279E",
+      "split": "fresh",
+      "rating": 2800,
+      "title": "Save Me!",
+      "date": "2026-11-07",
+      "url": "https://codeforces.com/contest/2279/problem/E",
+      "tags": [
+        "brute force",
+        "dfs and similar",
+        "matrices",
+        "meet-in-the-middle"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    }
+  ],
+  "skipped": [
+    {
+      "id": "2284C2",
+      "reason": "several correct answers ('output any')"
+    },
+    {
+      "id": "2272D",
+      "reason": "several correct answers ('output any')"
+    }
+  ]
+}

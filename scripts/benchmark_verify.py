@@ -52,10 +52,12 @@ THRESHOLDS = (0.2, 0.4, 0.5, 0.6, 0.8, 1.0)
 PRICES = {"deepseek-flash": (0.30, 1.20), "deepseek-v4-pro": (1.32, 3.96)}
 
 
-def configs(main: str, second: str) -> dict:
+def configs(main: str, second: str, strong: str = "-") -> dict:
     m = [f"{main}-{i}" for i in range(1, 6)]
     c = m[:3] + [f"{second}-1", f"{second}-2"]
+    e = [f"{strong}-{i}" for i in range(1, 6)]
     return {
+        "E": (e, Settings()),
         "B": (m, Settings(use_brute=False)),
         "C": (c, Settings(use_brute=False)),
         "D": (c, Settings()),
@@ -91,27 +93,40 @@ def score_sample(sample_dir: Path, hidden: Path, model: dict) -> dict:
     done = sample_dir / "score.json"
     if done.is_file():
         return json.loads(done.read_text(encoding="utf-8"))
-    result = score(sample_dir, hidden, model) if (sample_dir / "main.cpp").is_file() else {"correct": False}
+    if not (sample_dir / "main.cpp").is_file():
+        result = {"correct": False}
+    elif not hidden.is_dir():
+        result = {"correct": None, "hidden_failure": "no hidden tests: needs a Codeforces verdict"}
+    else:
+        result = score(sample_dir, hidden, model)
     done.write_text(json.dumps(result), encoding="utf-8")
     return result
 
 
 def summarize(rows: list, names: list) -> str:
-    lines = ["| Config | Problems | Vouched | Correct of vouched | Precision | Coverage | False vouch | "
-             "False refusal | Tokens/problem | Cost/problem |", "|---|---|---|---|---|---|---|---|---|---|"]
+    """Correctness can be True, False or None (no hidden tests and no Codeforces verdict yet)."""
+    def count(rs):
+        good = sum(r["chosen_correct"] is True for r in rs)
+        bad = sum(r["chosen_correct"] is False for r in rs)
+        return good, bad, len(rs) - good - bad
+
+    def cell(good, bad, unknown):
+        known = good + bad
+        text = f"{good}/{known} ({good / known:.0%})" if known else "-"
+        return text + (f", {unknown} awaiting verdicts" if unknown else "")
+
+    lines = ["| Config | Problems | Vouched | Correct of vouched (precision) | Coverage | False vouch | "
+             "False refusal | Tokens/problem | Cost/problem |", "|---|---|---|---|---|---|---|---|---|"]
     for name in names:
         rs = [r for r in rows if r["config"] == name]
         if not rs:
             continue
         v = [r for r in rs if r["verdict"] == "vouch"]
-        ok = sum(r["chosen_correct"] for r in v)
-        refusal = sum(r["verdict"] != "vouch" and r["pool_has_correct"] for r in rs)
+        good, bad, unknown = count(v)
+        refusal = sum(r["verdict"] != "vouch" and r["pool_has_correct"] is True for r in rs)
         n = len(rs)
-        lines.append(f"| {name} | {n} | {len(v)} | {ok} | {ok / len(v):.0%} | {len(v) / n:.0%} | {len(v) - ok} | "
-                     f"{refusal} | {sum(r['tokens'] for r in rs) // n:,} | ${sum(r['cost'] for r in rs) / n:.3f} |"
-                     if v else
-                     f"| {name} | {n} | 0 | 0 | - | 0% | 0 | {refusal} | {sum(r['tokens'] for r in rs) // n:,} | "
-                     f"${sum(r['cost'] for r in rs) / n:.3f} |")
+        lines.append(f"| {name} | {n} | {len(v)} | {cell(good, bad, unknown)} | {len(v) / n:.0%} | {bad} | "
+                     f"{refusal} | {sum(r['tokens'] for r in rs) // n:,} | ${sum(r['cost'] for r in rs) / n:.3f} |")
     lines += ["", "Threshold sweep (share of the pool the largest group needs; other checks unchanged):", "",
               "| Config | " + " | ".join(f"t={t:g}" for t in THRESHOLDS) + " |",
               "|---|" + "---|" * len(THRESHOLDS)]
@@ -122,10 +137,10 @@ def summarize(rows: list, names: list) -> str:
         cells = []
         for t in THRESHOLDS:
             v = [r for r in rs if r["checks_passed"] and r["share"] >= t - 1e-9]
-            ok = sum(r["chosen_correct"] for r in v)
-            cells.append(f"{ok}/{len(v)} ({len(v) / len(rs):.0%} cov)" if v else "0/0")
+            good, bad, unknown = count(v)
+            cells.append(f"{cell(good, bad, unknown)}, cov {len(v) / len(rs):.0%}" if v else "0 vouched")
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
-    lines += ["", "Cells of the sweep: correct vouches / vouches (coverage). Precision target: 95%."]
+    lines += ["", "Precision target: 95%. False refusal: \"not sure\" although a pool solution is known to be correct."]
     return "\n".join(lines) + "\n"
 
 
@@ -158,30 +173,50 @@ def rescore(out: Path, run_name: str, args, problems: list, table: dict, main_mo
     return 0
 
 
+def correct_of(scores: dict, folder: str, name: str):
+    """True / False from the hidden tests or a recorded Codeforces verdict; None when unknown."""
+    return scores.get((folder, name), {}).get("correct")
+
+
+def any_correct(values):
+    values = list(values)
+    if any(v is True for v in values):
+        return True
+    return None if any(v is None for v in values) else False
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-c", "--config", help="config file (default: ./codewriter.json)")
-    ap.add_argument("--main-model", default="deepseek", help="model name in the config for the main pool and agents")
+    ap.add_argument("--main-model", default="deepseek", help="model of the main pool (A, B, C, D)")
     ap.add_argument("--second-model", default="gemini", help="second model for configurations C and D")
+    ap.add_argument("--strong-model", default="deepseek", help="model of configuration E")
+    ap.add_argument("--agent-model", help="model that writes validator, generator and brute force (default: main)")
     ap.add_argument("--configs", nargs="+", default=["A", "B", "C", "D"])
-    ap.add_argument("--split", choices=("dev", "test"), default="dev")
+    ap.add_argument("--split", choices=("dev", "test", "fresh"), default="dev")
     ap.add_argument("-n", type=int, default=20)
     ap.add_argument("--problems", nargs="+")
     ap.add_argument("--fixes", type=int, default=2, help="fix requests per pool sample (default 2)")
     ap.add_argument("--workers", type=int, default=6, help="parallel requests to the main model")
     ap.add_argument("--second-workers", type=int, default=1, help="parallel requests to the second model")
+    ap.add_argument("--strong-workers", type=int, default=6, help="parallel requests to the strong model")
     ap.add_argument("--benchmark", type=Path, default=ROOT / "benchmark")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--rescore", action="store_true",
                     help="no models, no verification: score every pool sample of --out again (after a change to "
                          "benchmark/invalid_tests.json) and recompute the rows and summary of these configurations")
+    ap.add_argument("--verdicts", type=Path,
+                    help="CSV of Codeforces verdicts (from the submission pack) for problems without hidden tests; "
+                         "recomputes the rows and summary of these configurations, no models are called")
     args = ap.parse_args()
 
     try:
         cfg = Config.load(args.config)
+        uses = set("".join(c[0] for c in args.configs))
         main_model = cfg.models(args.main_model)[0]
-        needs_second = any(c[0] in "CD" for c in args.configs)
-        second_model = cfg.models(args.second_model)[0] if needs_second else None
+        second_model = cfg.models(args.second_model)[0] if uses & set("CD") else None
+        strong_model = cfg.models(args.strong_model)[0] if "E" in uses else None
+        agent_model = cfg.models(args.agent_model)[0] if args.agent_model else main_model
     except ConfigurationException as e:
         logger.error(f"❌ {e}")
         return 2
@@ -194,46 +229,53 @@ def main() -> int:
         problems = pick(manifest, args.split, args.n)
     out = args.out or ROOT / "runs" / "stage2" / datetime.now().strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
-    table = configs(main_model["name"], second_model["name"] if second_model else "-")
+    table = configs(main_model["name"], second_model["name"] if second_model else "-",
+                    strong_model["name"] if strong_model else "-")
     unknown = [c for c in args.configs if c != "A" and c not in table]
     if unknown:
         logger.error(f"❌ unknown configuration(s) {unknown}; known: A, {', '.join(table)}")
         return 2
     # Several runs can share one output folder (and its pools); each writes its own rows and summary
     run_name = "-".join(args.configs) + (f"-{len(problems)}p" if args.problems else "")
+    rows_file = out / f"rows-{run_name}.jsonl"
+    models = {m["name"]: m for m in (main_model, second_model, strong_model) if m}
     logger.info(f"{len(problems)} problems, configurations {args.configs} → {out}")
 
     if args.rescore:
         return rescore(out, run_name, args, problems, table, main_model, second_model)
+    if args.verdicts:
+        return apply_verdicts(args.verdicts, rows_file, out, run_name, problems, table, main_model, args)
 
-    # 1. Pools: every sample every configuration might need, in parallel per model
+    # 1. Pools: every sample the chosen configurations need, in parallel, one thread pool per model
+    needed = {f"{main_model['name']}-1"} if "A" in args.configs else set()
+    for c in args.configs:
+        if c != "A":
+            needed.update(table[c][0])
+    workers = {main_model["name"]: args.workers}
+    if second_model:
+        workers[second_model["name"]] = args.second_workers
+    if strong_model:
+        workers.setdefault(strong_model["name"], args.strong_workers)
+    executors = {name: ThreadPoolExecutor(w) for name, w in workers.items()}
     jobs = {}  # (folder, sample name) -> future
-    lock = threading.Lock()
-    with ThreadPoolExecutor(args.workers) as main_pool, ThreadPoolExecutor(args.second_workers) as second_pool:
-        for p in problems:
-            pdir = args.benchmark / "problems" / p["folder"]
-            for i in range(1, 6):
-                name = f"{main_model['name']}-{i}"
-                jobs[p["folder"], name] = main_pool.submit(make_sample, pdir, out / p["folder"] / "pool" / name,
-                                                           main_model, i, args.fixes)
-            if second_model:
-                for i in (1, 2):
-                    name = f"{second_model['name']}-{i}"
-                    jobs[p["folder"], name] = second_pool.submit(make_sample, pdir, out / p["folder"] / "pool" / name,
-                                                                 second_model, i, args.fixes)
-        samples = {}
-        for key, future in jobs.items():
-            try:
-                samples[key] = future.result()
-            except Exception as e:  # one broken sample must not stop the run
-                logger.error(f"❌ sample {key}: {e}")
-                samples[key] = {"accepted": False, "api_error": str(e)[:300]}
-            with lock:
-                done = len(samples)
-            if done % 10 == 0:
-                logger.info(f"📦 samples ready: {done}/{len(jobs)}")
+    for p in problems:
+        pdir = args.benchmark / "problems" / p["folder"]
+        for name in sorted(needed):
+            model_name, index = name.rsplit("-", 1)
+            jobs[p["folder"], name] = executors[model_name].submit(
+                make_sample, pdir, out / p["folder"] / "pool" / name, models[model_name], int(index), args.fixes)
+    samples = {}
+    for key, future in jobs.items():
+        try:
+            samples[key] = future.result()
+        except Exception as e:  # one broken sample must not stop the run
+            logger.error(f"❌ sample {key}: {e}")
+            samples[key] = {"accepted": False, "api_error": str(e)[:300]}
+        if len(samples) % 10 == 0:
+            logger.info(f"📦 samples ready: {len(samples)}/{len(jobs)}")
+    for ex in executors.values():
+        ex.shutdown()
 
-    rows_file = out / f"rows-{run_name}.jsonl"
     rows = []
     if rows_file.is_file():  # rows of a previous, interrupted run with the same configurations are kept
         rows = [json.loads(line) for line in rows_file.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -243,11 +285,11 @@ def main() -> int:
         folder = p["folder"]
         pool_dir = out / folder / "pool"
         hidden = args.benchmark / "hidden" / folder
-        models = {main_model["name"]: main_model, **({second_model["name"]: second_model} if second_model else {})}
-        scores = {name: score_sample(pool_dir / name, hidden, main_model) for (f, name) in jobs if f == folder}
+        scores = {(folder, name): score_sample(pool_dir / name, hidden, main_model) for (f, name) in jobs if f == folder}
         sample_usage = {name: samples[folder, name] for (f, name) in jobs if f == folder}
+        known = sorted(n for (f, n), s in scores.items() if s.get("correct"))
         logger.info(f"[{k}/{len(problems)}] {p['id']} (rating {p['rating']}): correct samples "
-                    f"{sorted(n for n, s in scores.items() if s['correct'])}")
+                    f"{known if hidden.is_dir() else 'unknown (no hidden tests)'}")
 
         def sample_cost(names):
             tokens = sum(sample_usage[n].get("input_tokens", 0) + sample_usage[n].get("output_tokens", 0) for n in names)
@@ -263,9 +305,9 @@ def main() -> int:
                 accepted = sample_usage[first].get("accepted", False)
                 rows.append({"problem": p["id"], "rating": p["rating"], "config": "A",
                              "verdict": "vouch" if accepted else "not sure", "chosen": first if accepted else None,
-                             "chosen_correct": bool(accepted and scores[first]["correct"]),
-                             "pool_has_correct": scores[first]["correct"], "tokens": tokens, "cost": dollars,
-                             "reason": "passed the examples" if accepted else "failed the examples"})
+                             "chosen_correct": correct_of(scores, folder, first) if accepted else False,
+                             "pool_has_correct": correct_of(scores, folder, first), "tokens": tokens,
+                             "cost": dollars, "reason": "passed the examples" if accepted else "failed the examples"})
                 continue
             names, settings = table[cname]
             solutions = {}
@@ -276,29 +318,93 @@ def main() -> int:
                         solutions[n] = Compiler().compile(str(src), flags=["-Wno-error"])
                     except CompilationError:
                         pass
-            verifier = Verifier(args.benchmark / "problems" / folder, out / folder / cname, main_model, main_model,
+            verifier = Verifier(args.benchmark / "problems" / folder, out / folder / cname, agent_model, agent_model,
                                 settings)
             report = verifier.verify(solutions)
             agent_tokens = sum(a.get("input_tokens", 0) + a.get("output_tokens", 0) for a in report.agents.values())
-            agent_cost = sum(cost(main_model, a) for a in report.agents.values())
+            agent_cost = sum(cost(agent_model, a) for a in report.agents.values())
             tokens, dollars = sample_cost(names)
             rows.append({"problem": p["id"], "rating": p["rating"], "config": cname, "verdict": report.verdict,
                          "reason": report.reason, "chosen": report.chosen,
                          # correctness of the chosen solution, also when only the threshold refused it (sweep)
-                         "chosen_correct": bool(report.chosen) and scores[report.chosen]["correct"],
-                         "pool_has_correct": any(scores[n]["correct"] for n in names),
+                         "chosen_correct": correct_of(scores, folder, report.chosen) if report.chosen else False,
+                         "pool_has_correct": any_correct(correct_of(scores, folder, n) for n in names),
                          "groups": report.groups, "share": report.share, "checks_passed": report.checks_passed,
                          "tokens": tokens + agent_tokens, "cost": dollars + agent_cost})
             logger.info(f"   {cname}: {report.verdict} — {report.reason}")
         with rows_file.open("w", encoding="utf-8") as f:
             f.writelines(json.dumps(r) + "\n" for r in rows)
 
-    summary = (f"# Stage 2 run {out.name}\n\nMain model: {main_model['model']}, second model: "
-               f"{second_model['model'] if second_model else '-'}, {len(problems)} {args.split} problems, "
-               f"pool samples with at most {args.fixes} fixes. Costs at DeepSeek peak prices (off-peak is half); "
-               f"free-tier models count as $0.\n\n" + summarize(rows, args.configs))
+    if any(r["verdict"] == "vouch" and r["chosen_correct"] is None for r in rows):
+        pack = write_submission_pack(out, run_name, rows, problems)
+        logger.info(f"📮 no hidden tests: submit the solutions listed in {pack} to Codeforces, fill in the "
+                    f"verdicts, then run again with --verdicts {pack}")
+    write_summary(out, run_name, rows, args, main_model, second_model, strong_model, agent_model, len(problems))
+    return 0
+
+
+def write_summary(out, run_name, rows, args, main_model, second_model, strong_model, agent_model, n):
+    summary = (f"# Stage 2 run {out.name}\n\nMain model: {main_model['model']}, second: "
+               f"{second_model['model'] if second_model else '-'}, strong (E): "
+               f"{strong_model['model'] if strong_model else '-'}, agents: {agent_model['model']}; {n} "
+               f"{args.split} problems, pool samples with at most {args.fixes} fixes. Costs at DeepSeek peak prices "
+               f"(off-peak is half); free-tier models count as $0.\n\n" + summarize(rows, args.configs))
     (out / f"summary-{run_name}.md").write_text(summary, encoding="utf-8")
     print("\n" + summary)
+
+
+def write_submission_pack(out: Path, run_name: str, rows: list, problems: list) -> Path:
+    """One file per distinct vouched solution, and a CSV to fill in with Codeforces verdicts."""
+    urls = {p["id"]: p.get("url", "") for p in problems}
+    folders = {p["id"]: p["folder"] for p in problems}
+    pack = out / f"submit-{run_name}"
+    by_file = {}  # (problem, sample) -> configurations that vouched for it
+    for r in rows:
+        if r["verdict"] == "vouch" and r["chosen"]:
+            by_file.setdefault((r["problem"], r["chosen"]), []).append(r["config"])
+    old = {}
+    csv_path = pack / "verdicts.csv"
+    if csv_path.is_file():  # keep verdicts already filled in
+        for line in csv_path.read_text(encoding="utf-8").splitlines()[1:]:
+            parts = line.split(",")
+            if len(parts) >= 5 and parts[4].strip():
+                old[parts[0], parts[1]] = parts[4].strip()
+    lines = ["problem,sample,file,url,verdict,configurations"]
+    for (problem, sample), cfgs in sorted(by_file.items()):
+        src = out / folders[problem] / "pool" / sample / "main.cpp"
+        dst = pack / folders[problem] / f"{sample}.cpp"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(src, dst)
+        lines.append(f"{problem},{sample},{dst.relative_to(pack)},{urls[problem]},{old.get((problem, sample), '')},"
+                     f"{' '.join(cfgs)}")
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    csv_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return csv_path
+
+
+def apply_verdicts(csv_path: Path, rows_file: Path, out: Path, run_name: str, problems: list, table: dict,
+                   main_model: dict, args) -> int:
+    """Codeforces verdicts -> correctness of the vouched solutions. "OK" / "Accepted" counts as correct."""
+    if not rows_file.is_file():
+        logger.error(f"❌ {rows_file} not found: run these configurations first")
+        return 2
+    verdict = {}
+    for line in csv_path.read_text(encoding="utf-8").splitlines()[1:]:
+        parts = [x.strip() for x in line.split(",")]
+        if len(parts) >= 5 and parts[4]:
+            verdict[parts[0], parts[1]] = parts[4].lower() in ("ok", "accepted", "ac")
+    rows = [json.loads(line) for line in rows_file.read_text(encoding="utf-8").splitlines() if line.strip()]
+    for r in rows:
+        if r["chosen"] and (r["problem"], r["chosen"]) in verdict:
+            r["chosen_correct"] = verdict[r["problem"], r["chosen"]]
+        names = [f"{main_model['name']}-1"] if r["config"] == "A" else table[r["config"]][0]
+        known = [verdict.get((r["problem"], n)) for n in names]
+        r["pool_has_correct"] = any_correct(known)
+    rows_file.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    missing = sum(r["verdict"] == "vouch" and r["chosen_correct"] is None for r in rows)
+    if missing:
+        logger.warning(f"{missing} vouched solution(s) still have no verdict in {csv_path}")
+    write_summary(out, run_name, rows, args, main_model, None, None, main_model, len(problems))
     return 0
 
 
