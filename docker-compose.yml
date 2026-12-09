@@ -19,6 +19,7 @@ services:
       - MISTRAL_API_KEY
       - DEEPSEEK_API_KEY
       - GROQ_API_KEY
+      - OPENROUTER_API_KEY
     volumes:
       - .:/app
     command: poetry run python src/main.py

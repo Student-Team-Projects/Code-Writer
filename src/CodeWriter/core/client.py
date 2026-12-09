@@ -20,6 +20,7 @@ OPENAI_COMPATIBLE = {
     "mistral": ("https://api.mistral.ai/v1", "Mistral"),
     "deepseek": ("https://api.deepseek.com", "DeepSeek"),
     "groq": ("https://api.groq.com/openai/v1", "Groq"),
+    "openrouter": ("https://openrouter.ai/api/v1", "OpenRouter"),
 }
 PROVIDERS = ("ollama", "gemini") + tuple(OPENAI_COMPATIBLE)
 
@@ -58,7 +59,7 @@ def _is_transient(error: BaseException) -> bool:
 
 class Client:
     def __init__(self, base_url: str, system: str, model: str, provider: str = "ollama", api_key: Optional[str] = None, stream: bool = False, num_ctx: int = 12288, think: bool = False, debug: bool = False,
-                 cache_tag: str = "sample-1"):
+                 cache_tag: str = "sample-1", options: Optional[Dict] = None):
         self.base_url = base_url
         self.provider = provider.lower()
         self.api_key = api_key
@@ -71,6 +72,9 @@ class Client:
         # describe what the run would cost from scratch
         self.usage = {"requests": 0, "retries": 0, "cache_hits": 0, "input_tokens": 0, "output_tokens": 0}
         self.think = think
+        # Extra request fields for OpenAI-compatible providers, e.g. {"max_tokens": 6000,
+        # "reasoning_effort": "low"} to stay under Groq's free 8000 tokens per minute
+        self.options = dict(options or {})
         self.cache_tag = cache_tag  # see core/cache.py: tells apart independent samples of the same prompt
         
         if self.provider not in PROVIDERS:
@@ -90,7 +94,8 @@ class Client:
         if self.debug:
             self._print_prompt()
 
-        k = cache.key(self.provider, self.model_name, self.think, self.cache_tag, self.prompt.get_messages())
+        k = cache.key(self.provider, self.model_name, self.think, self.cache_tag, self.prompt.get_messages(),
+                      self.options)
         hit = cache.load(k)
         if hit is not None:
             self.usage["cache_hits"] += 1
@@ -166,7 +171,7 @@ class Client:
         response = requests.post(
             url,
             headers={"Authorization": f"Bearer {self.api_key}"},
-            json={"model": self.model_name, "messages": payload["messages"]},
+            json={"model": self.model_name, "messages": payload["messages"], **self.options},
             timeout=REQUEST_TIMEOUT,
         )
         if not response.ok:

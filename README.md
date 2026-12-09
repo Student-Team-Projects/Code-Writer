@@ -320,7 +320,7 @@ The run is configured by your `codewriter.json`. Anything you leave out comes fr
 |---|---|
 | `model` or `models` | One model (an object) or several (a list of objects with the keys below) |
 | `model.name` | Name used by `--model` and in the summary (default: the `model` value) |
-| `model.provider` | `ollama`, `gemini`, `openai`, `mistral`, `deepseek` or `groq` (required) |
+| `model.provider` | `ollama`, `gemini`, `openai`, `mistral`, `deepseek`, `groq` or `openrouter` (required) |
 | `model.model` | Model name, e.g. `qwen3:14b`, `gemini-3.8-flash`, `gpt-5`, `codestral-latest`, `deepseek-flash` (required) |
 | `model.base_url` | Server URL (required for Ollama; optional for the others, which have built-in defaults) |
 | `model.api_key` | API key (everything except Ollama). If omitted, read from `GEMINI_API_KEY`, `OPENAI_API_KEY`, `MISTRAL_API_KEY` or `DEEPSEEK_API_KEY` |

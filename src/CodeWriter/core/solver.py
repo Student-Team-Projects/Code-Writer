@@ -122,6 +122,7 @@ class Solver:
             think=self.parameters.get("think") or False,
             debug=self.debug,
             cache_tag=self.cache_tag,
+            options=model.get("options"),
         )
 
         return self.save_solution(self.client.chat(self.user_task))

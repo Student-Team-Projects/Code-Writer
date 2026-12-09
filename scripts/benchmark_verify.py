@@ -52,12 +52,18 @@ THRESHOLDS = (0.2, 0.4, 0.5, 0.6, 0.8, 1.0)
 PRICES = {"deepseek-flash": (0.30, 1.20), "deepseek-v4-pro": (1.32, 3.96)}
 
 
-def configs(main: str, second: str, strong: str = "-") -> dict:
+def configs(main: str, second: str, strong: str = "-", third: str = "-", weak: str = "-") -> dict:
     m = [f"{main}-{i}" for i in range(1, 6)]
     c = m[:3] + [f"{second}-1", f"{second}-2"]
+    c3 = m[:2] + [f"{second}-1", f"{second}-2", f"{third}-1"]
     e = [f"{strong}-{i}" for i in range(1, 6)]
+    w = [f"{weak}-{i}" for i in range(1, 6)]
     return {
         "E": (e, Settings()),
+        "C3": (c3, Settings(use_brute=False)),   # three model families, vote only
+        "D3": (c3, Settings()),                  # C3 + brute force
+        "W": (w, Settings()),                    # a weak model's pool with every check
+        "W-vote": (w, Settings(use_brute=False)),
         "B": (m, Settings(use_brute=False)),
         "C": (c, Settings(use_brute=False)),
         "D": (c, Settings()),
@@ -160,7 +166,7 @@ def rescore(out: Path, run_name: str, args, problems: list, table: dict, main_mo
         logger.info(f"rescored {folder}: correct {sorted(n for (f, n), s in scores.items() if f == folder and s['correct'])}")
     for r in rows:
         folder = folders[r["problem"]]
-        names = [f"{main_model['name']}-1"] if r["config"] == "A" else table[r["config"]][0]
+        names = r.get("pool") or ([f"{main_model['name']}-1"] if r["config"] == "A" else table[r["config"]][0])
         r["chosen_correct"] = bool(r["chosen"]) and scores[folder, r["chosen"]]["correct"]
         r["pool_has_correct"] = any(scores.get((folder, n), {}).get("correct", False) for n in names)
     rows_file.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
@@ -191,7 +197,12 @@ def main() -> int:
     ap.add_argument("--main-model", default="deepseek", help="model of the main pool (A, B, C, D)")
     ap.add_argument("--second-model", default="gemini", help="second model for configurations C and D")
     ap.add_argument("--strong-model", default="deepseek", help="model of configuration E")
-    ap.add_argument("--agent-model", help="model that writes validator, generator and brute force (default: main)")
+    ap.add_argument("--third-model", default="gptoss120", help="third model family for C3 and D3")
+    ap.add_argument("--weak-model", default="qwen27", help="weak model for W and A-weak")
+    ap.add_argument("--agent-model", help="model that writes the validator and generator (default: main)")
+    ap.add_argument("--brute-model", help="model that writes the brute force (default: the agent model)")
+    ap.add_argument("--slow-workers", type=int, default=1,
+                    help="parallel requests to the third and weak models (Groq's free tier allows 8000 tokens/min)")
     ap.add_argument("--configs", nargs="+", default=["A", "B", "C", "D"])
     ap.add_argument("--split", choices=("dev", "test", "fresh"), default="dev")
     ap.add_argument("-n", type=int, default=20)
@@ -216,7 +227,10 @@ def main() -> int:
         main_model = cfg.models(args.main_model)[0]
         second_model = cfg.models(args.second_model)[0] if uses & set("CD") else None
         strong_model = cfg.models(args.strong_model)[0] if "E" in uses else None
+        third_model = cfg.models(args.third_model)[0] if any(c in ("C3", "D3") for c in args.configs) else None
+        weak_model = cfg.models(args.weak_model)[0] if any(c.startswith("W") or c == "A-weak" for c in args.configs) else None
         agent_model = cfg.models(args.agent_model)[0] if args.agent_model else main_model
+        brute_model = cfg.models(args.brute_model)[0] if args.brute_model else agent_model
     except ConfigurationException as e:
         logger.error(f"❌ {e}")
         return 2
@@ -230,15 +244,17 @@ def main() -> int:
     out = args.out or ROOT / "runs" / "stage2" / datetime.now().strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
     table = configs(main_model["name"], second_model["name"] if second_model else "-",
-                    strong_model["name"] if strong_model else "-")
-    unknown = [c for c in args.configs if c != "A" and c not in table]
+                    strong_model["name"] if strong_model else "-", third_model["name"] if third_model else "-",
+                    weak_model["name"] if weak_model else "-")
+    singles = {"A": main_model, "A-weak": weak_model}  # one solution, accepted if it passes the examples
+    unknown = [c for c in args.configs if c not in singles and c not in table]
     if unknown:
         logger.error(f"❌ unknown configuration(s) {unknown}; known: A, {', '.join(table)}")
         return 2
     # Several runs can share one output folder (and its pools); each writes its own rows and summary
     run_name = "-".join(args.configs) + (f"-{len(problems)}p" if args.problems else "")
     rows_file = out / f"rows-{run_name}.jsonl"
-    models = {m["name"]: m for m in (main_model, second_model, strong_model) if m}
+    models = {m["name"]: m for m in (main_model, second_model, strong_model, third_model, weak_model) if m}
     logger.info(f"{len(problems)} problems, configurations {args.configs} → {out}")
 
     if args.rescore:
@@ -247,15 +263,17 @@ def main() -> int:
         return apply_verdicts(args.verdicts, rows_file, out, run_name, problems, table, main_model, args)
 
     # 1. Pools: every sample the chosen configurations need, in parallel, one thread pool per model
-    needed = {f"{main_model['name']}-1"} if "A" in args.configs else set()
+    needed = set()
     for c in args.configs:
-        if c != "A":
-            needed.update(table[c][0])
+        needed.update([f"{singles[c]['name']}-1"] if c in singles else table[c][0])
     workers = {main_model["name"]: args.workers}
     if second_model:
         workers[second_model["name"]] = args.second_workers
     if strong_model:
         workers.setdefault(strong_model["name"], args.strong_workers)
+    for slow in (third_model, weak_model):
+        if slow:
+            workers.setdefault(slow["name"], args.slow_workers)
     executors = {name: ThreadPoolExecutor(w) for name, w in workers.items()}
     jobs = {}  # (folder, sample name) -> future
     for p in problems:
@@ -299,11 +317,11 @@ def main() -> int:
         for cname in args.configs:
             if (p["id"], cname) in done_rows:
                 continue
-            if cname == "A":
-                first = f"{main_model['name']}-1"
+            if cname in singles:
+                first = f"{singles[cname]['name']}-1"
                 tokens, dollars = sample_cost([first])
                 accepted = sample_usage[first].get("accepted", False)
-                rows.append({"problem": p["id"], "rating": p["rating"], "config": "A",
+                rows.append({"problem": p["id"], "rating": p["rating"], "config": cname, "pool": [first],
                              "verdict": "vouch" if accepted else "not sure", "chosen": first if accepted else None,
                              "chosen_correct": correct_of(scores, folder, first) if accepted else False,
                              "pool_has_correct": correct_of(scores, folder, first), "tokens": tokens,
@@ -318,13 +336,14 @@ def main() -> int:
                         solutions[n] = Compiler().compile(str(src), flags=["-Wno-error"])
                     except CompilationError:
                         pass
-            verifier = Verifier(args.benchmark / "problems" / folder, out / folder / cname, agent_model, agent_model,
+            verifier = Verifier(args.benchmark / "problems" / folder, out / folder / cname, agent_model, brute_model,
                                 settings)
             report = verifier.verify(solutions)
             agent_tokens = sum(a.get("input_tokens", 0) + a.get("output_tokens", 0) for a in report.agents.values())
-            agent_cost = sum(cost(agent_model, a) for a in report.agents.values())
+            agent_cost = sum(cost(brute_model if role == "brute" else agent_model, a)
+                             for role, a in report.agents.items())
             tokens, dollars = sample_cost(names)
-            rows.append({"problem": p["id"], "rating": p["rating"], "config": cname, "verdict": report.verdict,
+            rows.append({"problem": p["id"], "rating": p["rating"], "config": cname, "pool": names, "verdict": report.verdict,
                          "reason": report.reason, "chosen": report.chosen,
                          # correctness of the chosen solution, also when only the threshold refused it (sweep)
                          "chosen_correct": correct_of(scores, folder, report.chosen) if report.chosen else False,
@@ -397,7 +416,7 @@ def apply_verdicts(csv_path: Path, rows_file: Path, out: Path, run_name: str, pr
     for r in rows:
         if r["chosen"] and (r["problem"], r["chosen"]) in verdict:
             r["chosen_correct"] = verdict[r["problem"], r["chosen"]]
-        names = [f"{main_model['name']}-1"] if r["config"] == "A" else table[r["config"]][0]
+        names = r.get("pool") or ([f"{main_model['name']}-1"] if r["config"] == "A" else table[r["config"]][0])
         known = [verdict.get((r["problem"], n)) for n in names]
         r["pool_has_correct"] = any_correct(known)
     rows_file.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")

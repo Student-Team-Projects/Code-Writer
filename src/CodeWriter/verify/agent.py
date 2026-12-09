@@ -84,6 +84,7 @@ class ProgramAgent:
             think=params.get("think") or False,
             debug=self.debug,
             cache_tag=self.role,
+            options=self.model.get("options"),
         )
         self.workdir.mkdir(parents=True, exist_ok=True)
         source = self.workdir / f"{self.role}.cpp"
