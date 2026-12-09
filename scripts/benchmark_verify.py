@@ -198,7 +198,7 @@ def main() -> int:
     ap.add_argument("--second-model", default="gemini", help="second model for configurations C and D")
     ap.add_argument("--strong-model", default="deepseek", help="model of configuration E")
     ap.add_argument("--third-model", default="gptoss120", help="third model family for C3 and D3")
-    ap.add_argument("--weak-model", default="qwen27", help="weak model for W and A-weak")
+    ap.add_argument("--weak-model", default="flashlite", help="weak model for W and A-weak")
     ap.add_argument("--agent-model", help="model that writes the validator and generator (default: main)")
     ap.add_argument("--brute-model", help="model that writes the brute force (default: the agent model)")
     ap.add_argument("--slow-workers", type=int, default=1,
