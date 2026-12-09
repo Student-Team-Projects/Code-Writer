@@ -64,11 +64,35 @@ def solve(workdir: Path, model: dict, cache_tag: str = "sample-1") -> dict:
     return result
 
 
+INVALID_TESTS = ROOT / "benchmark" / "invalid_tests.json"
+
+
+def valid_hidden(hidden: Path, workdir: Path) -> Path:
+    """The hidden tests minus those listed in benchmark/invalid_tests.json (tests that break the statement's
+    constraints, see scripts/audit_hidden_tests.py). Returns `hidden` itself when nothing is excluded, else a
+    folder of symlinks to the valid tests."""
+    if not INVALID_TESTS.is_file():
+        return hidden
+    excluded = set(json.loads(INVALID_TESTS.read_text(encoding="utf-8")).get(hidden.name, {}).get("tests", []))
+    if not excluded:
+        return hidden
+    view = workdir / "hidden_valid"
+    if view.exists():
+        shutil.rmtree(view)
+    for sub in ("in", "expected"):
+        (view / sub).mkdir(parents=True)
+        for test in (hidden / sub).iterdir():
+            if test.name not in excluded:
+                (view / sub / test.name).symlink_to(test.resolve())
+    return view
+
+
 def score(workdir: Path, hidden: Path, model: dict) -> dict:
-    """Run the final main.cpp on every hidden test."""
+    """Run the final main.cpp on every valid hidden test."""
     solver = Solver(str(workdir), model)
     if not (workdir / "main.cpp").is_file():
         return {"correct": False, "hidden_failure": "no solution"}
+    hidden = valid_hidden(hidden, workdir)
     if solver.validate(str(hidden), True):
         return {"correct": True, "hidden_failure": None, "soft_tle": len(solver.soft_tle)}
     err = solver.last_error or {}

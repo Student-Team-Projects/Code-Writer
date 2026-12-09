@@ -272,6 +272,31 @@ docker compose run --rm app poetry run python scripts/verify_problem.py 2009A --
 (they still go through the same checks). `--score` runs the pool on the hidden tests afterwards to show whether
 the verdict was right. Output goes to `runs/verify/<problem>-<date-time>/`.
 
+## Stage 2 benchmark and invalid hidden tests
+
+`scripts/benchmark_verify.py` measures what the verifier's "vouch" is worth (configurations A-D of the plan,
+plus ablations `D-noval`, `D-nomax`, `B-brute`): one shared pool per problem (5 samples of the main model and
+2 of the second), every sample scored on the hidden tests, then precision, coverage, false vouches, false
+refusals, cost and a sweep of the group-share threshold. `--rescore` recomputes everything from the saved pools
+without any model requests.
+
+```sh
+docker compose run --rm app poetry run python scripts/benchmark_verify.py --configs A B C D --out runs/stage2/dev20
+```
+
+**Some hidden tests are invalid.** The generated tests of open-r1/codeforces were checked against human
+solutions but not against the statements' constraints. On the first 20 dev problems, 10 problems have hidden
+tests that break them (for example sums of n up to 1.3 million where 2*10^5 is allowed). Correct solutions
+time out on such tests, which looked like false vouches. Scoring now skips the tests listed in
+`benchmark/invalid_tests.json`:
+
+- `scripts/audit_hidden_tests.py RUN` runs each problem's agent-written validator over its hidden tests;
+- `scripts/constraint_checks.py` has hand-written checks for the flagged problems, written from the
+  statements, that confirm or refute those findings (the agent validator was wrong on 2030D), and `--write`
+  updates `benchmark/invalid_tests.json`.
+
+New problems need the same audit before their results count.
+
 ## Reply cache
 
 Every model reply is saved in `cache/llm/` (git-ignored), keyed by provider, model, the whole conversation and a

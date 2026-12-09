@@ -36,6 +36,10 @@ class Settings:
     threshold: float = 0.5     # the largest group must hold at least this share of the pool
     max_fixes: int = 3         # fix requests per helper program
     tool_timeout: float = 10.0  # seconds for generator, validator and brute force runs
+    # Ablations (plan, stage 3): switch single checks off to measure what each one contributes
+    use_validator: bool = True
+    use_brute: bool = True
+    use_max_test: bool = True
 
 
 @dataclass
@@ -51,6 +55,8 @@ class Report:
     max_test: Dict = field(default_factory=dict)
     disagreements: List[Dict] = field(default_factory=list)
     agents: Dict = field(default_factory=dict)
+    share: float = 0.0           # largest group / pool
+    checks_passed: bool = False  # every check except the group-share threshold passed
 
 
 def examples(problem_dir: Path):
@@ -116,7 +122,7 @@ class Verifier:
             return None
         return self._agent("validator", self.model, prompt("validator", statement=self.statement), check)
 
-    def build_generator(self, validator: str) -> Optional[str]:
+    def build_generator(self, validator: Optional[str]) -> Optional[str]:
         def check(binary: str) -> Optional[str]:
             for size in SIZES:
                 seen = set()
@@ -127,8 +133,8 @@ class Verifier:
                         return f"`./gen {size} {seed}` {why}"
                     if not r.stdout.strip():
                         return f"`./gen {size} {seed}` printed nothing."
-                    v = run(validator, stdin=r.stdout, timeout=self.s.tool_timeout)
-                    if not v.ok:
+                    v = run(validator, stdin=r.stdout, timeout=self.s.tool_timeout) if validator else None
+                    if v is not None and not v.ok:
                         return (f"`./gen {size} {seed}` printed an input that breaks the constraints: "
                                 f"{short(v.stderr, 300) or 'rejected by the validator'}\nThe input:\n{short(r.stdout)}")
                     seen.add(r.stdout)
@@ -152,7 +158,7 @@ class Verifier:
 
     # ------------------------------------------------------------------ inputs
 
-    def make_inputs(self, generator: str, validator: str) -> Dict[str, List[Path]]:
+    def make_inputs(self, generator: str, validator: Optional[str]) -> Dict[str, List[Path]]:
         inputs = {size: [] for size in SIZES}
         seen = set()
         rejected = 0
@@ -163,7 +169,7 @@ class Verifier:
                 r = run(generator, [size, str(seed)], timeout=self.s.tool_timeout)
                 if not r.ok or not r.stdout.strip() or r.stdout in seen:
                     continue
-                if not run(validator, stdin=r.stdout, timeout=self.s.tool_timeout).ok:
+                if validator and not run(validator, stdin=r.stdout, timeout=self.s.tool_timeout).ok:
                     rejected += 1
                     continue
                 seen.add(r.stdout)
@@ -195,8 +201,8 @@ class Verifier:
         if not solutions:
             return self._finish("not sure", "the pool is empty: no solution passed the examples")
 
-        validator = self.build_validator()
-        if not validator:
+        validator = self.build_validator() if self.s.use_validator else None
+        if self.s.use_validator and not validator:
             return self._finish("not sure", "no validator that accepts the examples")
         generator = self.build_generator(validator)
         if not generator:
@@ -204,7 +210,7 @@ class Verifier:
         inputs = self.make_inputs(generator, validator)
         if not inputs["small"]:
             return self._finish("not sure", "no valid small inputs")
-        brute = self.build_brute()
+        brute = self.build_brute() if self.s.use_brute else None
 
         # Group the pool by its outputs on small and medium inputs
         runner = Runner(self.limits["time_soft"], self.limits["time_hard"], self.limits["memory"])
@@ -230,11 +236,11 @@ class Verifier:
 
         # Compare with the brute force on every small and medium input it finishes in time. Medium inputs
         # matter: two identically wrong solutions can outvote a right one on inputs no small test hits.
-        if not brute:
+        if self.s.use_brute and not brute:
             return self._finish("not sure", "no brute force that passes the examples")
         agree = {"small": 0, "medium": 0}
         timeouts = {"small": 0, "medium": 0}
-        for inp, ours in zip(checked, best_outputs):
+        for inp, ours in zip(checked if brute else [], best_outputs):
             size = inp.parent.name
             r = run(brute, stdin=inp.read_text(encoding="utf-8"), timeout=self.s.tool_timeout)
             if r.status == "TLE":
@@ -248,31 +254,39 @@ class Verifier:
                                                 f"input {inp.name}")
             agree[size] += 1
         rep.brute = {"agree": agree, "timeouts": timeouts}
-        if agree["small"] == 0:
+        if brute and agree["small"] == 0:
             return self._finish("not sure", "the brute force finished on none of the small inputs")
 
         # Time and memory on the max inputs: the first member of the group that fits them is chosen
-        for name in best:
+        if not self.s.use_max_test:
+            rep.chosen = best[0]
+        for name in (best if self.s.use_max_test else []):
             results = [self.run_solution(solutions[name], i, name, runner) for i in inputs["max"]]
             rep.max_test[name] = [r if r.startswith("<") else "OK" for r in results]
             if all(not r.startswith("<") for r in results):
                 rep.chosen = name
                 break
-        if not inputs["max"]:
+        if self.s.use_max_test and not inputs["max"]:
             return self._finish("not sure", "no valid max-size inputs to check time and memory")
         if rep.chosen is None:
             return self._finish("not sure", "no solution of the largest group fits the limits on the max inputs")
 
+        rep.share = share
+        rep.checks_passed = True
         if share < self.s.threshold:
             return self._finish("not sure", f"the largest group is only {len(best)}/{len(solutions)} of the pool "
                                             f"(threshold {self.s.threshold:.0%})")
-        return self._finish("vouch", f"{len(best)}/{len(solutions)} solutions agree on {len(checked)} inputs, "
-                                     f"match the brute force on {agree['small']} small and {agree['medium']} medium inputs, and {rep.chosen} fits the "
-                                     f"limits on {len(inputs['max'])} max input(s)")
+        parts = [f"{len(best)}/{len(solutions)} solutions agree on {len(checked)} inputs"]
+        if brute:
+            parts.append(f"match the brute force on {agree['small']} small and {agree['medium']} medium inputs")
+        if self.s.use_max_test:
+            parts.append(f"{rep.chosen} fits the limits on {len(inputs['max'])} max input(s)")
+        return self._finish("vouch", ", ".join(parts))
 
     def _finish(self, verdict: str, reason: str) -> Report:
         self.report.verdict = verdict
         self.report.reason = reason
+        self.workdir.mkdir(parents=True, exist_ok=True)
         (self.workdir / "report.json").write_text(json.dumps(asdict(self.report), indent=2), encoding="utf-8")
         logger.info(f"{'✅ VOUCH' if verdict == 'vouch' else '🤔 NOT SURE'}: {reason}")
         return self.report
