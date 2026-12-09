@@ -23,9 +23,11 @@ def cache_dir() -> Optional[Path]:
     return Path(setting) if setting else PROJECT_ROOT / "cache" / "llm"
 
 
-def key(provider: str, model: str, think: bool, tag: str, messages: list) -> str:
-    blob = json.dumps({"provider": provider, "model": model, "think": think, "tag": tag, "messages": messages},
-                      sort_keys=True, ensure_ascii=False)
+def key(provider: str, model: str, think: bool, tag: str, messages: list, options: Optional[dict] = None) -> str:
+    request = {"provider": provider, "model": model, "think": think, "tag": tag, "messages": messages}
+    if options:  # only when set, so entries made before options existed keep their keys
+        request["options"] = options
+    blob = json.dumps(request, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 

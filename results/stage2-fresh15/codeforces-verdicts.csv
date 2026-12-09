@@ -1,0 +1,15 @@
+problem,sample,file,url,verdict,configurations
+2272/E,deepseek-1,2272E/deepseek-1.cpp,https://codeforces.com/contest/2272/problem/E,OK,A B B-brute
+2272/F,deepseek-1,2272F/deepseek-1.cpp,https://codeforces.com/contest/2272/problem/F,OK,A B
+2272/G,deepseek-1,2272G/deepseek-1.cpp,https://codeforces.com/contest/2272/problem/G,OK,A B B-brute
+2277/D2,deepseek-1,2277D2/deepseek-1.cpp,https://codeforces.com/contest/2277/problem/D2,OK,A B B-brute
+2278/F,deepseek-1,2278F/deepseek-1.cpp,https://codeforces.com/contest/2278/problem/F,OK,A B B-brute
+2278/G,deepseek-1,2278G/deepseek-1.cpp,https://codeforces.com/contest/2278/problem/G,OK,A B B-brute
+2279/B,deepseek-1,2279B/deepseek-1.cpp,https://codeforces.com/contest/2279/problem/B,OK,A B B-brute
+2279/C,deepseek-1,2279C/deepseek-1.cpp,https://codeforces.com/contest/2279/problem/C,OK,A B B-brute
+2283/E,deepseek-1,2283E/deepseek-1.cpp,https://codeforces.com/contest/2283/problem/E,OK,A B
+2283/G,deepseek-1,2283G/deepseek-1.cpp,https://codeforces.com/contest/2283/problem/G,OK,A B B-brute
+2284/F,deepseek-1,2284F/deepseek-1.cpp,https://codeforces.com/contest/2284/problem/F,OK,A
+2285/D,deepseek-1,2285D/deepseek-1.cpp,https://codeforces.com/contest/2285/problem/D,OK,A B B-brute
+2285/E,deepseek-1,2285E/deepseek-1.cpp,https://codeforces.com/contest/2285/problem/E,OK,A B B-brute
+2285/F,deepseek-1,2285F/deepseek-1.cpp,https://codeforces.com/contest/2285/problem/F,OK,A B

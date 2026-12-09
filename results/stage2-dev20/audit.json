@@ -1,0 +1,323 @@
+{
+  "2005C": {
+    "validator": "2005C/B/agents/validator",
+    "tests": 27,
+    "rejected": {
+      "7": "sum of n*m exceeds 1e6",
+      "8": "sum of n*m exceeds 1e6",
+      "9": "sum of n*m exceeds 1e6",
+      "10": "sum of n*m exceeds 1e6",
+      "11": "sum of n*m exceeds 1e6",
+      "12": "sum of n*m exceeds 1e6",
+      "13": "sum of n*m exceeds 1e6",
+      "14": "sum of n*m exceeds 1e6",
+      "15": "sum of n*m exceeds 1e6",
+      "16": "sum of n*m exceeds 1e6",
+      "17": "sum of n*m exceeds 1e6",
+      "18": "sum of n*m exceeds 1e6",
+      "19": "sum of n*m exceeds 1e6",
+      "20": "sum of n*m exceeds 1e6",
+      "21": "sum of n*m exceeds 1e6",
+      "22": "sum of n*m exceeds 1e6",
+      "23": "sum of n*m exceeds 1e6",
+      "24": "sum of n*m exceeds 1e6",
+      "25": "sum of n*m exceeds 1e6",
+      "26": "sum of n*m exceeds 1e6",
+      "27": "sum of n*m exceeds 1e6"
+    }
+  },
+  "2008A": {
+    "validator": "2008A/B/agents/validator",
+    "tests": 5,
+    "rejected": {}
+  },
+  "2009C": {
+    "validator": "2009C/B/agents/validator",
+    "tests": 30,
+    "rejected": {}
+  },
+  "2009G2": {
+    "validator": "2009G2/B/agents/validator",
+    "tests": 30,
+    "rejected": {
+      "8": "a_i out of range",
+      "9": "a_i out of range",
+      "10": "a_i out of range",
+      "11": "a_i out of range",
+      "12": "a_i out of range",
+      "13": "a_i out of range",
+      "14": "a_i out of range",
+      "15": "a_i out of range",
+      "16": "a_i out of range",
+      "17": "a_i out of range",
+      "18": "a_i out of range",
+      "19": "a_i out of range",
+      "20": "a_i out of range",
+      "21": "a_i out of range",
+      "22": "a_i out of range",
+      "23": "a_i out of range",
+      "24": "a_i out of range",
+      "25": "a_i out of range",
+      "26": "a_i out of range",
+      "27": "sum of n exceeds limit",
+      "28": "sum of n exceeds limit",
+      "29": "sum of n exceeds limit",
+      "30": "sum of n exceeds limit"
+    }
+  },
+  "2021C1": {
+    "validator": "2021C1/B/agents/validator",
+    "tests": 28,
+    "rejected": {
+      "2": "sum of n exceeds 200000",
+      "3": "sum of n exceeds 200000",
+      "4": "sum of n exceeds 200000",
+      "5": "sum of n exceeds 200000",
+      "6": "sum of n exceeds 200000",
+      "7": "sum of n exceeds 200000",
+      "8": "sum of n exceeds 200000",
+      "9": "sum of n exceeds 200000",
+      "10": "sum of n exceeds 200000",
+      "11": "sum of n exceeds 200000",
+      "12": "sum of n exceeds 200000",
+      "13": "sum of n exceeds 200000",
+      "14": "sum of n exceeds 200000",
+      "15": "sum of m exceeds 200000",
+      "16": "sum of n exceeds 200000",
+      "17": "sum of n exceeds 200000",
+      "18": "sum of n exceeds 200000",
+      "19": "sum of n exceeds 200000",
+      "20": "sum of n exceeds 200000",
+      "21": "sum of m exceeds 200000",
+      "22": "sum of n exceeds 200000",
+      "23": "sum of m exceeds 200000",
+      "24": "sum of n exceeds 200000",
+      "25": "sum of n exceeds 200000",
+      "26": "sum of m exceeds 200000",
+      "27": "sum of n exceeds 200000",
+      "28": "sum of n exceeds 200000"
+    }
+  },
+  "2023C": {
+    "validator": "2023C/B/agents/validator",
+    "tests": 28,
+    "rejected": {}
+  },
+  "2028B": {
+    "validator": "2028B/B/agents/validator",
+    "tests": 29,
+    "rejected": {
+      "15": "c out of range in test case 5",
+      "16": "c out of range in test case 12",
+      "17": "c out of range in test case 7",
+      "18": "c out of range in test case 1",
+      "19": "c out of range in test case 1",
+      "20": "c out of range in test case 3",
+      "21": "c out of range in test case 11",
+      "22": "c out of range in test case 3",
+      "23": "c out of range in test case 10",
+      "24": "c out of range in test case 11",
+      "25": "c out of range in test case 4",
+      "26": "c out of range in test case 6",
+      "27": "c out of range in test case 3",
+      "28": "c out of range in test case 1",
+      "29": "c out of range in test case 2"
+    }
+  },
+  "2030D": {
+    "validator": "2030D/B/agents/validator",
+    "tests": 29,
+    "rejected": {
+      "2": "sum of n and q exceeds limit",
+      "3": "sum of n and q exceeds limit",
+      "4": "sum of n and q exceeds limit",
+      "5": "sum of n and q exceeds limit",
+      "6": "sum of n and q exceeds limit",
+      "7": "sum of n and q exceeds limit",
+      "8": "sum of n and q exceeds limit",
+      "9": "sum of n and q exceeds limit",
+      "10": "sum of n and q exceeds limit",
+      "11": "sum of n and q exceeds limit",
+      "12": "sum of n and q exceeds limit",
+      "13": "sum of n and q exceeds limit",
+      "14": "sum of n and q exceeds limit",
+      "15": "sum of n and q exceeds limit",
+      "16": "sum of n and q exceeds limit",
+      "17": "sum of n and q exceeds limit",
+      "18": "sum of n and q exceeds limit",
+      "19": "sum of n and q exceeds limit",
+      "20": "sum of n and q exceeds limit",
+      "21": "sum of n and q exceeds limit",
+      "22": "sum of n and q exceeds limit",
+      "23": "sum of n and q exceeds limit",
+      "24": "sum of n and q exceeds limit",
+      "25": "sum of n and q exceeds limit",
+      "26": "sum of n and q exceeds limit",
+      "27": "sum of n and q exceeds limit",
+      "28": "sum of n and q exceeds limit",
+      "29": "sum of n and q exceeds limit"
+    }
+  },
+  "2033B": {
+    "validator": "2033B/B/agents/validator",
+    "tests": 28,
+    "rejected": {}
+  },
+  "2033G": {
+    "validator": "2033G/B/agents/validator",
+    "tests": 28,
+    "rejected": {
+      "25": "sum of n exceeds limit",
+      "26": "sum of n exceeds limit",
+      "27": "sum of n exceeds limit",
+      "28": "sum of n exceeds limit"
+    }
+  },
+  "2038A": {
+    "validator": "2038A/B/agents/validator",
+    "tests": 30,
+    "rejected": {
+      "24": "a_i out of range"
+    }
+  },
+  "2038K": {
+    "validator": "2038K/B/agents/validator",
+    "tests": 13,
+    "rejected": {}
+  },
+  "2041M": {
+    "validator": "2041M/B/agents/validator",
+    "tests": 30,
+    "rejected": {}
+  },
+  "2043D": {
+    "validator": "2043D/B/agents/validator",
+    "tests": 28,
+    "rejected": {}
+  },
+  "2044G2": {
+    "validator": "2044G2/B/agents/validator",
+    "tests": 28,
+    "rejected": {
+      "4": "sum of n exceeds 200000",
+      "5": "sum of n exceeds 200000",
+      "6": "sum of n exceeds 200000",
+      "7": "sum of n exceeds 200000",
+      "8": "sum of n exceeds 200000",
+      "9": "sum of n exceeds 200000",
+      "10": "sum of n exceeds 200000",
+      "11": "sum of n exceeds 200000",
+      "12": "sum of n exceeds 200000",
+      "13": "sum of n exceeds 200000",
+      "14": "sum of n exceeds 200000",
+      "15": "sum of n exceeds 200000",
+      "16": "sum of n exceeds 200000",
+      "17": "sum of n exceeds 200000",
+      "18": "sum of n exceeds 200000",
+      "19": "sum of n exceeds 200000",
+      "20": "sum of n exceeds 200000",
+      "21": "sum of n exceeds 200000",
+      "22": "sum of n exceeds 200000",
+      "23": "sum of n exceeds 200000",
+      "24": "sum of n exceeds 200000",
+      "25": "sum of n exceeds 200000",
+      "26": "sum of n exceeds 200000",
+      "27": "sum of n exceeds 200000",
+      "28": "sum of n exceeds 200000"
+    }
+  },
+  "2050A": {
+    "validator": "2050A/B/agents/validator",
+    "tests": 30,
+    "rejected": {}
+  },
+  "2050E": {
+    "validator": "2050E/B/agents/validator",
+    "tests": 28,
+    "rejected": {
+      "15": "length of c is not |a| + |b|",
+      "16": "length of c is not |a| + |b|",
+      "17": "length of c is not |a| + |b|",
+      "18": "length of c is not |a| + |b|",
+      "19": "length of c is not |a| + |b|",
+      "20": "length of c is not |a| + |b|",
+      "21": "length of c is not |a| + |b|",
+      "22": "length of c is not |a| + |b|",
+      "23": "length of c is not |a| + |b|",
+      "24": "length of c is not |a| + |b|",
+      "25": "length of c is not |a| + |b|",
+      "26": "length of c is not |a| + |b|",
+      "27": "length of c is not |a| + |b|",
+      "28": "length of c is not |a| + |b|"
+    }
+  },
+  "2051D": {
+    "validator": "2051D/B/agents/validator",
+    "tests": 27,
+    "rejected": {
+      "2": "sum of n exceeds 200000",
+      "3": "sum of n exceeds 200000",
+      "4": "sum of n exceeds 200000",
+      "5": "sum of n exceeds 200000",
+      "6": "sum of n exceeds 200000",
+      "7": "sum of n exceeds 200000",
+      "8": "sum of n exceeds 200000",
+      "9": "sum of n exceeds 200000",
+      "10": "sum of n exceeds 200000",
+      "11": "sum of n exceeds 200000",
+      "12": "sum of n exceeds 200000",
+      "13": "sum of n exceeds 200000",
+      "14": "sum of n exceeds 200000",
+      "15": "sum of n exceeds 200000",
+      "16": "sum of n exceeds 200000",
+      "17": "sum of n exceeds 200000",
+      "18": "sum of n exceeds 200000",
+      "19": "sum of n exceeds 200000",
+      "20": "sum of n exceeds 200000",
+      "21": "sum of n exceeds 200000",
+      "22": "sum of n exceeds 200000",
+      "23": "sum of n exceeds 200000",
+      "24": "sum of n exceeds 200000",
+      "25": "sum of n exceeds 200000",
+      "26": "sum of n exceeds 200000",
+      "27": "sum of n exceeds 200000"
+    }
+  },
+  "2060D": {
+    "validator": "2060D/B/agents/validator",
+    "tests": 28,
+    "rejected": {
+      "3": "sum of n over all test cases exceeds 2e5",
+      "4": "sum of n over all test cases exceeds 2e5",
+      "5": "sum of n over all test cases exceeds 2e5",
+      "6": "sum of n over all test cases exceeds 2e5",
+      "7": "sum of n over all test cases exceeds 2e5",
+      "8": "sum of n over all test cases exceeds 2e5",
+      "9": "sum of n over all test cases exceeds 2e5",
+      "10": "sum of n over all test cases exceeds 2e5",
+      "11": "sum of n over all test cases exceeds 2e5",
+      "12": "sum of n over all test cases exceeds 2e5",
+      "13": "sum of n over all test cases exceeds 2e5",
+      "14": "sum of n over all test cases exceeds 2e5",
+      "15": "sum of n over all test cases exceeds 2e5",
+      "16": "sum of n over all test cases exceeds 2e5",
+      "17": "sum of n over all test cases exceeds 2e5",
+      "18": "sum of n over all test cases exceeds 2e5",
+      "19": "sum of n over all test cases exceeds 2e5",
+      "20": "sum of n over all test cases exceeds 2e5",
+      "21": "sum of n over all test cases exceeds 2e5",
+      "22": "sum of n over all test cases exceeds 2e5",
+      "23": "sum of n over all test cases exceeds 2e5",
+      "24": "sum of n over all test cases exceeds 2e5",
+      "25": "sum of n over all test cases exceeds 2e5",
+      "26": "sum of n over all test cases exceeds 2e5",
+      "27": "sum of n over all test cases exceeds 2e5",
+      "28": "sum of n over all test cases exceeds 2e5"
+    }
+  },
+  "2063F1": {
+    "validator": "2063F1/B/agents/validator",
+    "tests": 28,
+    "rejected": {}
+  }
+}

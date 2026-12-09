@@ -1,15 +1,11 @@
 {
   "models": [
-    {
-      "name": "qwen",
-      "provider": "ollama",
-      "model": "qwen3:14b",
-      "base_url": "http://localhost:11434"
-    }
+    { "name": "deepseek", "provider": "deepseek", "model": "deepseek-flash" },
+    { "name": "gemini", "provider": "gemini", "model": "gemini-3.6-flash" },
+    { "name": "gptoss120", "provider": "groq", "model": "openai/gpt-oss-120b",
+      "options": { "max_tokens": 6000, "reasoning_effort": "medium" } },
+    { "name": "flashlite", "provider": "gemini", "model": "gemini-2.5-flash-lite" },
+    { "name": "nemotron", "provider": "openrouter", "model": "nvidia/nemotron-3-ultra-550b-a55b:free" }
   ],
-  "parameters": {
-    "max_attempts": 10,
-    "num_ctx": 12288,
-    "think": false
-  }
+  "parameters": { "max_attempts": 5 }
 }

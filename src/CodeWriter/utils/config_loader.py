@@ -19,6 +19,8 @@ PROVIDER_NAMES = {
     "openai": "OpenAI",
     "mistral": "Mistral",
     "deepseek": "DeepSeek",
+    "groq": "Groq",
+    "openrouter": "OpenRouter",
 }
 PROVIDERS = tuple(PROVIDER_NAMES)
 
@@ -28,6 +30,8 @@ API_KEY_ENV = {
     "openai": "OPENAI_API_KEY",
     "mistral": "MISTRAL_API_KEY",
     "deepseek": "DEEPSEEK_API_KEY",
+    "groq": "GROQ_API_KEY",
+    "openrouter": "OPENROUTER_API_KEY",
 }
 
 

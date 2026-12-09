@@ -1,0 +1,54 @@
+# Steady Forecast
+
+Time limit: 6 s. Memory limit: 1024 MB.
+
+A weather station has logged the temperature on each of $n$ consecutive days: on day $j$ it recorded the integer $b_j$.
+
+A period of consecutive days $j, j+1, \ldots, j'$ is called steady if the temperature changed by exactly the same amount from each day to the next one, that is, $b_{j+1} - b_j = b_{j+2} - b_{j+1} = \ldots = b_{j'} - b_{j'-1}$. A period consisting of a single day is always steady.
+
+The station's engineer may correct at most $m$ of the logged readings: each corrected reading can be replaced by any integer at all, even one outside the range $[1, 10^9]$. After the corrections, what is the largest possible number of days in a steady period?
+
+## Input
+
+The first line contains one integer $T$ ($1 \le T \le 10^4$), the number of data sets. Each data set is given as follows.
+
+The first line of a data set contains two integers $n$ and $m$ ($2 \le n \le 2 \cdot 10^5$, $1 \le m \le \min(n, 1500)$): the number of days and the largest allowed number of corrections.
+
+The second line contains $n$ integers $b_1, b_2, \ldots, b_n$ ($1 \le b_j \le 10^9$): the logged readings.
+
+The sum of $n$ over all data sets is at most $2 \cdot 10^5$, and the sum of $n \cdot m$ over all data sets is at most $10^7$.
+
+## Output
+
+For each data set, print one integer: the largest possible length of a steady period after correcting at most $m$ readings.
+
+## Example 1
+
+Input:
+
+```
+4
+5 1
+1 2 6 4 5
+5 1
+1 2 3 100 200
+3 1
+1 1000000000 2
+6 2
+1 2 4 8 16 32
+```
+
+Output:
+
+```
+5
+4
+3
+4
+```
+
+## Note
+
+In the first data set, correcting the third reading to $3$ gives the readings $1, 2, 3, 4, 5$, which form a steady period of all $5$ days.
+
+In the third data set, the middle reading can be corrected to $1\,999\,999\,998$, which is allowed even though it exceeds $10^9$; then all $3$ days are steady.
