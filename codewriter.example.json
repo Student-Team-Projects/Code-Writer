@@ -1,6 +1,8 @@
 {
   "models": [
     { "name": "deepseek", "provider": "deepseek", "model": "deepseek-flash" },
+    { "name": "deepseek-long", "provider": "deepseek", "model": "deepseek-flash",
+      "options": { "max_tokens": 131072 } },
     { "name": "gemini", "provider": "gemini", "model": "gemini-3.6-flash" },
     { "name": "gptoss120", "provider": "groq", "model": "openai/gpt-oss-120b",
       "options": { "max_tokens": 6000, "reasoning_effort": "medium" } },

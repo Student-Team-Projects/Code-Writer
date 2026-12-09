@@ -13,7 +13,7 @@ except ImportError:
     genai = None
 
 logger = get_logger(__name__)
-REQUEST_TIMEOUT = 600  # seconds; local models can take minutes per answer
+REQUEST_TIMEOUT = 1800  # seconds; local models and long reasoning (100k+ tokens) can take many minutes
 # Providers that speak the OpenAI Chat Completions API: default base URL and display name
 OPENAI_COMPATIBLE = {
     "openai": ("https://api.openai.com/v1", "OpenAI"),
