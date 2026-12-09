@@ -2,9 +2,9 @@ problem,statement,file,url,verdict
 2285E,rewritten,2285E-rewritten-sample-1.cpp,https://codeforces.com/contest/2285/problem/E,OK
 2285E,rewritten,2285E-rewritten-sample-2.cpp,https://codeforces.com/contest/2285/problem/E,OK
 2285E,rewritten,2285E-rewritten-sample-3.cpp,https://codeforces.com/contest/2285/problem/E,OK
-2279E,original,2279E-original-sample-1.cpp,https://codeforces.com/contest/2279/problem/E,
-2279E,original,2279E-original-sample-2.cpp,https://codeforces.com/contest/2279/problem/E,
-2279E,original,2279E-original-sample-3.cpp,https://codeforces.com/contest/2279/problem/E,
-2279E,rewritten,2279E-rewritten-sample-1.cpp,https://codeforces.com/contest/2279/problem/E,
-2279E,rewritten,2279E-rewritten-sample-2.cpp,https://codeforces.com/contest/2279/problem/E,
-2279E,rewritten,2279E-rewritten-sample-3.cpp,https://codeforces.com/contest/2279/problem/E,
+2279E,original,2279E-original-sample-1.cpp,https://codeforces.com/contest/2279/problem/E,TL 37
+2279E,original,2279E-original-sample-2.cpp,https://codeforces.com/contest/2279/problem/E,OK
+2279E,original,2279E-original-sample-3.cpp,https://codeforces.com/contest/2279/problem/E,OK
+2279E,rewritten,2279E-rewritten-sample-1.cpp,https://codeforces.com/contest/2279/problem/E,TL 37
+2279E,rewritten,2279E-rewritten-sample-2.cpp,https://codeforces.com/contest/2279/problem/E,OK
+2279E,rewritten,2279E-rewritten-sample-3.cpp,https://codeforces.com/contest/2279/problem/E,TL 39
