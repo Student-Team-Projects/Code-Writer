@@ -70,6 +70,9 @@ def configs(main: str, second: str, strong: str = "-", third: str = "-", weak: s
         "D-noval": (c, Settings(use_validator=False)),
         "D-nomax": (c, Settings(use_max_test=False)),
         "B-brute": (m, Settings()),
+        # Stricter time check: worst-case max inputs from a separate agent, every group member timed
+        "B-hard": (m, Settings(hard_max=10, max_test_all=True)),
+        "D-hard": (c, Settings(hard_max=10, max_test_all=True)),
     }
 
 

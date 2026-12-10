@@ -1,0 +1,246 @@
+{
+  "source": "codeforces.com (statements and examples only; no hidden tests)",
+  "after": "2026-08-01",
+  "seed": 2026,
+  "buckets": [
+    "2800-3000:9",
+    "2500-2700:3",
+    "3100-3500:3"
+  ],
+  "built": "2026-12-10T22:13:14+00:00",
+  "problems": [
+    {
+      "id": "2252/F",
+      "folder": "2252F",
+      "split": "fresh",
+      "rating": 2600,
+      "title": "Spectral Components",
+      "date": "2026-08-06",
+      "url": "https://codeforces.com/contest/2252/problem/F",
+      "tags": [
+        "dfs and similar",
+        "dp",
+        "greedy",
+        "sortings",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2253/F",
+      "folder": "2253F",
+      "split": "fresh",
+      "rating": 2600,
+      "title": "4-beauty",
+      "date": "2026-08-07",
+      "url": "https://codeforces.com/contest/2253/problem/F",
+      "tags": [
+        "bitmasks",
+        "dp",
+        "graphs",
+        "math",
+        "number theory"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2268/D",
+      "folder": "2268D",
+      "split": "fresh",
+      "rating": 2600,
+      "title": "AghaBalaSar and Hamed",
+      "date": "2026-09-26",
+      "url": "https://codeforces.com/contest/2268/problem/D",
+      "tags": [
+        "data structures",
+        "dp",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2261/G",
+      "folder": "2261G",
+      "split": "fresh",
+      "rating": 2800,
+      "title": "1 2 3 and XOR, Where Did Everybody Go?",
+      "date": "2026-10-17",
+      "url": "https://codeforces.com/contest/2261/problem/G",
+      "tags": [
+        "bitmasks",
+        "data structures",
+        "divide and conquer",
+        "dp",
+        "greedy",
+        "sortings",
+        "two pointers"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2264/F",
+      "folder": "2264F",
+      "split": "fresh",
+      "rating": 2800,
+      "title": "Deranged Calculator",
+      "date": "2026-09-13",
+      "url": "https://codeforces.com/contest/2264/problem/F",
+      "tags": [
+        "constructive algorithms",
+        "implementation",
+        "math"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2271/H1",
+      "folder": "2271H1",
+      "split": "fresh",
+      "rating": 2800,
+      "title": "Personal Issues (Easy Version)",
+      "date": "2026-10-10",
+      "url": "https://codeforces.com/contest/2271/problem/H1",
+      "tags": [
+        "dp",
+        "games",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2255/E1",
+      "folder": "2255E1",
+      "split": "fresh",
+      "rating": 2900,
+      "title": "What Will Remain at the End? (Easy Version)",
+      "date": "2026-08-09",
+      "url": "https://codeforces.com/contest/2255/problem/E1",
+      "tags": [
+        "brute force",
+        "data structures"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2260/G",
+      "folder": "2260G",
+      "split": "fresh",
+      "rating": 2900,
+      "title": "Sortable Permutations",
+      "date": "2026-09-08",
+      "url": "https://codeforces.com/contest/2260/problem/G",
+      "tags": [
+        "brute force",
+        "combinatorics",
+        "math",
+        "number theory"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2248/G",
+      "folder": "2248G",
+      "split": "fresh",
+      "rating": 3000,
+      "title": "No Balance Left",
+      "date": "2026-08-01",
+      "url": "https://codeforces.com/contest/2248/problem/G",
+      "tags": [
+        "bitmasks",
+        "dp",
+        "math",
+        "number theory"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2258/F",
+      "folder": "2258F",
+      "split": "fresh",
+      "rating": 3000,
+      "title": "Plus Minus Tree",
+      "date": "2026-08-29",
+      "url": "https://codeforces.com/contest/2258/problem/F",
+      "tags": [
+        "data structures",
+        "dfs and similar",
+        "dp",
+        "graphs",
+        "greedy",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2255/F",
+      "folder": "2255F",
+      "split": "fresh",
+      "rating": 3100,
+      "title": "Who Will Witness the End?",
+      "date": "2026-08-09",
+      "url": "https://codeforces.com/contest/2255/problem/F",
+      "tags": [
+        "fft",
+        "math"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2262/E",
+      "folder": "2262E",
+      "split": "fresh",
+      "rating": 3100,
+      "title": "Paired Bracket Sequences",
+      "date": "2026-09-12",
+      "url": "https://codeforces.com/contest/2262/problem/E",
+      "tags": [
+        "combinatorics",
+        "math"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2273/F",
+      "folder": "2273F",
+      "split": "fresh",
+      "rating": 3500,
+      "title": "Pancho's Permutation",
+      "date": "2026-10-11",
+      "url": "https://codeforces.com/contest/2273/problem/F",
+      "tags": [
+        "constructive algorithms",
+        "dp",
+        "greedy",
+        "math"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    }
+  ],
+  "skipped": [
+    {
+      "id": "2262D",
+      "reason": "several correct answers ('output any')"
+    },
+    {
+      "id": "2262F",
+      "reason": "several correct answers ('output any')"
+    },
+    {
+      "id": "2261F2",
+      "reason": "skipped by hand"
+    }
+  ]
+}

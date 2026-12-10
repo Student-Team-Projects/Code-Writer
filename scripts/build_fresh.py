@@ -153,6 +153,10 @@ def main() -> int:
                     help="rating ranges and how many problems from each, as LOW-HIGH:COUNT")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--out", type=Path, default=ROOT / "benchmark-fresh")
+    ap.add_argument("--skip", nargs="*", default=[],
+                    help="problem ids to pass over by hand, e.g. multi-phase problems the tester can't check")
+    ap.add_argument("--exclude", nargs="*", type=Path, default=[],
+                    help="manifests or problem folders whose problems must not be picked again")
     args = ap.parse_args()
 
     after = datetime.strptime(args.after, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
@@ -169,6 +173,14 @@ def main() -> int:
             seen.add(p["name"])
             unique.append(p)
 
+    used = set()
+    for path in args.exclude:
+        if path.is_file():
+            used |= {r["folder"] for r in json.loads(path.read_text(encoding="utf-8"))["problems"]}
+        elif path.is_dir():
+            used |= {d.name for d in path.iterdir() if d.is_dir()}
+    unique = [p for p in unique if f"{p['contestId']}{p['index']}" not in used]
+
     rng = random.Random(args.seed)
     chosen, skipped = [], []
     for spec in args.buckets:
@@ -181,6 +193,9 @@ def main() -> int:
             if taken == int(count):
                 break
             pid = f"{p['contestId']}{p['index']}"
+            if pid in args.skip:
+                skipped.append((pid, "skipped by hand"))
+                continue
             url = f"https://codeforces.com/contest/{p['contestId']}/problem/{p['index']}"
             try:
                 s = parse_statement(fetch(url))

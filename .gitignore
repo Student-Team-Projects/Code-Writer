@@ -23,3 +23,5 @@ runs_*.log
 cache/
 benchmark-fresh/problems/
 benchmark-fresh/submissions/
+benchmark-fresh-hard/problems/
+benchmark-fresh-hard/submissions/
