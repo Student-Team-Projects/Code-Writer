@@ -3,7 +3,7 @@ import requests
 import json
 import time
 from ..utils.prompt import Prompt
-from . import cache
+from . import budget, cache
 from ..utils.exceptions import SolverException
 from ..utils.logger import get_logger, pretty_display_code, pretty_print_message
 
@@ -99,7 +99,7 @@ class Client:
             self._print_prompt()
 
         k = cache.key(self.provider, self.model_name, self.think, self.cache_tag, self.prompt.get_messages(),
-                      self.options)
+                      {k: v for k, v in self.options.items() if k != "provider"})  # routing is not the question
         started = time.monotonic()
         reason, self.next_reason = self.next_reason, None
         hit = cache.load(k)
@@ -195,12 +195,26 @@ class Client:
 
         url = f"{(self.base_url or default_url).rstrip('/')}/chat/completions"
         logger.info(f"→ POST {url} ({name} {self.model_name})")
-        response = requests.post(
-            url,
-            headers={"Authorization": f"Bearer {self.api_key}"},
-            json={"model": self.model_name, "messages": payload["messages"], **self.options},
-            timeout=REQUEST_TIMEOUT,
-        )
+        paid = self.provider == "openrouter" and not self.model_name.endswith(":free")
+        if paid:
+            api = (self.base_url or default_url).rstrip("/")
+            reserved = budget.worst_case(payload["messages"], self.options)
+            budget.reserve(api, self.api_key, reserved)
+        cost = None  # unknown until the provider reports it
+        try:
+            response = requests.post(
+                url,
+                headers={"Authorization": f"Bearer {self.api_key}"},
+                json={"model": self.model_name, "messages": payload["messages"], **self.options},
+                timeout=REQUEST_TIMEOUT,
+            )
+            if not response.ok:
+                cost = 0.0
+            elif paid:
+                cost = (response.json().get("usage") or {}).get("cost")
+        finally:
+            if paid:
+                budget.settle(self.api_key, reserved, cost)
         if not response.ok:
             # The body explains the problem (bad key, unknown model, quota); raise_for_status drops it
             error = SolverException(f"{name} API error {response.status_code}: {self._error_detail(response)}")
