@@ -1,0 +1,192 @@
+{
+  "source": "codeforces.com (statements and examples only; no hidden tests)",
+  "after": "2026-11-20",
+  "seed": 2026,
+  "buckets": null,
+  "built": "2026-12-25T15:22:55+00:00",
+  "problems": [
+    {
+      "id": "2302/G",
+      "folder": "2302G",
+      "split": "fresh",
+      "rating": null,
+      "title": "Reversing Tree Edges",
+      "date": "2026-12-22",
+      "url": "https://codeforces.com/contest/2302/problem/G",
+      "tags": [
+        "dp",
+        "sortings",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0,
+      "solved_by": 50
+    },
+    {
+      "id": "2302/H",
+      "folder": "2302H",
+      "split": "fresh",
+      "rating": null,
+      "title": "Scales Game",
+      "date": "2026-12-22",
+      "url": "https://codeforces.com/contest/2302/problem/H",
+      "tags": [
+        "data structures",
+        "dp",
+        "games",
+        "greedy"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0,
+      "solved_by": 55
+    },
+    {
+      "id": "2294/F",
+      "folder": "2294F",
+      "split": "fresh",
+      "rating": null,
+      "title": "Homecoming",
+      "date": "2026-12-05",
+      "url": "https://codeforces.com/contest/2294/problem/F",
+      "tags": [
+        "dfs and similar",
+        "dp",
+        "implementation",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0,
+      "solved_by": 343
+    },
+    {
+      "id": "2287/D",
+      "folder": "2287D",
+      "split": "fresh",
+      "rating": null,
+      "title": "Patchouli Knowledge and the String",
+      "date": "2026-11-21",
+      "url": "https://codeforces.com/contest/2287/problem/D",
+      "tags": [
+        "binary search",
+        "brute force",
+        "fft",
+        "hashing",
+        "probabilities",
+        "strings"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0,
+      "solved_by": 257
+    },
+    {
+      "id": "2299/M",
+      "folder": "2299M",
+      "split": "fresh",
+      "rating": null,
+      "title": "Cable Car Survey",
+      "date": "2026-12-20",
+      "url": "https://codeforces.com/contest/2299/problem/M",
+      "tags": [
+        "data structures",
+        "geometry"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0,
+      "solved_by": 103
+    },
+    {
+      "id": "2297/F",
+      "folder": "2297F",
+      "split": "fresh",
+      "rating": null,
+      "title": "Left Right, Right Left...",
+      "date": "2026-12-15",
+      "url": "https://codeforces.com/contest/2297/problem/F",
+      "tags": [
+        "data structures",
+        "two pointers"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0,
+      "solved_by": 314
+    },
+    {
+      "id": "2293/F",
+      "folder": "2293F",
+      "split": "fresh",
+      "rating": null,
+      "title": "Minus 1 and Minus 2",
+      "date": "2026-12-14",
+      "url": "https://codeforces.com/contest/2293/problem/F",
+      "tags": [
+        "data structures"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0,
+      "solved_by": 98
+    },
+    {
+      "id": "2287/E2",
+      "folder": "2287E2",
+      "split": "fresh",
+      "rating": null,
+      "title": "Marisa Kirisame and the Game (Hard Version)",
+      "date": "2026-11-21",
+      "url": "https://codeforces.com/contest/2287/problem/E2",
+      "tags": [
+        "dp",
+        "games"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0,
+      "solved_by": 166
+    }
+  ],
+  "skipped": [
+    {
+      "id": "2299N",
+      "reason": "several correct answers ('multiple valid solutions')"
+    },
+    {
+      "id": "2296J",
+      "reason": "several correct answers ('any valid')"
+    },
+    {
+      "id": "2296L",
+      "reason": "could not parse: 'utf-8' codec can't decode byte 0xd0 in position 10: invalid continuation byte"
+    },
+    {
+      "id": "2296M",
+      "reason": "several correct answers ('multiple valid solutions')"
+    },
+    {
+      "id": "2302F1",
+      "reason": "several correct answers ('any such')"
+    },
+    {
+      "id": "2302E",
+      "reason": "several correct answers ('output any')"
+    },
+    {
+      "id": "2302F2",
+      "reason": "several correct answers ('any such')"
+    },
+    {
+      "id": "2297E",
+      "reason": "several correct answers ('output any')"
+    },
+    {
+      "id": "2287E1",
+      "reason": "easy version of 2287E2"
+    },
+    {
+      "id": "2289F",
+      "reason": "solved by 500, about 2500 or easier"
+    },
+    {
+      "id": "2296K",
+      "reason": "real-number answer, needs a checker"
+    }
+  ],
+  "order": "shuffled with seed 2026"
+}
