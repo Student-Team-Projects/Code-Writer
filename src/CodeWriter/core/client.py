@@ -1,6 +1,7 @@
 from typing import List, Dict, Optional
 import requests
 import json
+import socket
 import time
 from ..utils.prompt import Prompt
 from . import budget, cache
@@ -52,6 +53,17 @@ def _is_transient(error: BaseException) -> bool:
         if isinstance(error, (requests.exceptions.ConnectionError, requests.exceptions.Timeout, OSError)):
             return True
         if type(error).__module__.startswith("httpx") and type(error).__name__.endswith(("ConnectError", "TimeoutException", "ReadTimeout", "ConnectTimeout", "RemoteProtocolError", "ReadError")):
+            return True
+        error = error.__cause__ or error.__context__
+    return False
+
+
+def _never_sent(error: BaseException) -> bool:
+    """No connection was made (no network, DNS failure, refused), so nothing can have been billed. A connection
+    that drops later is different: the reply may have been generated."""
+    while error is not None:
+        if isinstance(error, (socket.gaierror, ConnectionRefusedError)) or type(error).__name__ in (
+                "ConnectError", "ConnectTimeout", "NewConnectionError", "NameResolutionError", "ConnectTimeoutError"):
             return True
         error = error.__cause__ or error.__context__
     return False
@@ -212,6 +224,10 @@ class Client:
                 cost = 0.0
             elif paid:
                 cost = (response.json().get("usage") or {}).get("cost")
+        except Exception as e:
+            if _never_sent(e):
+                cost = 0.0
+            raise
         finally:
             if paid:
                 budget.settle(self.api_key, reserved, cost)
@@ -302,8 +318,8 @@ class Client:
         except SolverException:
             raise
         except Exception as e:
-            if cost is None and _status_code(e) is not None:
-                cost = 0.0  # Gemini answered with an error: nothing was generated
+            if cost is None and (_status_code(e) is not None or _never_sent(e)):
+                cost = 0.0  # an error answer or no connection at all: nothing was generated
             raise SolverException(f"Gemini API error: {e}") from e
         finally:
             if guarded:

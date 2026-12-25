@@ -79,6 +79,12 @@ class BudgetTest(unittest.TestCase):
             self.ask(1.0, requests.exceptions.ConnectionError("dropped"))
         self.assertAlmostEqual(budget._accounts["k"]["spent"], 0.30)
 
+    def test_no_connection_costs_nothing(self):
+        import requests
+        with self.assertRaises(Exception):
+            self.ask(1.0, requests.exceptions.ConnectTimeout("no route"))
+        self.assertAlmostEqual(budget._accounts["k"]["spent"], 0)
+
     def test_unbounded_paid_model_refused(self):
         with self.assertRaises(budget.BudgetError):
             self.ask(100, reply(), options={})
@@ -147,7 +153,7 @@ class GeminiBudgetTest(unittest.TestCase):
     def test_errors(self):
         refused = Exception("quota")
         refused.code = 402
-        for error, cost in ((refused, 0.0), (ConnectionError("dropped"), 0.246)):
+        for error, cost in ((refused, 0.0), (ConnectionRefusedError("no route"), 0.0), (ConnectionError("dropped"), 0.246)):
             with self.assertRaises(SolverException):
                 self.ask(error)
             self.assertAlmostEqual(budget.gemini_spent(), cost, places=3)

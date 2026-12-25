@@ -1,7 +1,8 @@
 # Mixed pools against a single-model pool, 13 fresh hard problems (2600-3500)
 
 DDD = 3x DeepSeek; DDG = 2x DeepSeek + Gemini; DGL = DeepSeek + Gemini + GLM-5.3 Flash; A = one DeepSeek solution,
-no checks. DeepSeek is `ds17`; a vouch needs at least two solutions that agree. All chosen solutions were
+no checks. DeepSeek is `ds17` (OpenRouter), except ds17-1: all 13 were reused from an earlier run
+(`deepseek-flash` from the DeepSeek API), because their Codeforces verdicts were known. A vouch needs at least two solutions that agree. All chosen solutions were
 submitted to Codeforces by hand (`codeforces-verdicts.csv`). These problems were also used for tuning: this is
 not the final experiment.
 
@@ -32,3 +33,25 @@ this changes the answers of 2258F only (on 2271H1 timeouts became overflows, bot
 - All three pools vouch. DDG and DGL chose accepted solutions; DDD chose ds17-3, not submitted yet.
 - Without the worst-case inputs DDD and DDG choose ds17-1, which gets TL 17: two false vouches that the
   worst-case inputs prevent.
+
+## Rehearsal of the final run
+
+All 13 problems were run again from the saved replies with the fixed code, in containers without a network and
+with fake keys, so nothing could be paid (`rows-rehearsal.jsonl`). 65 of 65 solutions and every helper came from
+the saved replies. Of the 130 verdicts only the six expected ones changed, all on 2258F:
+
+| Config | Vouched | Correct | Without worst-case inputs |
+|---|---|---|---|
+| DDD | 10 | 10 | 10 vouched: 8 correct, 1 false (2258F, TL 17), 1 not submitted |
+| DDG | 9 | 9 | 9 vouched: 8 correct, 1 false (2258F, TL 17) |
+| DGL | 8 | 8 | 8 vouched, 8 correct |
+
+Which solution of an agreeing group is chosen depends on measured time and can change when times are close
+(DDD on 2258F: ds17-3 in one run, ds17-2 in another).
+
+Failures made on purpose: no network, no Gemini money left for the brute force, the run killed halfway. Each time
+the problem was put off, not recorded as a refusal, and the next run finished it without duplicates or requests.
+Found and fixed: a request that never left the computer was counted as spent Gemini money.
+
+Known weak spot, left as it is: on 2255F, 2262E, 2273F and others the brute force finishes no medium input, so
+answers there are compared with it on small inputs only.
