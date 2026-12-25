@@ -259,7 +259,13 @@ class Client:
             raise ValueError("Gemini API key is required. Set model.api_key in codewriter.json.")
 
         logger.info(f"→ Gemini {self.model_name}")
-        
+        guarded = "total_budget" in (self.options.get("provider") or {})
+        config = {"system_instruction": self.system} if self.system else {}
+        if guarded:
+            config["max_output_tokens"] = budget.GEMINI_MAX_TOKENS
+            reserved = budget.reserve_gemini(payload["messages"], self.options)
+        cost = None  # unknown until the provider answers
+
         try:
             # Use the new google.genai API to create a client and send the message
             client = genai.Client(api_key=self.api_key)
@@ -274,16 +280,19 @@ class Client:
             response = client.models.generate_content(
                 model=self.model_name,
                 contents=contents,
-                config={"system_instruction": self.system} if self.system else None
+                config=config or None
             )
+            meta = getattr(response, "usage_metadata", None)
+            if meta is not None:  # counted before the reply is checked: an empty reply is billed too
+                # thoughts_token_count: thinking tokens are billed as output
+                tokens = (meta.prompt_token_count or 0,
+                          (meta.candidates_token_count or 0) + (getattr(meta, "thoughts_token_count", 0) or 0))
+                self._count(*tokens)
+                if guarded:
+                    cost = budget.gemini_cost(self.options, *tokens)
             result_text = response.text
             if not result_text:
                 raise SolverException("Gemini returned an empty response")
-            meta = getattr(response, "usage_metadata", None)
-            if meta is not None:
-                # thoughts_token_count: thinking tokens are billed as output
-                self._count(meta.prompt_token_count,
-                            (meta.candidates_token_count or 0) + (getattr(meta, "thoughts_token_count", 0) or 0))
 
             self.prompt.register_assistant_message(result_text)
             logger.info("Here is your generated code:")
@@ -293,7 +302,12 @@ class Client:
         except SolverException:
             raise
         except Exception as e:
+            if cost is None and _status_code(e) is not None:
+                cost = 0.0  # Gemini answered with an error: nothing was generated
             raise SolverException(f"Gemini API error: {e}") from e
+        finally:
+            if guarded:
+                budget.settle_gemini(reserved, cost)
 
 
 

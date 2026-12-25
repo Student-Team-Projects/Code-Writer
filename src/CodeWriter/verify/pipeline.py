@@ -3,7 +3,7 @@
 1. Validator agent: checks the input format and constraints; must accept every example.
 2. Generator agent: random inputs of three sizes (small, medium, max); inputs the validator rejects are dropped.
 3. Brute-force agent: an obviously correct slow solution; must pass the examples; run on small and medium
-   inputs, skipping those it does not finish in time.
+   inputs, skipping those it does not finish in time or that make its numbers overflow.
 4. Grouping: every solution of the pool runs on all small and medium inputs; solutions with identical
    outputs form a group.
 5. Verdict: "vouch" only if the largest group is a large enough share of the pool, agrees with the brute
@@ -22,7 +22,7 @@ from ..core.runner import Runner
 from ..utils.config_loader import Config, resolve_limits
 from ..utils.exceptions import ExecutionError, SolverException
 from ..utils.logger import get_logger
-from .agent import ProgramAgent, normalize, prompt, run, short
+from .agent import BRUTE_FLAGS, HELPER_FLAGS, ProgramAgent, normalize, prompt, run, short
 
 logger = get_logger(__name__)
 SIZES = ("small", "medium", "max")
@@ -34,6 +34,7 @@ class Settings:
     medium: int = 10
     max: int = 2
     threshold: float = 0.5     # the largest group must hold at least this share of the pool
+    min_group: int = 1         # the largest group must also have this many members
     max_fixes: int = 3         # fix requests per helper program
     tool_timeout: float = 10.0  # seconds for generator, validator and brute force runs
     # Ablations (plan, stage 3): switch single checks off to measure what each one contributes
@@ -91,16 +92,17 @@ class Verifier:
     # ------------------------------------------------------------------ helper programs
 
     def _agent(self, role: str, model: dict, task: str, check) -> Optional[str]:
+        flags = BRUTE_FLAGS if role == "brute" else HELPER_FLAGS
         ready = self.helpers / f"{role}.cpp" if self.helpers else None
         if ready and ready.is_file():
-            binary = Compiler().compile(str(ready), output_dir=str(self.workdir / "agents" / role), flags=["-Wno-error"])
+            binary = Compiler().compile(str(ready), output_dir=str(self.workdir / "agents" / role), flags=flags)
             problem = check(binary)
             self.report.agents[role] = {"model": f"ready file {ready}", "ok": problem is None, "attempts": 0,
                                         "last_problem": problem}
             if problem:
                 logger.error(f"❌ {role} from {ready}: {problem.splitlines()[0]}")
             return None if problem else binary
-        agent = ProgramAgent(role, model, self.workdir / "agents", self.debug)
+        agent = ProgramAgent(role, model, self.workdir / "agents", self.debug, flags)
         try:
             binary = agent.build(task, check, self.s.max_fixes)
         except SolverException as e:  # the model could not be reached (after the client's retries)
@@ -245,6 +247,9 @@ class Verifier:
                 return "<TLE>"
         return normalize(out.read_text(encoding="utf-8", errors="replace"))
 
+    def run_brute(self, brute: str, inp: Path):
+        return run(brute, stdin=inp.read_text(encoding="utf-8"), timeout=self.s.tool_timeout)
+
     # ------------------------------------------------------------------ the whole pipeline
 
     def verify(self, solutions: Dict[str, str]) -> Report:
@@ -297,20 +302,25 @@ class Verifier:
             return self._finish("not sure", "no brute force that passes the examples")
         agree = {"small": 0, "medium": 0}
         timeouts = {"small": 0, "medium": 0}
+        overflows = {"small": 0, "medium": 0}
         for inp, ours in zip(checked if brute else [], best_outputs):
             size = inp.parent.name
-            r = run(brute, stdin=inp.read_text(encoding="utf-8"), timeout=self.s.tool_timeout)
+            r = self.run_brute(brute, inp)
             if r.status == "TLE":
                 timeouts[size] += 1
                 continue
+            if r.overflow:
+                overflows[size] += 1
+                continue
             theirs = normalize(r.stdout) if r.ok else "<RE>"
             if theirs != ours:
-                rep.brute = {"agree": agree, "timeouts": timeouts, "mismatch": str(inp.relative_to(self.workdir)),
+                rep.brute = {"agree": agree, "timeouts": timeouts, "overflows": overflows,
+                             "mismatch": str(inp.relative_to(self.workdir)),
                              "largest_group": ours[:200], "brute": theirs[:200]}
                 return self._finish("not sure", f"the largest group disagrees with the brute force on {size} "
                                                 f"input {inp.name}")
             agree[size] += 1
-        rep.brute = {"agree": agree, "timeouts": timeouts}
+        rep.brute = {"agree": agree, "timeouts": timeouts, "overflows": overflows}
         if brute and agree["small"] == 0:
             return self._finish("not sure", "the brute force finished on none of the small inputs")
 
@@ -340,6 +350,9 @@ class Verifier:
         if share < self.s.threshold:
             return self._finish("not sure", f"the largest group is only {len(best)}/{len(solutions)} of the pool "
                                             f"(threshold {self.s.threshold:.0%})")
+        if len(best) < self.s.min_group:
+            return self._finish("not sure", f"only {len(best)} solution(s) in the largest group, "
+                                            f"{self.s.min_group} must agree")
         parts = [f"{len(best)}/{len(solutions)} solutions agree on {len(checked)} inputs"]
         if brute:
             parts.append(f"match the brute force on {agree['small']} small and {agree['medium']} medium inputs")

@@ -1,0 +1,23 @@
+problem,sample,file,url,verdict,configurations
+2248/G,ds17-1,2248G/ds17-1.cpp,https://codeforces.com/contest/2248/problem/G,OK,A
+2248/G,ds17-2,2248G/ds17-2.cpp,https://codeforces.com/contest/2248/problem/G,OK,DDD-full DDG-full DDD-no-brute DDG-no-brute DDD-no-hard DDG-no-hard
+2252/F,ds17-1,2252F/ds17-1.cpp,https://codeforces.com/contest/2252/problem/F,OK,A DGL-full DGL-no-brute DGL-no-hard
+2252/F,ds17-2,2252F/ds17-2.cpp,https://codeforces.com/contest/2252/problem/F,OK,DDD-full DDG-full DDD-no-brute DDG-no-brute DDD-no-hard DDG-no-hard
+2253/F,ds17-1,2253F/ds17-1.cpp,https://codeforces.com/contest/2253/problem/F,OK,A DDD-full DDG-full DDD-no-brute DDG-no-brute
+2253/F,ds17-2,2253F/ds17-2.cpp,https://codeforces.com/contest/2253/problem/F,OK,DDD-no-hard DDG-no-hard
+2253/F,glmflash-1,2253F/glmflash-1.cpp,https://codeforces.com/contest/2253/problem/F,OK,DGL-full DGL-no-brute DGL-no-hard
+2255/E1,ds17-1,2255E1/ds17-1.cpp,https://codeforces.com/contest/2255/problem/E1,OK,A DDD-full DDG-full DGL-full DDD-no-brute DDG-no-brute DGL-no-brute DDD-no-hard DDG-no-hard DGL-no-hard
+2255/F,ds17-1,2255F/ds17-1.cpp,https://codeforces.com/contest/2255/problem/F,OK,A DDD-full DDG-full DGL-full DDD-no-brute DDG-no-brute DGL-no-brute DDD-no-hard DDG-no-hard DGL-no-hard
+2258/F,ds17-1,2258F/ds17-1.cpp,https://codeforces.com/contest/2258/problem/F,TL 17,A
+2258/F,ds17-2,2258F/ds17-2.cpp,https://codeforces.com/contest/2258/problem/F,OK,DDD-no-brute DDG-no-brute
+2258/F,glmflash-1,2258F/glmflash-1.cpp,https://codeforces.com/contest/2258/problem/F,OK,DGL-no-brute
+2260/G,ds17-1,2260G/ds17-1.cpp,https://codeforces.com/contest/2260/problem/G,WA 7,A
+2261/G,ds17-1,2261G/ds17-1.cpp,https://codeforces.com/contest/2261/problem/G,OK,A DGL-full DGL-no-brute DDD-no-hard DDG-no-hard DGL-no-hard
+2261/G,ds17-2,2261G/ds17-2.cpp,https://codeforces.com/contest/2261/problem/G,OK,DDD-full DDG-full DDD-no-brute DDG-no-brute
+2262/E,ds17-1,2262E/ds17-1.cpp,https://codeforces.com/contest/2262/problem/E,OK,A DDD-full DDG-full DGL-full DDD-no-brute DDG-no-brute DGL-no-brute DDD-no-hard DDG-no-hard DGL-no-hard
+2264/F,ds17-1,2264F/ds17-1.cpp,https://codeforces.com/contest/2264/problem/F,WA 3,A
+2268/D,ds17-1,2268D/ds17-1.cpp,https://codeforces.com/contest/2268/problem/D,OK,A
+2268/D,ds17-3,2268D/ds17-3.cpp,https://codeforces.com/contest/2268/problem/D,OK,DDD-full DDD-no-brute DDD-no-hard
+2271/H1,ds17-1,2271H1/ds17-1.cpp,https://codeforces.com/contest/2271/problem/H1,WA 2,A
+2273/F,ds17-1,2273F/ds17-1.cpp,https://codeforces.com/contest/2273/problem/F,OK,A DGL-full DGL-no-brute DGL-no-hard
+2273/F,ds17-2,2273F/ds17-2.cpp,https://codeforces.com/contest/2273/problem/F,OK,DDD-full DDG-full DDD-no-brute DDG-no-brute DDD-no-hard DDG-no-hard

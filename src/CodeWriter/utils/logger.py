@@ -63,7 +63,7 @@ def pretty_compilation_error(source_path: str, stderr: str) -> None:
         syntax = Syntax(source, "cpp", theme="monokai", line_numbers=True)
         console.print(syntax)
 
-    console.print(Panel(stderr.strip(), title="Compiler stderr", style="bold red"))
+    console.print(Panel(Text(stderr.strip()), title="Compiler stderr", style="bold red"))
     console.rule()
 
 

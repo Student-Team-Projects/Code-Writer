@@ -5,6 +5,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 try:
@@ -51,9 +52,15 @@ int main(int argc, char **argv) {
 }
 """
 _launcher_path = None
+_launcher_lock = threading.Lock()  # solutions are tested in threads; only one of them builds the launcher
 
 
 def _launcher():
+    with _launcher_lock:
+        return _build_launcher()
+
+
+def _build_launcher():
     """Compile the launcher once per machine (cached by source hash). Returns its path, or None if it can't be built."""
     global _launcher_path
     if _launcher_path is None:

@@ -48,8 +48,10 @@ from verify_problem import copy_visible  # noqa: E402
 
 logger = get_logger("stage2")
 THRESHOLDS = (0.2, 0.4, 0.5, 0.6, 0.8, 1.0)
-# $ per 1M tokens (input, output); DeepSeek peak prices, off-peak is half. Free-tier models cost 0.
-PRICES = {"deepseek-flash": (0.30, 1.20), "deepseek-v4-pro": (1.32, 3.96)}
+# $ per 1M tokens (input, output); DeepSeek peak prices, off-peak is half. Unlisted models cost 0.
+PRICES = {"deepseek-flash": (0.30, 1.20), "deepseek-v4-pro": (1.32, 3.96),
+          "deepseek/deepseek-v4.1-flash-1017": (0.10, 0.30), "z-ai/glm-5.3-flash": (0.075, 0.25),
+          "gemini-3.6-flash": (0.75, 3.75)}
 
 
 def configs(main: str, second: str, strong: str = "-", third: str = "-", weak: str = "-") -> dict:
