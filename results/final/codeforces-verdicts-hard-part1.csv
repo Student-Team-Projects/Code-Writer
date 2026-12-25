@@ -1,0 +1,5 @@
+problem,sample,file,url,verdict,configurations
+2294/F,ds17-1,2294F/ds17-1.cpp,https://codeforces.com/contest/2294/problem/F,OK,A DDD-no-hard DDG-no-hard
+2294/F,ds17-2,2294F/ds17-2.cpp,https://codeforces.com/contest/2294/problem/F,OK,DDD-full DDG-full DDD-no-brute DDG-no-brute
+2302/G,ds17-1,2302G/ds17-1.cpp,https://codeforces.com/contest/2302/problem/G,OK,A DDD-full DDG-full DGL-full DDD-no-brute DDG-no-brute DGL-no-brute DDD-no-hard DDG-no-hard DGL-no-hard
+2302/H,ds17-1,2302H/ds17-1.cpp,https://codeforces.com/contest/2302/problem/H,OK,A DDD-full DDD-no-brute DDD-no-hard

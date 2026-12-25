@@ -104,13 +104,15 @@ def main() -> int:
     ap.add_argument("--samples", type=int, default=3)
     ap.add_argument("--fixes", type=int, default=2)
     ap.add_argument("--out", type=Path, default=ROOT / "runs" / "paraphrase")
+    ap.add_argument("--problems", nargs="+", help="these problems, in this order (default: all rewritten ones)")
     args = ap.parse_args()
 
     model = Config.load(None).models(args.model)[0]
     model = dict(model, parameters=dict(model["parameters"], max_attempts=args.fixes + 1))
     results, submit = [], []
-    for rewritten in sorted((FRESH / "rewritten").iterdir()):
-        pid = rewritten.name
+    names = args.problems or sorted(d.name for d in (FRESH / "rewritten").iterdir())
+    for pid in names:
+        rewritten = FRESH / "rewritten" / pid
         for kind, src in (("original", FRESH / "problems" / pid), ("rewritten", rewritten)):
             for i in range(1, args.samples + 1):
                 d = args.out / pid / kind / f"sample-{i}"

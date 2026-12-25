@@ -1,0 +1,184 @@
+{
+  "problem": "2279E",
+  "verdict": "vouch",
+  "reason": "6/6 solutions agree on 39 inputs, match the brute force on 29 small and 5 medium inputs, sol2 fits the limits on 12 max input(s) (10 worst-case); too slow: sol1, sol4, sol6",
+  "pool": [
+    "sol1",
+    "sol2",
+    "sol3",
+    "sol4",
+    "sol5",
+    "sol6"
+  ],
+  "groups": [
+    [
+      "sol1",
+      "sol2",
+      "sol3",
+      "sol4",
+      "sol5",
+      "sol6"
+    ]
+  ],
+  "chosen": "sol2",
+  "inputs": {
+    "small": 29,
+    "medium": 10,
+    "max": 2,
+    "rejected_by_validator": 0,
+    "hard": 10
+  },
+  "brute": {
+    "agree": {
+      "small": 29,
+      "medium": 5
+    },
+    "timeouts": {
+      "small": 0,
+      "medium": 5
+    }
+  },
+  "max_test": {
+    "sol1": [
+      "OK",
+      "OK",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>"
+    ],
+    "sol2": [
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK"
+    ],
+    "sol3": [
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK"
+    ],
+    "sol4": [
+      "OK",
+      "OK",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>",
+      "<TLE>"
+    ],
+    "sol5": [
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK"
+    ],
+    "sol6": [
+      "OK",
+      "OK",
+      "<TLE>",
+      "OK",
+      "OK",
+      "<TLE>",
+      "OK",
+      "<TLE>",
+      "<TLE>",
+      "OK",
+      "OK",
+      "<TLE>"
+    ]
+  },
+  "max_time": {
+    "sol1": 14.0,
+    "sol2": 0.017,
+    "sol3": 4.978,
+    "sol4": 14.0,
+    "sol5": 0.96,
+    "sol6": 8.884
+  },
+  "disagreements": [],
+  "agents": {
+    "validator": {
+      "model": "deepseek-long",
+      "ok": true,
+      "attempts": 1,
+      "last_problem": null,
+      "requests": 0,
+      "retries": 0,
+      "cache_hits": 1,
+      "input_tokens": 833,
+      "output_tokens": 1605
+    },
+    "generator": {
+      "model": "deepseek-long",
+      "ok": true,
+      "attempts": 1,
+      "last_problem": null,
+      "requests": 0,
+      "retries": 0,
+      "cache_hits": 1,
+      "input_tokens": 919,
+      "output_tokens": 7891
+    },
+    "hard": {
+      "model": "deepseek-long",
+      "ok": true,
+      "attempts": 1,
+      "last_problem": null,
+      "requests": 1,
+      "retries": 0,
+      "cache_hits": 0,
+      "input_tokens": 1044,
+      "output_tokens": 47247
+    },
+    "brute": {
+      "model": "gemini",
+      "ok": true,
+      "attempts": 1,
+      "last_problem": null,
+      "requests": 0,
+      "retries": 0,
+      "cache_hits": 1,
+      "input_tokens": 796,
+      "output_tokens": 9223
+    }
+  },
+  "share": 1.0,
+  "checks_passed": true
+}

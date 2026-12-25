@@ -1,0 +1,8 @@
+problem,sample,file,url,verdict,configurations
+2287/D,ds17-1,2287D/ds17-1.cpp,https://codeforces.com/contest/2287/problem/D,OK,A DGL-full DGL-no-brute DDD-no-hard DDG-no-hard DGL-no-hard
+2287/D,ds17-2,2287D/ds17-2.cpp,https://codeforces.com/contest/2287/problem/D,OK,DDD-full DDG-full DDD-no-brute DDG-no-brute
+2297/F,ds17-1,2297F/ds17-1.cpp,https://codeforces.com/contest/2297/problem/F,OK,A DDD-full DDG-full DDD-no-brute DDG-no-brute DDD-no-hard DDG-no-hard
+2297/F,glmflash-1,2297F/glmflash-1.cpp,https://codeforces.com/contest/2297/problem/F,OK,DGL-full DGL-no-brute DGL-no-hard
+2299/M,ds17-1,2299M/ds17-1.cpp,https://codeforces.com/contest/2299/problem/M,OK,A
+2299/M,ds17-2,2299M/ds17-2.cpp,https://codeforces.com/contest/2299/problem/M,OK,DDD-full DDG-full DDD-no-brute DDG-no-brute DDD-no-hard DDG-no-hard
+2299/M,glmflash-1,2299M/glmflash-1.cpp,https://codeforces.com/contest/2299/problem/M,OK,DGL-full DGL-no-brute DGL-no-hard

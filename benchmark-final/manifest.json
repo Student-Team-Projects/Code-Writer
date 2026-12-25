@@ -1,0 +1,318 @@
+{
+  "source": "codeforces.com (statements and examples only; no hidden tests)",
+  "after": "2026-08-01",
+  "seed": 2026,
+  "buckets": [
+    "2500-3500:7",
+    "2400-2400:5",
+    "2300-2300:3"
+  ],
+  "built": "2026-12-25T11:18:27+00:00",
+  "problems": [
+    {
+      "id": "2262/C",
+      "folder": "2262C",
+      "split": "fresh",
+      "rating": 2300,
+      "title": "Traveling the World",
+      "date": "2026-09-12",
+      "url": "https://codeforces.com/contest/2262/problem/C",
+      "tags": [
+        "combinatorics",
+        "constructive algorithms",
+        "graphs",
+        "greedy",
+        "math"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2267/F2",
+      "folder": "2267F2",
+      "split": "fresh",
+      "rating": 2300,
+      "title": "XOR Transformations (Hard Version)",
+      "date": "2026-09-25",
+      "url": "https://codeforces.com/contest/2267/problem/F2",
+      "tags": [
+        "bitmasks",
+        "brute force",
+        "data structures",
+        "dfs and similar",
+        "greedy",
+        "math",
+        "sortings",
+        "strings",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2279/D",
+      "folder": "2279D",
+      "split": "fresh",
+      "rating": 2300,
+      "title": "Meta Graph",
+      "date": "2026-11-07",
+      "url": "https://codeforces.com/contest/2279/problem/D",
+      "tags": [
+        "constructive algorithms",
+        "dp",
+        "graphs",
+        "shortest paths"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2258/E",
+      "folder": "2258E",
+      "split": "fresh",
+      "rating": 2400,
+      "title": "DivMEX",
+      "date": "2026-08-29",
+      "url": "https://codeforces.com/contest/2258/problem/E",
+      "tags": [
+        "data structures",
+        "math",
+        "number theory"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2266/H",
+      "folder": "2266H",
+      "split": "fresh",
+      "rating": 2400,
+      "title": "Deque Malfunction",
+      "date": "2026-09-21",
+      "url": "https://codeforces.com/contest/2266/problem/H",
+      "tags": [
+        "binary search",
+        "data structures",
+        "dp",
+        "greedy"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2275/H",
+      "folder": "2275H",
+      "split": "fresh",
+      "rating": 2400,
+      "title": "A Problem to Warm Up the Eyebrows",
+      "date": "2026-10-07",
+      "url": "https://codeforces.com/contest/2275/problem/H",
+      "tags": [
+        "combinatorics",
+        "dp",
+        "math"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2276/F",
+      "folder": "2276F",
+      "split": "fresh",
+      "rating": 2400,
+      "title": "Permutation Coloring Game",
+      "date": "2026-10-14",
+      "url": "https://codeforces.com/contest/2276/problem/F",
+      "tags": [
+        "brute force",
+        "dp",
+        "dsu",
+        "games",
+        "greedy",
+        "implementation",
+        "math"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2277/F",
+      "folder": "2277F",
+      "split": "fresh",
+      "rating": 2400,
+      "title": "Token Re-Moving",
+      "date": "2026-10-24",
+      "url": "https://codeforces.com/contest/2277/problem/F",
+      "tags": [
+        "data structures",
+        "dfs and similar",
+        "dsu",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2248/F",
+      "folder": "2248F",
+      "split": "fresh",
+      "rating": 2500,
+      "title": "Matrix Elimination",
+      "date": "2026-08-01",
+      "url": "https://codeforces.com/contest/2248/problem/F",
+      "tags": [
+        "binary search",
+        "greedy",
+        "math"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2258/D",
+      "folder": "2258D",
+      "split": "fresh",
+      "rating": 2500,
+      "title": "Magic Tiles",
+      "date": "2026-08-29",
+      "url": "https://codeforces.com/contest/2258/problem/D",
+      "tags": [
+        "dp",
+        "greedy",
+        "implementation"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2260/F",
+      "folder": "2260F",
+      "split": "fresh",
+      "rating": 2500,
+      "title": "Edge Three-Coloring",
+      "date": "2026-09-08",
+      "url": "https://codeforces.com/contest/2260/problem/F",
+      "tags": [
+        "brute force",
+        "dfs and similar",
+        "dsu",
+        "graphs",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2267/G",
+      "folder": "2267G",
+      "split": "fresh",
+      "rating": 2600,
+      "title": "New LRT",
+      "date": "2026-09-25",
+      "url": "https://codeforces.com/contest/2267/problem/G",
+      "tags": [
+        "divide and conquer",
+        "dp",
+        "fft"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2257/F2",
+      "folder": "2257F2",
+      "split": "fresh",
+      "rating": 2700,
+      "title": "Beaver's Jumping Track (Hard Version)",
+      "date": "2026-08-17",
+      "url": "https://codeforces.com/contest/2257/problem/F2",
+      "tags": [
+        "data structures",
+        "dp",
+        "matrices"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2264/E2",
+      "folder": "2264E2",
+      "split": "fresh",
+      "rating": 2700,
+      "title": "A Prime Flood (Hard Version)",
+      "date": "2026-09-13",
+      "url": "https://codeforces.com/contest/2264/problem/E2",
+      "tags": [
+        "brute force",
+        "combinatorics",
+        "dp",
+        "number theory"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    },
+    {
+      "id": "2268/E",
+      "folder": "2268E",
+      "split": "fresh",
+      "rating": 2700,
+      "title": "Kia Kio and Tree of Life",
+      "date": "2026-09-26",
+      "url": "https://codeforces.com/contest/2268/problem/E",
+      "tags": [
+        "data structures",
+        "fft",
+        "math",
+        "trees"
+      ],
+      "official_tests": 0,
+      "generated_tests": 0
+    }
+  ],
+  "skipped": [
+    {
+      "id": "2257F1",
+      "reason": "skipped by hand"
+    },
+    {
+      "id": "2261F2",
+      "reason": "skipped by hand"
+    },
+    {
+      "id": "2261F1",
+      "reason": "skipped by hand"
+    },
+    {
+      "id": "2268F",
+      "reason": "skipped by hand"
+    },
+    {
+      "id": "2262F",
+      "reason": "several correct answers ('output any')"
+    },
+    {
+      "id": "2279F",
+      "reason": "several correct answers ('multiple solutions')"
+    },
+    {
+      "id": "2255E2",
+      "reason": "skipped by hand"
+    },
+    {
+      "id": "2271H2",
+      "reason": "skipped by hand"
+    },
+    {
+      "id": "2271G",
+      "reason": "several correct answers ('output any')"
+    },
+    {
+      "id": "2262D",
+      "reason": "several correct answers ('output any')"
+    },
+    {
+      "id": "2271F",
+      "reason": "several correct answers ('output any')"
+    }
+  ]
+}

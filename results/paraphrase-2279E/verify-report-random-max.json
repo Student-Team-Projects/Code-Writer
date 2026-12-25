@@ -1,0 +1,84 @@
+{
+  "problem": "2279E",
+  "verdict": "vouch",
+  "reason": "6/6 solutions agree on 39 inputs, match the brute force on 29 small and 5 medium inputs, sol1 fits the limits on 2 max input(s)",
+  "pool": [
+    "sol1",
+    "sol2",
+    "sol3",
+    "sol4",
+    "sol5",
+    "sol6"
+  ],
+  "groups": [
+    [
+      "sol1",
+      "sol2",
+      "sol3",
+      "sol4",
+      "sol5",
+      "sol6"
+    ]
+  ],
+  "chosen": "sol1",
+  "inputs": {
+    "small": 29,
+    "medium": 10,
+    "max": 2,
+    "rejected_by_validator": 0
+  },
+  "brute": {
+    "agree": {
+      "small": 29,
+      "medium": 5
+    },
+    "timeouts": {
+      "small": 0,
+      "medium": 5
+    }
+  },
+  "max_test": {
+    "sol1": [
+      "OK",
+      "OK"
+    ]
+  },
+  "disagreements": [],
+  "agents": {
+    "validator": {
+      "model": "deepseek-long",
+      "ok": true,
+      "attempts": 1,
+      "last_problem": null,
+      "requests": 1,
+      "retries": 0,
+      "cache_hits": 0,
+      "input_tokens": 833,
+      "output_tokens": 1605
+    },
+    "generator": {
+      "model": "deepseek-long",
+      "ok": true,
+      "attempts": 1,
+      "last_problem": null,
+      "requests": 1,
+      "retries": 0,
+      "cache_hits": 0,
+      "input_tokens": 919,
+      "output_tokens": 7891
+    },
+    "brute": {
+      "model": "gemini",
+      "ok": true,
+      "attempts": 1,
+      "last_problem": null,
+      "requests": 1,
+      "retries": 0,
+      "cache_hits": 0,
+      "input_tokens": 796,
+      "output_tokens": 9223
+    }
+  },
+  "share": 1.0,
+  "checks_passed": true
+}

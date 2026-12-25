@@ -153,14 +153,21 @@ def main() -> int:
                     help="rating ranges and how many problems from each, as LOW-HIGH:COUNT")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--out", type=Path, default=ROOT / "benchmark-fresh")
+    ap.add_argument("--skip", nargs="*", default=[],
+                    help="problem ids to pass over by hand, e.g. multi-phase problems the tester can't check")
+    ap.add_argument("--exclude", nargs="*", type=Path, default=[],
+                    help="manifests or problem folders whose problems must not be picked again")
+    ap.add_argument("--ids", nargs="+", default=[],
+                    help="take exactly these problems (e.g. 2287D), rated or not, instead of --buckets")
     args = ap.parse_args()
 
     after = datetime.strptime(args.after, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
     contests = {c["id"]: c for c in api("contest.list?gym=false")
                 if c["phase"] == "FINISHED" and c.get("startTimeSeconds", 0) >= after}
     problems = [p for p in api("problemset.problems")["problems"]
-                if p.get("contestId") in contests and "rating" in p and "interactive" not in p.get("tags", [])]
-    log(f"{len(contests)} contests since {args.after}, {len(problems)} rated non-interactive problems")
+                if p.get("contestId") in contests and "interactive" not in p.get("tags", [])
+                and (f"{p['contestId']}{p['index']}" in args.ids if args.ids else "rating" in p)]
+    log(f"{len(contests)} contests since {args.after}, {len(problems)} non-interactive problems to choose from")
 
     # The same problem appears in parallel Div. 1 and Div. 2 rounds under different ids: keep one
     seen, unique = set(), []
@@ -169,18 +176,29 @@ def main() -> int:
             seen.add(p["name"])
             unique.append(p)
 
+    used = set()
+    for path in args.exclude:
+        if path.is_file():
+            used |= {r["folder"] for r in json.loads(path.read_text(encoding="utf-8"))["problems"]}
+        elif path.is_dir():
+            used |= {d.name for d in path.iterdir() if d.is_dir()}
+    unique = [p for p in unique if f"{p['contestId']}{p['index']}" not in used]
+
     rng = random.Random(args.seed)
     chosen, skipped = [], []
-    for spec in args.buckets:
+    for spec in [f"0-9999:{len(args.ids)}"] if args.ids else args.buckets:
         rng_part, count = spec.split(":")
         lo, hi = map(int, rng_part.split("-"))
-        pool = [p for p in unique if lo <= p["rating"] <= hi]
+        pool = [p for p in unique if lo <= p.get("rating", 0) <= hi]
         rng.shuffle(pool)
         taken = 0
         for p in pool:
             if taken == int(count):
                 break
             pid = f"{p['contestId']}{p['index']}"
+            if pid in args.skip:
+                skipped.append((pid, "skipped by hand"))
+                continue
             url = f"https://codeforces.com/contest/{p['contestId']}/problem/{p['index']}"
             try:
                 s = parse_statement(fetch(url))
@@ -199,7 +217,7 @@ def main() -> int:
                 continue
             chosen.append((p, s, url))
             taken += 1
-            log(f"  {pid:7} rating {p['rating']}: {s['title']}")
+            log(f"  {pid:7} rating {p.get('rating')}: {s['title']}")
         if taken < int(count):
             log(f"  only {taken} of {count} problems found in {lo}-{hi}")
     for pid, why in skipped:
@@ -214,19 +232,19 @@ def main() -> int:
         contest = contests[p["contestId"]]
         meta = {"id": f"{p['contestId']}/{p['index']}", "title": s["title"], "url": url, "contest": contest["name"],
                 "date": datetime.fromtimestamp(contest["startTimeSeconds"], timezone.utc).date().isoformat(),
-                "rating": p["rating"], "tags": p.get("tags", []), "time_limit_s": s["time_limit"],
+                "rating": p.get("rating"), "tags": p.get("tags", []), "time_limit_s": s["time_limit"],
                 "memory_limit_mb": s["memory_limit"], "split": "fresh"}
         (d / "problem.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         (d / "limits.json").write_text(json.dumps(limits_for(s["time_limit"], s["memory_limit"])) + "\n",
                                        encoding="utf-8")
         write_tests(d / "tests_public", s["examples"])
-        rows.append({"id": meta["id"], "folder": pid, "split": "fresh", "rating": p["rating"], "title": s["title"],
+        rows.append({"id": meta["id"], "folder": pid, "split": "fresh", "rating": p.get("rating"), "title": s["title"],
                      "date": meta["date"], "url": url, "tags": meta["tags"], "official_tests": 0,
                      "generated_tests": 0})
 
-    rows.sort(key=lambda r: (r["rating"], r["id"]))
+    rows.sort(key=lambda r: (r["rating"] or 0, r["id"]))
     manifest = {"source": "codeforces.com (statements and examples only; no hidden tests)", "after": args.after,
-                "seed": args.seed, "buckets": args.buckets,
+                "seed": args.seed, "buckets": None if args.ids else args.buckets,
                 "built": datetime.now(timezone.utc).isoformat(timespec="seconds"), "problems": rows,
                 "skipped": [{"id": pid, "reason": why} for pid, why in skipped]}
     args.out.mkdir(parents=True, exist_ok=True)

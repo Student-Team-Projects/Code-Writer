@@ -1,9 +1,10 @@
 from typing import List, Dict, Optional
 import requests
 import json
+import socket
 import time
 from ..utils.prompt import Prompt
-from . import cache
+from . import budget, cache
 from ..utils.exceptions import SolverException
 from ..utils.logger import get_logger, pretty_display_code, pretty_print_message
 
@@ -13,7 +14,7 @@ except ImportError:
     genai = None
 
 logger = get_logger(__name__)
-REQUEST_TIMEOUT = 600  # seconds; local models can take minutes per answer
+REQUEST_TIMEOUT = 1800  # seconds; local models and long reasoning (100k+ tokens) can take many minutes
 # Providers that speak the OpenAI Chat Completions API: default base URL and display name
 OPENAI_COMPATIBLE = {
     "openai": ("https://api.openai.com/v1", "OpenAI"),
@@ -52,6 +53,17 @@ def _is_transient(error: BaseException) -> bool:
         if isinstance(error, (requests.exceptions.ConnectionError, requests.exceptions.Timeout, OSError)):
             return True
         if type(error).__module__.startswith("httpx") and type(error).__name__.endswith(("ConnectError", "TimeoutException", "ReadTimeout", "ConnectTimeout", "RemoteProtocolError", "ReadError")):
+            return True
+        error = error.__cause__ or error.__context__
+    return False
+
+
+def _never_sent(error: BaseException) -> bool:
+    """No connection was made (no network, DNS failure, refused), so nothing can have been billed. A connection
+    that drops later is different: the reply may have been generated."""
+    while error is not None:
+        if isinstance(error, (socket.gaierror, ConnectionRefusedError)) or type(error).__name__ in (
+                "ConnectError", "ConnectTimeout", "NewConnectionError", "NameResolutionError", "ConnectTimeoutError"):
             return True
         error = error.__cause__ or error.__context__
     return False
@@ -99,7 +111,7 @@ class Client:
             self._print_prompt()
 
         k = cache.key(self.provider, self.model_name, self.think, self.cache_tag, self.prompt.get_messages(),
-                      self.options)
+                      {k: v for k, v in self.options.items() if k != "provider"})  # routing is not the question
         started = time.monotonic()
         reason, self.next_reason = self.next_reason, None
         hit = cache.load(k)
@@ -195,12 +207,30 @@ class Client:
 
         url = f"{(self.base_url or default_url).rstrip('/')}/chat/completions"
         logger.info(f"→ POST {url} ({name} {self.model_name})")
-        response = requests.post(
-            url,
-            headers={"Authorization": f"Bearer {self.api_key}"},
-            json={"model": self.model_name, "messages": payload["messages"], **self.options},
-            timeout=REQUEST_TIMEOUT,
-        )
+        paid = self.provider == "openrouter" and not self.model_name.endswith(":free")
+        if paid:
+            api = (self.base_url or default_url).rstrip("/")
+            reserved = budget.worst_case(payload["messages"], self.options)
+            budget.reserve(api, self.api_key, reserved)
+        cost = None  # unknown until the provider reports it
+        try:
+            response = requests.post(
+                url,
+                headers={"Authorization": f"Bearer {self.api_key}"},
+                json={"model": self.model_name, "messages": payload["messages"], **self.options},
+                timeout=REQUEST_TIMEOUT,
+            )
+            if not response.ok:
+                cost = 0.0
+            elif paid:
+                cost = (response.json().get("usage") or {}).get("cost")
+        except Exception as e:
+            if _never_sent(e):
+                cost = 0.0
+            raise
+        finally:
+            if paid:
+                budget.settle(self.api_key, reserved, cost)
         if not response.ok:
             # The body explains the problem (bad key, unknown model, quota); raise_for_status drops it
             error = SolverException(f"{name} API error {response.status_code}: {self._error_detail(response)}")
@@ -245,7 +275,13 @@ class Client:
             raise ValueError("Gemini API key is required. Set model.api_key in codewriter.json.")
 
         logger.info(f"→ Gemini {self.model_name}")
-        
+        guarded = "total_budget" in (self.options.get("provider") or {})
+        config = {"system_instruction": self.system} if self.system else {}
+        if guarded:
+            config["max_output_tokens"] = budget.GEMINI_MAX_TOKENS
+            reserved = budget.reserve_gemini(payload["messages"], self.options)
+        cost = None  # unknown until the provider answers
+
         try:
             # Use the new google.genai API to create a client and send the message
             client = genai.Client(api_key=self.api_key)
@@ -260,16 +296,19 @@ class Client:
             response = client.models.generate_content(
                 model=self.model_name,
                 contents=contents,
-                config={"system_instruction": self.system} if self.system else None
+                config=config or None
             )
+            meta = getattr(response, "usage_metadata", None)
+            if meta is not None:  # counted before the reply is checked: an empty reply is billed too
+                # thoughts_token_count: thinking tokens are billed as output
+                tokens = (meta.prompt_token_count or 0,
+                          (meta.candidates_token_count or 0) + (getattr(meta, "thoughts_token_count", 0) or 0))
+                self._count(*tokens)
+                if guarded:
+                    cost = budget.gemini_cost(self.options, *tokens)
             result_text = response.text
             if not result_text:
                 raise SolverException("Gemini returned an empty response")
-            meta = getattr(response, "usage_metadata", None)
-            if meta is not None:
-                # thoughts_token_count: thinking tokens are billed as output
-                self._count(meta.prompt_token_count,
-                            (meta.candidates_token_count or 0) + (getattr(meta, "thoughts_token_count", 0) or 0))
 
             self.prompt.register_assistant_message(result_text)
             logger.info("Here is your generated code:")
@@ -279,7 +318,12 @@ class Client:
         except SolverException:
             raise
         except Exception as e:
+            if cost is None and (_status_code(e) is not None or _never_sent(e)):
+                cost = 0.0  # an error answer or no connection at all: nothing was generated
             raise SolverException(f"Gemini API error: {e}") from e
+        finally:
+            if guarded:
+                budget.settle_gemini(reserved, cost)
 
 
 

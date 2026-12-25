@@ -51,6 +51,11 @@ def main() -> int:
     ap.add_argument("-m", "--model", help="model from the config for the pool and the helper agents")
     ap.add_argument("--brute-model", help="another model from the config for the brute force (recommended)")
     ap.add_argument("--threshold", type=float, default=0.5, help="share of the pool the largest group needs")
+    ap.add_argument("--hard-max", type=int, default=0,
+                    help="worst-case max inputs from a separate agent (default 0 = off; 10 is a good value)")
+    ap.add_argument("--max-test-all", action="store_true",
+                    help="time every member of the largest group on the max inputs and choose the fastest; "
+                         "running longer than the time limit counts as TLE")
     ap.add_argument("--score", action="store_true", help="afterwards, score the pool on the hidden tests")
     ap.add_argument("--benchmark", type=Path, default=ROOT / "benchmark")
     ap.add_argument("--out", type=Path)
@@ -102,7 +107,8 @@ def main() -> int:
                 pass
     logger.info(f"Pool: {len(solutions)} solution(s) pass the examples: {', '.join(sorted(solutions)) or '-'}")
 
-    verifier = Verifier(problem_dir, out, model, brute_model, Settings(threshold=args.threshold), args.debug,
+    verifier = Verifier(problem_dir, out, model, brute_model, Settings(threshold=args.threshold, hard_max=args.hard_max,
+                                                                   max_test_all=args.max_test_all), args.debug,
                         args.helpers)
     report = verifier.verify(solutions)
 

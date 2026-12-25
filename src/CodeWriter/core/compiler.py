@@ -44,10 +44,12 @@ class Compiler:
         except subprocess.CalledProcessError as e:
             # Capture standard error from the compiler (e.g., syntax errors)
             logger.error("Compilation failed for '%s'", source.name)
-            pretty_compilation_error(str(source), e.stderr)
             stderr = e.stderr.strip()
             if len(stderr) > MAX_STDERR_LENGTH:
                 stderr = stderr[:MAX_STDERR_LENGTH] + "\n... (compiler output truncated)"
+            # Only after the cut: a reply that is prose, not code, gives megabytes of errors, and laying them
+            # out for the terminal takes gigabytes of memory
+            pretty_compilation_error(str(source), stderr)
             raise CompilationError(f"Compilation failed for '{source.name}':\n{stderr}")
         except FileNotFoundError as e:
             raise CompilationError(f"Compiler '{self.compiler}' not found.")

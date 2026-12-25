@@ -18,6 +18,12 @@ from ..utils.logger import get_logger
 logger = get_logger(__name__)
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 PROMPTS = PROJECT_ROOT / "config" / "prompts" / "verify"
+# Helper programs need not be warning-free; only real errors matter
+HELPER_FLAGS = ["-Wno-error"]
+# A brute force over 2^k cases with `1 << k` does not get slow on a big input: k = 303 overflows, it tries a
+# fraction of the cases and quickly prints a wrong answer. With these flags it stops with an error instead.
+BRUTE_FLAGS = HELPER_FLAGS + ["-fsanitize=shift,signed-integer-overflow,float-cast-overflow",
+                              "-fno-sanitize-recover=all"]
 
 
 def prompt(name: str, **values) -> str:
@@ -39,6 +45,11 @@ class Run:
     stderr: str
     time: float
     status: str  # "OK", "TLE", "RE" (non-zero exit or signal)
+
+    @property
+    def overflow(self) -> bool:
+        """Stopped by BRUTE_FLAGS: the input is too big for this program, its answer would mean nothing."""
+        return self.status == "RE" and "runtime error: " in self.stderr
 
 
 def run(binary: str, args: Sequence[str] = (), stdin: str = "", timeout: float = 10.0) -> Run:
@@ -62,11 +73,13 @@ def short(text: str, limit: int = 600) -> str:
 class ProgramAgent:
     """One model conversation that ends with a compiled program which passes `check`, or with nothing."""
 
-    def __init__(self, role: str, model: dict, workdir: Path, debug: bool = False):
+    def __init__(self, role: str, model: dict, workdir: Path, debug: bool = False,
+                 flags: Sequence[str] = tuple(HELPER_FLAGS)):
         self.role = role
         self.model = model
         self.workdir = workdir
         self.debug = debug
+        self.flags = list(flags)
         self.usage = {}
         self.attempts = 0
         self.last_problem: Optional[str] = None
@@ -96,8 +109,7 @@ class ProgramAgent:
                 logger.info(f"🛠️  {self.role}: attempt {attempt}")
                 source.write_text(extract_code(client.chat(message)), encoding="utf-8")
                 try:
-                    # Helper programs need not be warning-free; only real errors matter
-                    binary = Compiler().compile(str(source), flags=["-Wno-error"])
+                    binary = Compiler().compile(str(source), flags=self.flags)
                 except CompilationError as e:
                     self.last_problem = f"It does not compile:\n{short(str(e), 1500)}"
                 else:

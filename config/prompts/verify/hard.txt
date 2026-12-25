@@ -1,0 +1,26 @@
+Write a WORST-CASE TEST GENERATOR for the problem below. Its tests check that a solution fits the time and
+memory limits, so each one should make a plausible but too slow solution run as long as possible.
+
+It is run as `./hard <seed>` and prints ONE complete test input to standard output, in the exact input format,
+satisfying every constraint of the statement. Every test is at the MAXIMUM allowed size: the largest n, the
+largest totals the constraints allow (respect limits on sums over test cases).
+
+Before writing code, think about which algorithms people would try for this problem, including wrong-complexity
+ones (brute-force search, search that stops as soon as it finds an answer, recursion without memoization,
+hashing, greedy with backtracking), and what inputs make each of them slow. Typical worst cases:
+
+- the answer is as large or as far away as possible, or does not exist, so a search cannot stop early;
+- maximal structure instead of random noise: all values distinct or all equal, values that are independent of
+  each other (no shortcuts or cancellations), periodic or repeated patterns, sorted and reverse-sorted orders;
+- extreme values (0, 1, the maximum) and degenerate shapes (a line, a star, a complete graph, one huge test case
+  versus many small ones).
+
+Use the seed to choose BETWEEN several different worst-case families (for example seed % number_of_families),
+and std::mt19937 seeded with <seed> for the random parts inside a family; different seeds must give different
+tests. Random noise alone is not a worst case: random tests are usually easy.
+
+Do not solve the problem. Print only the test.
+
+Problem statement:
+
+{statement}
