@@ -29,6 +29,11 @@ problem,sample,result,small_differ,medium_differ,codeforces
 2258F,ds17-3,same,0,0,
 2258F,gemini-1,same,0,0,
 2258F,glmflash-1,same,0,0,OK
+2260G,ds17-1,differs,0,10,WA 7
+2260G,ds17-2,failed the examples,,,
+2260G,ds17-3,same,0,0,OK
+2260G,gemini-1,same,0,0,TL 13
+2260G,glmflash-1,failed the examples,,,
 2261G,ds17-1,same,0,0,OK
 2261G,ds17-2,same,0,0,OK
 2261G,ds17-3,same,0,0,
@@ -94,11 +99,26 @@ problem,sample,result,small_differ,medium_differ,codeforces
 2279D,ds17-3,same,0,0,
 2279D,gemini-1,same,0,0,
 2279D,glmflash-1,same,0,0,
+2287D,ds17-1,same,0,0,OK
+2287D,ds17-2,same,0,0,OK
+2287D,ds17-3,same,0,0,
+2287D,gemini-1,same,0,0,
+2287D,glmflash-1,failed the examples,,,
 2294F,ds17-1,same,0,0,OK
 2294F,ds17-2,same,0,0,OK
 2294F,ds17-3,same,0,0,
 2294F,gemini-1,differs,0,3,
 2294F,glmflash-1,differs,11,7,
+2297F,ds17-1,same,0,0,OK
+2297F,ds17-2,same,0,0,
+2297F,ds17-3,same,0,0,
+2297F,gemini-1,differs,12,6,
+2297F,glmflash-1,same,0,0,OK
+2299M,ds17-1,same,0,0,OK
+2299M,ds17-2,same,0,0,OK
+2299M,ds17-3,same,0,0,
+2299M,gemini-1,same,0,0,
+2299M,glmflash-1,same,0,0,OK
 2302G,ds17-1,same,0,0,OK
 2302G,ds17-2,same,0,0,
 2302G,ds17-3,same,0,0,

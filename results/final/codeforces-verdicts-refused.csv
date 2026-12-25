@@ -1,0 +1,6 @@
+problem,sample,file,url,verdict,configurations
+2260/G,ds17-3,2260G-ds17-3.cpp,https://codeforces.com/contest/2260/problem/G,OK,refused by every pool
+2260/G,gemini-1,2260G-gemini-1.cpp,https://codeforces.com/contest/2260/problem/G,TL 13,refused by every pool
+2264/F,gemini-1,2264F-gemini-1.cpp,https://codeforces.com/contest/2264/problem/F,WA 3,refused by every pool
+2264/F,glmflash-1,2264F-glmflash-1.cpp,https://codeforces.com/contest/2264/problem/F,WA 3,refused by every pool
+2271/H1,gemini-1,2271H1-gemini-1.cpp,https://codeforces.com/contest/2271/problem/H1,TL 17,refused by every pool

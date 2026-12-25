@@ -16,6 +16,10 @@ not the final experiment.
 9 of 9 is still a small sample: the 95% target is not proven (one-sided 95% lower bound about 72%).
 "Known" refusals: on 2264F, 2271H1 and 2260G only one solution of the pool was submitted.
 
+**Update, 25 Dec 2026.** More solutions of the refused problems were submitted (`../final/codeforces-verdicts-refused.csv`):
+2260G ds17-3 is OK, so DDD has one more false refusal (2258F was fixed, see below). All others are wrong: 2260G gemini-1
+TL 13, 2264F gemini-1 and glmflash-1 WA 3, 2271H1 gemini-1 TL 17. 2264F accepts many different answers, so voting cannot work on it.
+
 - Every pool refused all four problems whose A solution is wrong.
 - Mixing did not help here. Gemini and GLM agree with the others less often, so the mixed pools refuse more
   (2268D; 2248G for DGL). No case was seen of DeepSeek solutions agreeing on a wrong answer, the case mixing is for.

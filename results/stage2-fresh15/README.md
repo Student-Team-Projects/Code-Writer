@@ -16,7 +16,8 @@ Codeforces by hand; all 14 got OK (`codeforces-verdicts.csv`).
   seen them. A cheap reasoning model of late 2026 is simply this strong at this level.
 - The checks caught nothing, because there was nothing to catch, and cost coverage: the brute force DeepSeek wrote
   disagreed with correct solutions on 3 problems, and on 2284F every solution failed some generated input although
-  Codeforces accepted it (most likely an invalid or too strict generated input; not yet analysed).
+  Codeforces accepted it (analysed on 25 Dec: the input was fine; the old runner
+  counted the 290 MB of our own Python process as the solution's memory. Fixed on 9 Dec, all five solutions now pass).
 - To measure what the checks are worth, the setting needs solutions that are actually wrong: harder problems
   (2800+) or weaker models.
 
