@@ -1,0 +1,111 @@
+problem,sample,result,small_differ,medium_differ,codeforces
+2248G,ds17-1,same,0,0,OK
+2248G,ds17-2,same,0,0,OK
+2248G,ds17-3,same,0,0,
+2248G,gemini-1,differs,1,7,
+2248G,glmflash-1,failed the examples,,,
+2252F,ds17-1,same,0,0,OK
+2252F,ds17-2,same,0,0,OK
+2252F,ds17-3,same,0,0,
+2252F,gemini-1,same,0,0,
+2252F,glmflash-1,failed the examples,,,
+2253F,ds17-1,same,0,0,OK
+2253F,ds17-2,same,0,0,OK
+2253F,ds17-3,same,0,0,
+2253F,gemini-1,same,0,0,
+2253F,glmflash-1,same,0,0,OK
+2255E1,ds17-1,same,0,0,OK
+2255E1,ds17-2,same,0,0,
+2255E1,ds17-3,same,0,0,
+2255E1,gemini-1,same,0,0,
+2255E1,glmflash-1,same,0,0,
+2255F,ds17-1,same,0,0,OK
+2255F,ds17-2,same,0,0,
+2255F,ds17-3,same,0,0,
+2255F,gemini-1,same,0,0,
+2255F,glmflash-1,failed the examples,,,
+2258F,ds17-1,same,0,0,TL 17
+2258F,ds17-2,same,0,0,OK
+2258F,ds17-3,same,0,0,
+2258F,gemini-1,same,0,0,
+2258F,glmflash-1,same,0,0,OK
+2261G,ds17-1,same,0,0,OK
+2261G,ds17-2,same,0,0,OK
+2261G,ds17-3,same,0,0,
+2261G,gemini-1,same,0,0,
+2261G,glmflash-1,failed the examples,,,
+2262E,ds17-1,same,0,0,OK
+2262E,ds17-2,same,0,0,
+2262E,ds17-3,same,0,0,
+2262E,gemini-1,differs,0,5,
+2262E,glmflash-1,same,0,0,
+2268D,ds17-1,same,0,0,OK
+2268D,ds17-2,differs,0,1,
+2268D,ds17-3,same,0,0,OK
+2268D,gemini-1,differs,0,1,
+2268D,glmflash-1,failed the examples,,,
+2273F,ds17-1,same,0,0,OK
+2273F,ds17-2,same,0,0,OK
+2273F,ds17-3,same,0,0,
+2273F,gemini-1,same,0,0,
+2273F,glmflash-1,failed the examples,,,
+2258D,ds17-1,same,0,0,OK
+2258D,ds17-2,same,0,0,OK
+2258D,ds17-3,same,0,0,
+2258D,gemini-1,differs,0,10,
+2258D,glmflash-1,failed the examples,,,
+2258E,ds17-1,same,0,0,OK
+2258E,ds17-2,same,0,0,
+2258E,ds17-3,same,0,0,
+2258E,gemini-1,same,0,0,
+2258E,glmflash-1,same,0,0,OK
+2262C,ds17-1,same,0,0,OK
+2262C,ds17-2,same,0,0,
+2262C,ds17-3,same,0,0,
+2262C,gemini-1,same,0,0,
+2262C,glmflash-1,same,0,0,
+2264E2,ds17-1,same,0,0,OK
+2264E2,ds17-2,same,0,0,OK
+2264E2,ds17-3,same,0,0,OK
+2264E2,gemini-1,differs,0,9,
+2264E2,glmflash-1,differs,0,9,
+2266H,ds17-1,same,0,0,OK
+2266H,ds17-2,same,0,0,
+2266H,ds17-3,differs,0,10,
+2266H,gemini-1,same,0,0,Memory limit exceeded on test 14
+2266H,glmflash-1,failed the examples,,,
+2267G,ds17-1,same,0,0,OK
+2267G,ds17-2,same,0,0,OK
+2267G,ds17-3,same,0,0,
+2267G,gemini-1,same,0,0,
+2267G,glmflash-1,failed the examples,,,
+2276F,ds17-1,same,0,0,OK
+2276F,ds17-2,same,0,0,OK
+2276F,ds17-3,same,0,0,OK
+2276F,gemini-1,failed the examples,,,
+2276F,glmflash-1,same,0,0,OK
+2277F,ds17-1,same,0,0,OK
+2277F,ds17-2,same,0,0,OK
+2277F,ds17-3,same,0,0,OK
+2277F,gemini-1,same,0,0,
+2277F,glmflash-1,same,0,0,OK
+2279D,ds17-1,same,0,0,OK
+2279D,ds17-2,same,0,0,
+2279D,ds17-3,same,0,0,
+2279D,gemini-1,same,0,0,
+2279D,glmflash-1,same,0,0,
+2294F,ds17-1,same,0,0,OK
+2294F,ds17-2,same,0,0,OK
+2294F,ds17-3,same,0,0,
+2294F,gemini-1,differs,0,3,
+2294F,glmflash-1,differs,11,7,
+2302G,ds17-1,same,0,0,OK
+2302G,ds17-2,same,0,0,
+2302G,ds17-3,same,0,0,
+2302G,gemini-1,failed the examples,,,
+2302G,glmflash-1,same,0,0,
+2302H,ds17-1,same,0,0,OK
+2302H,ds17-2,differs,1,5,
+2302H,ds17-3,same,0,0,
+2302H,gemini-1,differs,3,3,
+2302H,glmflash-1,failed the examples,,,
