@@ -9,7 +9,8 @@ money goes to harder problems. The 9 stay in the report as they are, in a table 
 In particular the 2266H false vouch (memory limit, no worst-case input had many repeats) is not fixed for this run.
 
 **Problems:** `benchmark-final-hard/manifest.json`, chosen by a rule, without looking at any solution: Codeforces
-contests since 2026-11-20 (later than all three models), a last problem or one near the end, solved by at most 350
+contests since 2026-11-20 (later than the DeepSeek model of 2026-10-17; the training dates of Gemini and GLM were not
+checked), a last problem or one near the end, solved by at most 350
 people on 2026-12-25, one correct answer, not interactive, no real-number answers; of an easy/hard pair the hard one.
 They have no ratings yet: rated problems of autumn 2026 with so few solvers are 2600 and above. The contest of
 2026-12-22 is only days old, so its counts (50 and 55) are low partly for that reason.
